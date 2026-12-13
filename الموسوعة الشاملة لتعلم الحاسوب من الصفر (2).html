@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموسوعة الشاملة لتعلم الحاسوب من الصفر | مشروع مادة الحاسوب</title>
+
+    <!-- خطوط عربية عصرية واضحة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* خلفية سطح مكتب ويندوز 10/11 المضيئة */
+        .win-wallpaper {
+            background-color: #021329;
+            background-image:
+                radial-gradient(circle at 75% 45%, rgba(56, 189, 248, 0.52) 0%, rgba(2, 132, 199, 0.25) 34%, rgba(2, 19, 41, 0.96) 74%),
+                linear-gradient(130deg, #020917 8%, #042f66 52%, #0078d4 78%, #01132b 96%);
+        }
+        .win-petal {
+            background: linear-gradient(135deg, rgba(186, 230, 253, 0.92) 0%, rgba(56, 189, 248, 0.62) 55%, rgba(3, 105, 161, 0.32) 100%);
+            box-shadow: 0 0 32px rgba(56, 189, 248, 0.6), inset 0 0 12px rgba(255, 255, 255, 0.65);
+            transform: perspective(500px) rotateY(-16deg) skewY(-3deg);
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(148, 163, 184, 0.12); }
+        ::-webkit-scrollbar-thumb { background: #64748b; border-radius: 9999px; }
+
+        /* تنسيق الطباعة الخاص بشهادة التفوق فقط */
+        @media print {
+            body * { visibility: hidden !important; }
+            #certificate-card, #certificate-card * { visibility: visible !important; }
+            #certificate-card {
+                position: fixed !important;
+                inset: 0 !important;
+                width: 100% !important;
+                height: auto !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+                background: #0f172a !important;
+                color: #ffffff !important;
+                z-index: 99999 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            #btn-print-cert { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-sky-200 selection:text-blue-950">
+
+    <!-- =========================================================================
+         كتلة البيانات المركزية القابلة للتحديث عبر لوحة الأدمن المنفصلة (admin.html)
+         ========================================================================= -->
+    <script id="site-data" type="application/json">
+    {
+        "meta": {
+            "siteTitle": "الموسوعة الشاملة لتعلم الحاسوب من الصفر",
+            "siteSubtitle": "مشروع تعليمي تفاعلي متكامل • مادة الحاسوب وتقنية المعلومات",
+            "studentName": "haider salah Muhammad",
+            "teacherName": "hanan",
+            "heroHeadline": "رحلتك المتكاملة لإتقان الحاسوب ونظام Windows 10/11",
+            "heroDescription": "موسوعة تعليمية شاملة مصممة بأسلوب تفاعلي يحاكي العمل الحقيقي داخل الحاسوب: تشغيل وإيقاف النظام، سطح المكتب، المكونات المادية والبرمجية، إدارة الملفات، التثبيت الآمن للبرامج، موجه الأوامر CMD، مدير المهام، الأمان الرقمي، واختبار تقييمي بشهادة تفوق معتمدة.",
+            "footerDescription": "مرجع تعليمي تفاعلي متكامل مُعدّ خصيصاً لطلبة الحاسوب لتبسيط مفاهيم نظام ويندوز 10/11 والإنترنت والأمان الرقمي."
+        },
+        "modules": [
+            {
+                "id": "mod-1",
+                "num": "01",
+                "icon": "⏻",
+                "category": "الأساسيات",
+                "title": "تشغيل الحاسوب وإيقافه بالطريقة الصحيحة",
+                "summary": "الإقلاع البارد، الفرق العملي بين Shut down و Restart و Sleep، وتجنب الفصل المفاجئ للكهرباء لحماية القرص الصلب والملفات.",
+                "imageUrl": "",
+                "steps": [
+                    "التشغيل البارد (Cold Boot): اضغط زر الطاقة (Power) مرة واحدة، فيبدأ نظام BIOS/UEFI بفحص العتاد ثم تحميل نظام التشغيل Windows.",
+                    "إيقاف التشغيل الكامل (Shut down): يغلق جميع البرامج والنظام تماماً ويقطع الطاقة بشكل آمن لمنع تلف ملفات النظام.",
+                    "إعادة التشغيل (Restart): يغلق النظام ويعيد تشغيله فوراً لتثبيت التحديثات أو حل التعليق المؤقت للذاكرة.",
+                    "وضع السكون (Sleep): يبقي البرامج المفتوحة في الذاكرة المؤقتة RAM باستهلاك طاقة ضئيل جداً لسرعة العودة للعمل.",
+                    "تحذير مهم: تجنب فصل سلك الكهرباء أو الضغط المطول على زر التشغيل أثناء عمل الحاسوب إلا في حالات الطوارئ القصوى."
+                ],
+                "tip": "عند الانتهاء من دراستك ليلاً اختر Shut down، أما إذا كنت ستعود خلال ساعة فاختر Sleep."
+            },
+            {
+                id: "mod-2",
+                num": "02",
+                "icon": "🖥️",
+                "category": "نظام ويندوز",
+                "title": "التعرف على سطح المكتب وشريط المهام في ويندوز 10/11",
+                "summary": "مكونات شاشة سطح المكتب، الأيقونات الأساسية، قائمة ابدأ، شريط المهام، ومنطقة الإشعارات واللغة.",
+                "imageUrl": "",
+                "steps": [
+                    "سطح المكتب (Desktop): مساحة العمل الرئيسية التي تظهر بعد تسجيل الدخول وتضم الخلفية وأيقونات الوصول السريع.",
+                    "الأيقونات الأساسية: هذا الكمبيوتر (This PC) لاستعراض الأقراص، وسلة المحذوفات (Recycle Bin) للملفات المحذوفة مؤقتاً.",
+                    "قائمة ابدأ (Start Menu): البوابة الرئيسية للوصول إلى جميع البرامج المثبتة، الإعدادات، وخيارات الطاقة.",
+                    "شريط المهام (Taskbar): الشريط السفلي الذي يعرض البرامج المفتوحة حالياً وزر البحث السريع.",
+                    "منطقة الإشعارات (System Tray): تقع في زاوية شريط المهام وتعرض الساعة، التاريخ، حالة الشبكة، مستوى الصوت، ولغة الكتابة (عربي/إنجليزي)."
+                ],
+                "tip": "اضغط على اختصار Win + D لإخفاء جميع النوافذ المفتوحة وإظهار سطح المكتب فوراً."
+            },
+            {
+                id: "mod-3",
+                num": "03",
+                "icon": "🔧",
+                "category": "الأساسيات",
+                "title": "المكونات المادية (Hardware) والبرمجية (Software) والفرق بينهما",
+                "summary": "التمييز الدقيق بين القطع الملموسة (وحدات الإدخال والإخراج والمعالج والذاكرة) والبرمجيات التي تديرها.",
+                "imageUrl": "",
+                "steps": [
+                    "المكونات المادية (Hardware): كل قطعة ملموسة في الحاسوب مثل الشاشة، لوحة المفاتيح، الفأرة، المعالج، والقرص الصلب.",
+                    "وحدات الإدخال والإخراج: الإدخال مثل الكيبورد والماوس والمايك، والإخراج مثل الشاشة والطابعة والسماعات.",
+                    "القطع الداخلية الأساسية: المعالج (CPU) عقل الحاسوب، الذاكرة المؤقتة (RAM)، وقرص التخزين السريع (SSD).",
+                    "المكونات البرمجية (Software): التعليمات والأنظمة غير الملموسة مثل نظام التشغيل Windows وبرامج الأوفيس والمتصفحات.",
+                    "العلاقة التكاملية: لا يعمل العتاد المادي بدون برمجيات تديره، ولا تعمل البرمجيات بدون مكونات مادية تحتضنها."
+                ],
+                "tip": "الذاكرة RAM مؤقتة تُمسح عند إطفاء الجهاز، بينما القرص SSD/HDD يحفظ ملفاتك بشكل دائم."
+            },
+            {
+                id: "mod-4",
+                num": "04",
+                "icon": "📁",
+                "category": "البرامج والملفات",
+                "title": "إدارة الملفات والمجلدات باحترافية",
+                "summary": "النسخ، القص، اللصق، إعادة التسمية، فهم امتدادات الملفات الشائعة، واستعادة المحذوفات من السلة.",
+                "imageUrl": "",
+                "steps": [
+                    "إنشاء المجلدات: انقر بزر الفأرة الأيمن في مكان فارغ واختر New > Folder، أو استخدم الاختصار Ctrl + Shift + N.",
+                    "النسخ والقص: النسخ (Ctrl + C) يبقي الأصل ويصنع نسخة، بينما القص (Ctrl + X) ينقل الملف من مكانه إلى المكان الجديد عند اللصق (Ctrl + V).",
+                    "إعادة التسمية (Rename): حدد الملف واضغط مفتاح F2 لكتابة اسم واضح ومنظم دون مسح الامتداد.",
+                    "فهم الامتدادات: .docx لمستندات وورد، .pdf للكتب الإلكترونية، .jpg/.png للصور، و .exe لتشغيل البرامج.",
+                    "سلة المحذوفات: الضغط على Delete ينقل الملف للسلة ويمكن استعادته (Restore)، بينما Shift + Delete يحذفه نهائياً."
+                ],
+                "tip": "نظّم ملفاتك الدراسية داخل مجلدات مسماة بوضوح في القرص (D:) بعيداً عن قرص النظام (C:)."
+            },
+            {
+                id: "mod-5",
+                num": "05",
+                "icon": "📦",
+                "category": "البرامج والملفات",
+                "title": "تحميل البرامج من المصادر الرسمية وتثبيتها بأمان",
+                "summary": "تمييز روابط التحميل الرسمية عن الإعلانات الوهمية، والتعامل السليم مع معالج التثبيت وتجنب البرامج المرافقة.",
+                "imageUrl": "",
+                "steps": [
+                    "الوصول للموقع الرسمي: ابحث عن اسم البرنامج الرسمي وتأكد من وجود بروتوكول الأمان https:// في شريط العنوان.",
+                    "تجنب الإعلانات الوهمية: تجاهل أزرار Download الإعلانية البراقة واختر رابط التحميل الرسمي بصيغة .exe أو .msi.",
+                    "فحص الملف المحمّل: افتح مجلد التنزيلات (Downloads) وتأكد من أن اسم الملف وحجمه منطقيان.",
+                    "خطوات معالج التثبيت: شغّل ملف التثبيت، اقرأ اتفاقية الاستخدام، وراقب كل خطوة قبل الضغط على Next.",
+                    "رفض البرامج المرافقة (Bloatware): ألغِ علامة الصح عن أي شريط أدوات أو برنامج إعلاني إضافي يعرضه المعالج."
+                ],
+                "tip": "جرّب محاكي التحميل والتثبيت الآمن في المختبر التفاعلي لتتدرب على تجنب الإعلانات المزيفة!"
+            },
+            {
+                id: "mod-6",
+                num": "06",
+                "icon": "⚙️",
+                "category": "نظام ويندوز",
+                "title": "استخدام لوحة التحكم وإعدادات النظام",
+                "summary": "ضبط لغة الكتابة ولوحة المفاتيح، دقة الشاشة، إعدادات الصوت، وإزالة البرامج غير المرغوبة من جذورها.",
+                "imageUrl": "",
+                "steps": [
+                    "إعدادات النظام (Settings): تُفتح عبر قائمة ابدأ أو اختصار Win + I للتحكم الكامل بخصائص ويندوز.",
+                    "إضافة لغة الكتابة: من Time & Language > Language يمكنك إضافة اللغة العربية والتبديل بينها وبين الإنجليزية عبر Alt + Shift.",
+                    "إعدادات الشاشة والصوت: من System > Display لضبط السطوع وحجم النصوص، و Sound لاختيار السماعات والمايكروفون.",
+                    "إزالة البرامج من جذورها: ادخل إلى Apps > Installed apps (أو Control Panel > Uninstall a program) لإزالة أي برنامج بشكل نظيف.",
+                    "تنبيه مهم: حذف أيقونة البرنامج من سطح المكتب يمسح الاختصار فقط ولا يزيل البرنامج من الحاسوب."
+                ],
+                "tip": "تحديثات النظام (Windows Update) ضرورية لإغلاق الثغرات الأمنية وتحسين استقرار التعريفات."
+            },
+            {
+                id: "mod-7",
+                num": "07",
+                "icon": "🌐",
+                "category": "الإنترنت والأمان",
+                "title": "أساسيات الإنترنت والمتصفحات والبحث الذكي",
+                "summary": "آلية عمل المتصفحات، إدارة التبويبات والمفضلة، التصفح الخفي، وتقنيات البحث الدقيق عن المعلومات.",
+                "imageUrl": "",
+                "steps": [
+                    "المتصفح والرابط (URL): المتصفح برنامج يعرض صفحات الويب، والرابط يحدد عنوان الموقع مثل https://example.com.",
+                    "اختصارات التبويبات: استخدم Ctrl + T لفتح تبويب جديد، Ctrl + W لإغلاقه، و Ctrl + Shift + T لإعادة فتح تبويب أُغلق بالخطأ.",
+                    "حفظ المواقع المهمة (Bookmarks): اضغط Ctrl + D لحفظ أي موقع تعليمي للعودة إليه بضغطة واحدة.",
+                    "التصفح الخفي (Incognito Mode): نافذة لا تحفظ سجل المواقع أو كلمات المرور على الجهاز المشترك بعد إغلاقها.",
+                    "البحث الذكي: ضع الجملة بين علامتي تنصيص \" \" للبحث عن نص مطابق تماماً، أو اكتب filetype:pdf للبحث عن كتب."
+                ],
+                "tip": "اضغط Ctrl + J في أي متصفح لفتح قائمة الملفات التي قمت بتحميلها والوصول لمجلدها."
+            },
+            {
+                id: "mod-8",
+                num": "08",
+                "icon": "🛡️",
+                "category": "الإنترنت والأمان",
+                "title": "الأمان الرقمي وحماية الحسابات والخصوصية",
+                "summary": "إنشاء كلمات مرور قوية، تفعيل المصادقة الثنائية 2FA، كشف الروابط المشبوهة، والنسخ الاحتياطي للبيانات.",
+                "imageUrl": "",
+                "steps": [
+                    "كلمات المرور القوية: اجعلها 10 خانات فأكثر وتجمع بين الأحرف الكبيرة والصغيرة والأرقام والرموز، ولا تكررها بين المواقع.",
+                    "المصادقة الثنائية (2FA): فعّل التحقق بخطوتين لحماية حساباتك برمز مؤقت يصل لهاتفك حتى لو عُرفت كلمة مرورك.",
+                    "كشف التصيد الإلكتروني (Phishing): لا تضغط على روابط تطلب بياناتك البنكية أو كلمات مرورك بشكل عاجل وتأكد من اسم النطاق.",
+                    "مكافح الفيروسات وجدار الحماية: تأكد من تفعيل Windows Security وفحص وحدات الفلاش USB قبل فتحها.",
+                    "النسخ الاحتياطي (Backup): احتفظ بنسخة من ملفاتك الدراسية المهمة على قرص خارجي أو التخزين السحابي."
+                ],
+                "tip": "اقفل شاشة حاسوبك فوراً عند ترك مكتبك باستخدام الاختصار السريع Win + L."
+            }
+        ],
+        "glossary": [
+            { "en": "CPU", "ar": "المعالج المركزي", "desc": "عقل الحاسوب المسؤول عن تنفيذ العمليات الحسابية والمنطقية ومعالجة جميع البيانات." },
+            { "en": "RAM", "ar": "الذاكرة العشوائية", "desc": "ذاكرة عمل سريعة ومؤقتة تحتفظ بالبرامج المفتوحة حالياً وتُفرغ عند إطفاء الجهاز." },
+            { "en": "SSD", "ar": "قرص التخزين السريع", "desc": "وحدة تخزين إلكترونية حديثة فائقة السرعة لحفظ نظام ويندوز والملفات بشكل دائم." },
+            { "en": "HDD", "ar": "القرص الصلب التقليدي", "desc": "وحدة تخزين مغناطيسية ذات سعة كبيرة وسرعة أقل مقارنة بأقراص SSD." },
+            { "en": "BIOS / UEFI", "ar": "نظام الإقلاع الأساسي", "desc": "البرنامج المدمج في اللوحة الأم الذي يفحص العتاد ويشغّل نظام التشغيل عند الضغط على Power." },
+            { "en": "OS", "ar": "نظام التشغيل", "desc": "البرنامج الرئيسي الذي يدير موارد الحاسوب ويوفر الواجهة للمستخدم مثل Windows 10/11." },
+            { "en": "IP Address", "ar": "عنوان الشبكة للجهاز", "desc": "رقم تعريفي فريد يُمنح لكل جهاز متصل بالشبكة لإرسال واستقبال البيانات." },
+            { "en": "DNS", "ar": "نظام أسماء النطاقات", "desc": "دليل الإنترنت الذي يحوّل أسماء المواقع (مثل google.com) إلى عناوين IP رقمية." },
+            { "en": "URL", "ar": "رابط الموقع الإلكتروني", "desc": "العنوان الكامل الذي يُكتب في شريط المتصفح للوصول إلى صفحة ويب محددة." },
+            { "en": "HTTPS", "ar": "بروتوكول التصفح الآمن", "desc": "بروتوكول يشفر البيانات المتبادلة بين المتصفح والموقع لحمايتها من التنصت." },
+            { "en": "Firewall", "ar": "جدار الحماية", "desc": "نظام أمان يراقب حركة الشبكة الواردة والصادرة ويمنع الوصول غير المصرح به." },
+            { "en": "Phishing", "ar": "التصيد الإلكتروني", "desc": "محاولة احتيالية لسرقة كلمات المرور عبر روابط أو رسائل مزيفة تقلد مواقع موثوقة." },
+            { "en": "2FA", "ar": "المصادقة الثنائية", "desc": "طبقة حماية إضافية تتطلب رمز تحقق مؤقت بجانب كلمة المرور لتأكيد هويتك." },
+            { "en": "Extension", "ar": "امتداد الملف", "desc": "الأحرف التي تأتي بعد النقطة في اسم الملف وتحدد نوعه مثل .pdf و .docx و .exe." },
+            { "en": "Backup", "ar": "النسخ الاحتياطي", "desc": "حفظ نسخة إضافية من الملفات المهمة على قرص خارجي أو السحابة لتجنب فقدانها." },
+            { "en": "Driver", "ar": "برنامج التعريف", "desc": "برمجية وسيطة تتيح لنظام ويندوز التعرف على القطع (مثل الطابعة وكرت الشاشة) وتشغيلها." }
+        ],
+        "quiz": {
+            "beginner": [
+                { "q": "1. ما هو الجزء الذي يُعدّ عقل الحاسوب وينفذ جميع العمليات الحسابية؟", "opts": ["الشاشة (Monitor)", "المعالج المركزي (CPU)", "الطابعة (Printer)", "الماسح الضوئي"], "ans": 1, "exp": "المعالج المركزي (CPU) هو المسؤول عن معالجة البيانات وتنفيذ التعليمات." },
+                { "q": "2. ما الطريقة الصحيحة والآمنة لإيقاف تشغيل الحاسوب بعد الانتهاء من العمل؟", "opts": ["فصل سلك الكهرباء مباشرة", "إطفاء الشاشة فقط", "Start > Power > Shut down", "الضغط المطول على زر الطاقة"], "ans": 2, "exp": "أمر Shut down يغلق جميع البرامج والنظام بأمان ويحمي القرص الصلب." },
+                { "q": "3. أي مما يلي يُعدّ من وحدات الإدخال (Input Devices)؟", "opts": ["الطابعة", "السماعات", "لوحة المفاتيح (Keyboard)", "الشاشة"], "ans": 2, "exp": "لوحة المفاتيح تُستخدم لإدخال النصوص والأوامر إلى الحاسوب." },
+                { "q": "4. ما وظيفة وضع السكون (Sleep) في نظام ويندوز؟", "opts": ["حذف جميع الملفات المؤقتة", "توفير الطاقة مع إبقاء البرامج المفتوحة في الذاكرة RAM", "إعادة تشغيل الحاسوب", "تهيئة القرص الصلب"], "ans": 1, "exp": "وضع Sleep يحفظ جلسة العمل في الذاكرة المؤقتة ويقلل استهلاك الطاقة." },
+                { "q": "5. أي وحدة تخزين تتميز بسرعة فائقة ولا تحتوي على أجزاء ميكانيكية متحركة؟", "opts": ["SSD", "HDD", "CD-ROM", "Floppy Disk"], "ans": 0, "exp": "قرص SSD إلكتروني بالكامل وأسرع بأضعاف من الأقراص التقليدية HDD." },
+                { "q": "6. ما وظيفة نظام BIOS / UEFI عند تشغيل الحاسوب؟", "opts": ["تصفح الإنترنت", "فحص قطع الحاسوب الأساسية وبدء تحميل نظام التشغيل", "تحرير الصور", "ضغط الملفات"], "ans": 1, "exp": "BIOS/UEFI يفحص العتاد ثم يسلّم التحكم لنظام التشغيل Windows." },
+                { "q": "7. ماذا يحدث للبيانات الموجودة في الذاكرة العشوائية (RAM) عند إطفاء الحاسوب؟", "opts": ["تُحفظ للأبد", "تُمسح لأنها ذاكرة عمل مؤقتة", "تنتقل إلى الطابعة", "تتحول إلى ملف PDF"], "ans": 1, "exp": "الذاكرة RAM مؤقتة وتُفرغ عند انقطاع الطاقة عن الجهاز." },
+                { "q": "8. أي مما يلي يُعدّ نظام تشغيل (Operating System)؟", "opts": ["Google Chrome", "Windows 11", "Microsoft Word", "VLC Player"], "ans": 1, "exp": "Windows 11 هو نظام التشغيل الأساسي الذي يدير موارد الحاسوب." },
+                { "q": "9. ما وظيفة برامج التعريف (Drivers) في الحاسوب؟", "opts": ["تمكين نظام التشغيل من التواصل مع القطع مثل الطابعة وكرت الشاشة", "حذف الفيروسات فقط", "كتابة البحوث", "تسريع الإنترنت"], "ans": 0, "exp": "برامج التعريف هي حلقة الوصل بين نظام التشغيل والمكونات المادية." },
+                { "q": "10. أي زر في الفأرة يُستخدم عادةً لإظهار قائمة الخصائص والأوامر السريعة؟", "opts": ["الزر الأيسر", "الزر الأيمن (Right Click)", "عجلة التمرير فقط", "زر Esc"], "ans": 1, "exp": "النقر بزر الفأرة الأيمن يفتح قائمة الخيارات السياقية." }
+            ],
+            "intermediate": [
+                { "q": "1. ما هو اختصار لوحة المفاتيح لنسخ النص أو الملف المحدد؟", "opts": ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"], "ans": 2, "exp": "Ctrl + C ينسخ العنصر المحدد إلى الحافظة." },
+                { "q": "2. ما هو الامتداد القياسي لملفات تثبيت البرامج في نظام ويندوز؟", "opts": [".docx", ".exe", ".mp3", ".jpg"], "ans": 1, "exp": "امتداد .exe هو صيغة الملفات التنفيذية وتثبيت البرامج في ويندوز." },
+                { "q": "3. أين تُحفظ الملفات المحمّلة من متصفح الويب افتراضياً؟", "opts": ["سلة المحذوفات", "مجلد التنزيلات (Downloads)", "لوحة التحكم", "القرص D مباشرة"], "ans": 1, "exp": "يحفظ المتصفح الملفات المحمّلة في مجلد Downloads افتراضياً." },
+                { "q": "4. ما هي الطريقة الصحيحة لإزالة برنامج مثبت من جذوره في ويندوز؟", "opts": ["حذف أيقونته من سطح المكتب", "Settings > Apps أو Control Panel > Uninstall", "إعادة تسمية مجلده", "إعادة تشغيل الجهاز"], "ans": 1, "exp": "أداة Uninstall تزيل ملفات البرنامج وسجلاته بشكل نظيف وكامل." },
+                { "q": "5. أي اختصار يفتح مستكشف الملفات (File Explorer) فوراً؟", "opts": ["Win + E", "Win + L", "Ctrl + P", "Alt + F4"], "ans": 0, "exp": "Win + E يفتح نافذة مستكشف الملفات مباشرة." },
+                { "q": "6. ماذا يفعل الاختصار Ctrl + Z؟", "opts": ["يحفظ الملف", "يتراجع عن آخر خطوة قمت بها", "يغلق المتصفح", "يطبع الصفحة"], "ans": 1, "exp": "Ctrl + Z هو اختصار التراجع (Undo)." },
+                { "q": "7. عند تثبيت برنامج مجاني، ماذا يجب أن تفعل إذا ظهرت خيارات لبرامج إعلانية إضافية؟", "opts": ["الموافقة عليها جميعاً", "إلغاء تحديدها قبل الضغط على Install", "إطفاء الحاسوب", "تغيير لغة الكيبورد"], "ans": 1, "exp": "إلغاء تحديد الإضافات يحمي حاسوبك من البرامج الإعلانية المرفقة." },
+                { "q": "8. ما وظيفة وضع التصفح الخفي (Incognito Mode) في المتصفح؟", "opts": ["تسريع المعالج", "عدم حفظ سجل التصفح على الجهاز بعد إغلاق النافذة", "حذف نظام ويندوز", "تثبيت التعريفات"], "ans": 1, "exp": "التصفح الخفي لا يحتفظ بسجل المواقع والبيانات المؤقتة محلياً." },
+                { "q": "9. أي اختصار يسمح بإعادة تسمية الملف أو المجلد المحدد بسرعة؟", "opts": ["F2", "F1", "Esc", "Tab"], "ans": 0, "exp": "مفتاح F2 يفعّل وضع تعديل اسم الملف أو المجلد المحدد." },
+                { "q": "10. ما هو الامتداد الخاص بملفات المستندات النصية في برنامج Microsoft Word؟", "opts": [".xlsx", ".docx", ".pptx", ".zip"], "ans": 1, "exp": ".docx هو الامتداد القياسي لمستندات مايكروسوفت وورد." }
+            ],
+            "advanced": [
+                { "q": "1. أي اختصار يفتح مدير المهام (Task Manager) لإغلاق برنامج متوقف عن الاستجابة؟", "opts": ["Ctrl + Shift + Esc", "Win + D", "Ctrl + A", "F5"], "ans": 0, "exp": "Ctrl + Shift + Esc يفتح مدير المهام مباشرة لإنهاء المهام المعلّقة." },
+                { "q": "2. على ماذا يدل وجود https:// مع رمز القفل 🔒 في شريط المتصفح؟", "opts": ["الموقع غير آمن", "الاتصال مشفّر وآمن لحماية بياناتك", "الإنترنت مفصول", "الملف مضغوط"], "ans": 1, "exp": "HTTPS يشفّر البيانات المتبادلة بينك وبين الموقع لحمايتها من التنصت." },
+                { "q": "3. أي أمر في موجه الأوامر (CMD) يعرض عنوان الشبكة IP الخاص بالحاسوب؟", "opts": ["cls", "ipconfig", "ver", "whoami"], "ans": 1, "exp": "أمر ipconfig يعرض إعدادات الشبكة وعنوان IP والبوابة الافتراضية." },
+                { "q": "4. ما المقصود بهجمات التصيد الإلكتروني (Phishing)؟", "opts": ["تنظيف القرص الصلب", "إرسال روابط مزيفة تنتحل صفة مواقع موثوقة لسرقة الحسابات", "تحديث التعريفات", "نسخ الملفات احتياطياً"], "ans": 1, "exp": "التصيد الإلكتروني يعتمد على الخداع لسرقة كلمات المرور والبيانات الحساسة." },
+                { "q": "5. ما فائدة تفعيل المصادقة الثنائية (2FA) على حساباتك؟", "opts": ["تغيير خلفية الشاشة", "إضافة طبقة حماية برمز مؤقت على هاتفك بجانب كلمة المرور", "حذف سلة المحذوفات", "تقليل سطوع الشاشة"], "ans": 1, "exp": "2FA يمنع اختراق الحساب حتى لو تم تسريب كلمة المرور." },
+                { "q": "6. أي أمر في CMD يُستخدم لتنظيف شاشة الأوامر من النصوص السابقة؟", "opts": ["dir", "cls", "systeminfo", "help"], "ans": 1, "exp": "أمر cls (Clear Screen) يمسح محتوى نافذة موجه الأوامر." },
+                { "q": "7. ما الاختصار السريع لقفل شاشة الحاسوب فوراً عند مغادرة مقعدك؟", "opts": ["Win + L", "Ctrl + C", "Alt + Tab", "Ctrl + S"], "ans": 0, "exp": "Win + L يقفل جلسة ويندوز فوراً لحماية خصوصيتك." },
+                { "q": "8. ما الفرق بين Delete و Shift + Delete عند حذف ملف في ويندوز؟", "opts": ["لا يوجد فرق", "Delete ينقل الملف للسلة، بينما Shift + Delete يحذفه نهائياً", "Shift + Delete ينسخ الملف", "Delete يغلق الحاسوب"], "ans": 1, "exp": "Shift + Delete يتجاوز سلة المحذوفات ويحذف الملف مباشرة." },
+                { "q": "9. ما وظيفة جدار الحماية (Firewall) في نظام ويندوز؟", "opts": ["مراقبة اتصالات الشبكة ومنع الوصول غير المصرح به", "تشغيل ملفات الفيديو", "زيادة حجم القرص الصلب", "طباعة المستندات"], "ans": 0, "exp": "جدار الحماية يصد الاتصالات المشبوهة ويحمي الجهاز على الشبكة." },
+                { "q": "10. ما أفضل إجراء لحماية ملفاتك المهمة من الفقدان عند تعطل القرص الصلب؟", "opts": ["وضعها في سلة المحذوفات", "الاحتفاظ بنسخة احتياطية (Backup) على فلاش USB أو السحابة", "تغيير اسمها فقط", "إخفاء أيقونات سطح المكتب"], "ans": 1, "exp": "النسخ الاحتياطي المنتظم يضمن استرجاع بياناتك في أي طارئ." }
+            ]
+        }
+    }
+    </script>
+
+    <!-- =========================================================================
+         شريط الإعلان العلوي ومتابعة التقدم الدراسي
+         ========================================================================= -->
+    <div class="bg-gradient-to-l from-blue-950 via-sky-900 to-emerald-950 text-white text-xs py-2 px-4 border-b border-sky-400/20">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-bold">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 font-black text-[11px]">موسوعة تفاعلية</span>
+                <span>أهلاً بكم في المرجع الشامل لتعلم الحاسوب ونظام ويندوز • تعلّم عملياً واحصل على شهادتك!</span>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+                <span class="bg-white/10 px-2.5 py-0.5 rounded-full font-bold text-emerald-300">
+                    إنجازك: <strong id="completed-lessons-badge" class="font-mono">0 / 8</strong> محاور
+                </span>
+                <span class="text-sky-200 font-semibold hidden sm:inline">
+                    القراءة: <strong id="reading-progress-text" class="font-mono text-amber-300">0%</strong>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         الهيدر اللاصق مع البحث الفوري وأدوات الوصول
+         ========================================================================= -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="w-full h-1 bg-slate-200 dark:bg-slate-800">
+            <div id="reading-progress-bar" class="h-full bg-gradient-to-l from-sky-500 via-blue-600 to-emerald-500 transition-all duration-150" style="width: 0%"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- الهوية والشعار -->
+                <a href="#hero-top" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-950 via-blue-700 to-emerald-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 id="render-site-title" class="font-black text-sm sm:text-lg text-blue-950 dark:text-white leading-tight">الموسوعة الشاملة لتعلم الحاسوب من الصفر</h1>
+                        <p id="render-site-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-bold">مشروع تعليمي تفاعلي متكامل • مادة الحاسوب وتقنية المعلومات</p>
+                    </div>
+                </a>
+
+                <!-- شريط البحث الفوري مع زر المسح X -->
+                <div class="relative flex-1 max-w-md order-3 lg:order-2 w-full">
+                    <input type="text" id="global-search-input" placeholder="🔍 ابحث في المحاور، المصطلحات، أو الاختصارات..."
+                        class="w-full pl-10 pr-4 py-2 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-950 focus:border-sky-500 focus:outline-none text-xs sm:text-sm font-semibold transition">
+                    <button type="button" id="btn-clear-search" title="مسح البحث"
+                        class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-white text-xs font-black flex items-center justify-center hover:bg-red-500 hover:text-white transition">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- التحكم بحجم الخط والوضع الليلي -->
+                <div class="flex items-center gap-2 order-2 lg:order-3">
+                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 border border-slate-200 dark:border-slate-700 text-xs font-black">
+                        <button type="button" id="btn-font-dec" title="تصغير الخط" class="px-2 py-1 rounded-lg hover:bg-white dark:hover:bg-slate-700 transition">A-</button>
+                        <button type="button" id="btn-font-reset" title="الخط الافتراضي" class="px-2 py-1 rounded-lg hover:bg-white dark:hover:bg-slate-700 transition text-sky-600 dark:text-sky-400">A</button>
+                        <button type="button" id="btn-font-inc" title="تكبير الخط" class="px-2 py-1 rounded-lg hover:bg-white dark:hover:bg-slate-700 transition">A+</button>
+                    </div>
+
+                    <button type="button" id="btn-dark-mode" title="تبديل الوضع الليلي والنهاري"
+                        class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-sm transition">
+                        <span id="dark-mode-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- روابط التنقل السريعة -->
+            <nav aria-label="أقسام الموسوعة" class="flex items-center gap-1.5 overflow-x-auto pt-2.5 mt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs font-extrabold">
+                <a href="#modules-section" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white shrink-0 transition">📚 المحاور التعليمية (<span id="nav-modules-count">8</span>)</a>
+                <a href="#interactive-lab-section" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 shrink-0 transition">🖥️ المختبر التفاعلي (4 محاكيات)</a>
+                <a href="#shortcuts-section" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 shrink-0 transition">⌨️ الاختصارات</a>
+                <a href="#glossary-section" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 shrink-0 transition">📖 قاموس المصطلحات</a>
+                <a href="#quiz-section" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-500 shrink-0 transition">🏆 الاختبار الذكي والشهادة</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         1. قسم البداية والاعتماد الأكاديمي (HERO SECTION)
+         ========================================================================= -->
+    <section id="hero-top" class="bg-gradient-to-b from-slate-950 via-blue-950 to-slate-900 text-white py-12 sm:py-16 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 relative z-10">
+            <div class="text-center space-y-5 max-w-4xl mx-auto">
+                <!-- شارات الاعتماد الأكاديمي -->
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <span class="px-4 py-1.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs sm:text-sm font-black">
+                        🎓 إعداد الطالب: <span id="render-hero-student">haider salah Muhammad</span>
+                    </span>
+                    <span class="px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs sm:text-sm font-black">
+                        👩‍🏫 إشراف المعلمة: <span id="render-hero-teacher">hanan</span>
+                    </span>
+                </div>
+
+                <h2 id="render-hero-headline" class="text-3xl sm:text-5xl font-black leading-tight">
+                    رحلتك المتكاملة لإتقان الحاسوب ونظام Windows 10/11
+                </h2>
+
+                <p id="render-hero-desc" class="text-slate-300 text-sm sm:text-lg leading-relaxed max-w-3xl mx-auto">
+                    موسوعة تعليمية شاملة مصممة بأسلوب تفاعلي يحاكي العمل الحقيقي داخل الحاسوب: تشغيل وإيقاف النظام، سطح المكتب، المكونات المادية والبرمجية، إدارة الملفات، التثبيت الآمن للبرامج، موجه الأوامر CMD، مدير المهام، الأمان الرقمي، واختبار تقييمي بشهادة تفوق معتمدة.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <a href="#interactive-lab-section" class="px-6 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm shadow-lg transition">
+                        🖥️ ادخل إلى المختبر التفاعلي
+                    </a>
+                    <a href="#quiz-section" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-lg transition">
+                        🏆 ابدأ الاختبار الذكي (30 سؤالاً)
+                    </a>
+                </div>
+            </div>
+
+            <!-- بطاقات ملخص سريعة -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-4">
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-4 text-center">
+                    <div id="stat-modules-num" class="text-2xl sm:text-3xl font-black text-sky-400">8</div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-300 mt-1">محاور تعليمية مفصّلة</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-4 text-center">
+                    <div class="text-2xl sm:text-3xl font-black text-emerald-400">4</div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-300 mt-1">محاكيات تطبيقية حية</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-4 text-center">
+                    <div id="stat-glossary-num" class="text-2xl sm:text-3xl font-black text-amber-400">16</div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-300 mt-1">مصطلحاً تقنياً معتمداً</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-4 text-center">
+                    <div class="text-2xl sm:text-3xl font-black text-purple-400">30</div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-300 mt-1">سؤالاً تقييمياً وشهادة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         2. القسم الأول: المحاور التعليمية الشاملة الثمانية
+         ========================================================================= -->
+    <section id="modules-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="space-y-2">
+                <span class="px-3.5 py-1 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-900 dark:text-sky-300 font-extrabold text-xs">القسم الأول • المنهج الدراسي الشامل</span>
+                <h2 class="text-2xl sm:text-4xl font-black">المحاور التعليمية الثمانية</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">تصفّح المحاور حسب التصنيف، افتح نافذة الخطوات التفصيلية، وحدد المحاور التي أتممتها.</p>
+            </div>
+
+            <!-- أزرار تصفية المحاور -->
+            <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+                <button type="button" data-mod-cat="الكل" class="mod-cat-btn px-3.5 py-2 rounded-xl bg-blue-600 text-white shadow">الكل</button>
+                <button type="button" data-mod-cat="الأساسيات" class="mod-cat-btn px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500">الأساسيات</button>
+                <button type="button" data-mod-cat="نظام ويندوز" class="mod-cat-btn px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500">نظام ويندوز</button>
+                <button type="button" data-mod-cat="البرامج والملفات" class="mod-cat-btn px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500">البرامج والملفات</button>
+                <button type="button" data-mod-cat="الإنترنت والأمان" class="mod-cat-btn px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500">الإنترنت والأمان</button>
+            </div>
+        </div>
+
+        <!-- حاوية بطاقات المحاور -->
+        <div id="lessons-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- =========================================================================
+         3. القسم الثاني: المختبر التفاعلي للحاسوب (4 محاكيات واقعية)
+         ========================================================================= -->
+    <section id="interactive-lab-section" class="bg-white dark:bg-slate-900/60 border-y border-slate-200 dark:border-slate-800 py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="px-3.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-900 dark:text-emerald-300 font-extrabold text-xs">القسم الثاني • المختبر التطبيقي الحي</span>
+                <h2 class="text-2xl sm:text-4xl font-black">المختبر التفاعلي للحاسوب ونظام ويندوز</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">تنقّل بين المحاكيات الأربعة لتطبيق ما تعلمته عملياً على سطح المكتب وتثبيت البرامج وموجه الأوامر ومدير المهام.</p>
+            </div>
+
+            <!-- أزرار التبويبات الأربعة -->
+            <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-black">
+                <button type="button" data-lab-tab="lab-desktop" class="lab-tab-btn px-4 py-3 rounded-2xl bg-blue-600 text-white shadow-md transition">
+                    1. 🖥️ محاكي سطح مكتب ويندوز 10/11
+                </button>
+                <button type="button" data-lab-tab="lab-installer" class="lab-tab-btn px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 transition">
+                    2. 📦 محاكي التحميل والتثبيت الآمن
+                </button>
+                <button type="button" data-lab-tab="lab-cmd" class="lab-tab-btn px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 transition">
+                    3. &gt;_ محاكي موجه الأوامر CMD
+                </button>
+                <button type="button" data-lab-tab="lab-taskmgr" class="lab-tab-btn px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 transition">
+                    4. 📊 محاكي مدير المهام Task Manager
+                </button>
+            </div>
+
+            <!-- المحاكي 1: سطح مكتب ويندوز 10/11 -->
+            <div id="lab-desktop" class="lab-panel max-w-5xl mx-auto">
+                <div class="bg-slate-900 rounded-3xl p-2 sm:p-4 shadow-2xl border-4 border-slate-800">
+                    <div id="win-screen-surface" class="win-wallpaper rounded-2xl overflow-hidden relative min-h-[480px] sm:min-h-[520px] flex flex-col justify-between select-none border border-sky-500/30">
+
+                        <!-- شاشة السكون / الإطفاء عند اختيار Power -->
+                        <div id="win-power-overlay" class="hidden absolute inset-0 bg-slate-950/95 z-40 flex flex-col items-center justify-center p-6 text-center text-white space-y-4">
+                            <div id="win-power-icon" class="text-5xl animate-pulse">⏻</div>
+                            <h3 id="win-power-title" class="text-xl sm:text-2xl font-black text-sky-400">تم إيقاف تشغيل الحاسوب (Shut Down)</h3>
+                            <p id="win-power-desc" class="text-xs sm:text-sm text-slate-400 max-w-md">تم إغلاق النظام بأمان وحفظ جميع الإعدادات.</p>
+                            <button type="button" id="btn-wake-pc" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg transition">
+                                ⏻ تشغيل الحاسوب (Power On)
+                            </button>
+                        </div>
+
+                        <!-- زهرة ويندوز المضيئة -->
+                        <div class="hidden lg:grid grid-cols-2 gap-3 w-56 h-48 absolute left-14 top-1/2 -translate-y-1/2 opacity-75 pointer-events-none">
+                            <div class="win-petal rounded-sm"></div>
+                            <div class="win-petal rounded-sm"></div>
+                            <div class="win-petal rounded-sm"></div>
+                            <div class="win-petal rounded-sm"></div>
+                        </div>
+
+                        <!-- أيقونات سطح المكتب -->
+                        <div class="p-4 sm:p-6 grid grid-cols-4 sm:grid-cols-2 gap-3 w-full sm:w-64 relative z-10">
+                            <button type="button" data-win-app="app-this-pc" class="win-icon-trigger flex flex-col items-center p-2.5 rounded-xl hover:bg-white/15 focus:bg-sky-500/35 transition text-center">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-b from-sky-400 to-blue-700 flex items-center justify-center text-2xl shadow-lg border border-white/30">💻</div>
+                                <span class="text-xs font-bold text-white drop-shadow mt-1.5 leading-tight">جهاز الكمبيوتر<br><span class="text-[10px] text-sky-200 font-normal">This PC</span></span>
+                            </button>
+
+                            <button type="button" data-win-app="app-recycle" class="win-icon-trigger flex flex-col items-center p-2.5 rounded-xl hover:bg-white/15 focus:bg-sky-500/35 transition text-center">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-b from-slate-200 to-slate-400 flex items-center justify-center text-2xl shadow-lg border border-white/40">🗑️</div>
+                                <span class="text-xs font-bold text-white drop-shadow mt-1.5 leading-tight">سلة المحذوفات<br><span class="text-[10px] text-sky-200 font-normal">Recycle Bin</span></span>
+                            </button>
+
+                            <button type="button" data-win-app="app-documents" class="win-icon-trigger flex flex-col items-center p-2.5 rounded-xl hover:bg-white/15 focus:bg-sky-500/35 transition text-center">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 flex items-center justify-center text-2xl shadow-lg border border-white/30">📁</div>
+                                <span class="text-xs font-bold text-white drop-shadow mt-1.5 leading-tight">مجلداتي<br><span class="text-[10px] text-sky-200 font-normal">My Folders</span></span>
+                            </button>
+
+                            <button type="button" data-win-app="app-browser" class="win-icon-trigger flex flex-col items-center p-2.5 rounded-xl hover:bg-white/15 focus:bg-sky-500/35 transition text-center">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-b from-emerald-400 to-cyan-600 flex items-center justify-center text-2xl shadow-lg border border-white/30">🌐</div>
+                                <span class="text-xs font-bold text-white drop-shadow mt-1.5 leading-tight">المتصفح<br><span class="text-[10px] text-sky-200 font-normal">Browser</span></span>
+                            </button>
+                        </div>
+
+                        <!-- النوافذ المفتوحة داخل سطح المكتب -->
+                        <div class="px-3 sm:px-0 sm:absolute sm:left-6 sm:top-6 sm:w-[445px] z-20 mb-4 sm:mb-0">
+                            <!-- نافذة جهاز الكمبيوتر -->
+                            <div id="app-this-pc" class="desktop-app-box bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-300 dark:border-slate-700 overflow-hidden">
+                                <div class="bg-slate-900 text-white px-4 py-2 flex items-center justify-between text-xs">
+                                    <span class="font-bold">💻 جهاز الكمبيوتر (This PC)</span>
+                                    <button type="button" class="btn-close-desktop-app px-2 py-0.5 rounded hover:bg-red-600 font-bold">✕</button>
+                                </div>
+                                <div class="p-4 space-y-3 text-xs text-slate-800 dark:text-slate-200">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" dir="ltr">
+                                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
+                                            <div class="font-bold flex justify-between"><span>💿 Local Disk (C:)</span><span class="text-sky-600">Windows</span></div>
+                                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div class="w-3/5 h-full bg-sky-500"></div></div>
+                                            <div class="text-[10px] text-slate-500">128 GB free of 256 GB</div>
+                                        </div>
+                                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
+                                            <div class="font-bold flex justify-between"><span>💾 Data (D:)</span><span class="text-emerald-600">Files</span></div>
+                                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div class="w-1/4 h-full bg-emerald-500"></div></div>
+                                            <div class="text-[10px] text-slate-500">410 GB free of 512 GB</div>
+                                        </div>
+                                    </div>
+                                    <p class="bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 p-2.5 rounded-xl">
+                                        💡 القرص <strong>(C:)</strong> مخصص لنظام التشغيل والبرامج، والقرص <strong>(D:)</strong> لحفظ مشاريعك وملفاتك بأمان.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- نافذة مجلداتي (إنشاء / إعادة تسمية / حذف مجلد) -->
+                            <div id="app-documents" class="desktop-app-box hidden bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-300 dark:border-slate-700 overflow-hidden">
+                                <div class="bg-slate-900 text-white px-4 py-2 flex items-center justify-between text-xs">
+                                    <span class="font-bold">📁 مجلداتي (My Folders)</span>
+                                    <button type="button" class="btn-close-desktop-app px-2 py-0.5 rounded hover:bg-red-600 font-bold">✕</button>
+                                </div>
+                                <div class="p-4 space-y-3 text-xs text-slate-800 dark:text-slate-200">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <button type="button" id="btn-create-sim-folder" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold">➕ مجلد جديد</button>
+                                        <span class="text-slate-400 text-[11px]">استخدم ✏️ للتسمية و 🗑️ للحذف</span>
+                                    </div>
+                                    <div id="sim-folders-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <div class="sim-folder-item p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-1">
+                                            <span class="sim-folder-label truncate">📁 بحوث_الحاسوب</span>
+                                            <div class="flex items-center gap-1 shrink-0">
+                                                <button type="button" class="btn-rename-sim-folder text-sky-600 hover:text-sky-400 font-bold px-1" title="إعادة تسمية (F2)">✏️</button>
+                                                <button type="button" class="btn-del-sim-folder text-red-500 hover:text-red-700 font-bold px-1" title="نقل للسلة">🗑️</button>
+                                            </div>
+                                        </div>
+                                        <div class="sim-folder-item p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-1">
+                                            <span class="sim-folder-label truncate">📄 ملخص_الدرس.pdf</span>
+                                            <div class="flex items-center gap-1 shrink-0">
+                                                <button type="button" class="btn-rename-sim-folder text-sky-600 hover:text-sky-400 font-bold px-1" title="إعادة تسمية (F2)">✏️</button>
+                                                <button type="button" class="btn-del-sim-folder text-red-500 hover:text-red-700 font-bold px-1" title="نقل للسلة">🗑️</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- نافذة سلة المحذوفات -->
+                            <div id="app-recycle" class="desktop-app-box hidden bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-300 dark:border-slate-700 overflow-hidden">
+                                <div class="bg-slate-900 text-white px-4 py-2 flex items-center justify-between text-xs">
+                                    <span class="font-bold">🗑️ سلة المحذوفات (Recycle Bin)</span>
+                                    <button type="button" class="btn-close-desktop-app px-2 py-0.5 rounded hover:bg-red-600 font-bold">✕</button>
+                                </div>
+                                <div class="p-4 space-y-3 text-xs text-slate-800 dark:text-slate-200">
+                                    <div id="sim-recycle-box" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                                        📝 ملف_تجريبي_محذوف.txt
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button type="button" id="btn-sim-restore" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white font-bold">♻️ استعادة (Restore)</button>
+                                        <button type="button" id="btn-sim-empty" class="flex-1 py-2 rounded-xl bg-red-600 text-white font-bold">🔥 إفراغ السلة</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- نافذة المتصفح الآمن -->
+                            <div id="app-browser" class="desktop-app-box hidden bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-300 dark:border-slate-700 overflow-hidden">
+                                <div class="bg-slate-900 text-white px-4 py-2 flex items-center justify-between text-xs">
+                                    <span class="font-bold">🌐 المتصفح الآمن (HTTPS Browser)</span>
+                                    <button type="button" class="btn-close-desktop-app px-2 py-0.5 rounded hover:bg-red-600 font-bold">✕</button>
+                                </div>
+                                <div class="p-4 space-y-3 text-xs text-slate-800 dark:text-slate-200">
+                                    <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl border border-emerald-500/40 font-mono" dir="ltr">
+                                        <span class="text-emerald-600 font-black">🔒 https://</span>
+                                        <span class="truncate">haider1544.github.io/computer-guide/</span>
+                                    </div>
+                                    <p class="leading-relaxed">
+                                        ✅ علامة القفل وبروتوكول <strong>https://</strong> يؤكدان أن الاتصال مشفّر وآمن ضد التنصت، وأنك تتصفح الموقع الرسمي.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- قائمة ابدأ وقائمة الطاقة (Power Menu) -->
+                        <div id="win-start-menu" class="hidden absolute bottom-12 right-3 w-72 sm:w-80 bg-slate-900/95 backdrop-blur-xl border border-slate-700 rounded-2xl shadow-2xl text-white z-30 p-4 space-y-3">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-2 text-xs">
+                                <span class="font-black text-sky-400">⊞ قائمة ابدأ (Start)</span>
+                                <span class="text-slate-300 font-bold">haider salah</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+                                <button type="button" data-win-app="app-this-pc" class="win-icon-trigger p-2 rounded-xl bg-slate-800 hover:bg-sky-600 text-right">💻 جهاز الكمبيوتر</button>
+                                <button type="button" data-win-app="app-documents" class="win-icon-trigger p-2 rounded-xl bg-slate-800 hover:bg-sky-600 text-right">📁 مجلداتي</button>
+                                <button type="button" data-win-app="app-recycle" class="win-icon-trigger p-2 rounded-xl bg-slate-800 hover:bg-sky-600 text-right">🗑️ السلة</button>
+                                <button type="button" data-win-app="app-browser" class="win-icon-trigger p-2 rounded-xl bg-slate-800 hover:bg-sky-600 text-right">🌐 المتصفح</button>
+                            </div>
+                            <div class="pt-2 border-t border-slate-800 space-y-1.5">
+                                <div class="text-[11px] text-slate-400 font-bold">⏻ خيارات الطاقة (جرّب الفرق عملياً):</div>
+                                <div class="grid grid-cols-3 gap-1.5 text-[11px] font-black">
+                                    <button type="button" data-power-mode="sleep" class="btn-power-action py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 border border-amber-500/30">🌙 سكون</button>
+                                    <button type="button" data-power-mode="restart" class="btn-power-action py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/40 text-sky-300 border border-sky-500/30">🔄 إعادة تشغيل</button>
+                                    <button type="button" data-power-mode="shutdown" class="btn-power-action py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-300 border border-red-500/30">⏻ إيقاف</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- شريط المهام السفلي (Taskbar) -->
+                        <div class="bg-slate-950/95 backdrop-blur-md border-t border-slate-700 px-3 py-1.5 flex items-center justify-between text-white relative z-30">
+                            <button type="button" id="btn-win-start" class="px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow transition">
+                                <span>⊞</span>
+                                <span>ابدأ (Start)</span>
+                            </button>
+
+                            <div class="flex items-center gap-3 text-[11px] font-mono text-slate-200">
+                                <span>عربي</span>
+                                <span>📶</span>
+                                <span>🔊</span>
+                                <span id="desktop-live-clock" class="font-bold text-sky-300">03:39 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المحاكي 2: التحميل والتثبيت الآمن (4 خطوات) -->
+            <div id="lab-installer" class="lab-panel hidden max-w-4xl mx-auto">
+                <div class="bg-slate-50 dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-lg space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black">معالج التحميل والتثبيت الآمن للبرامج (4 خطوات)</h3>
+                            <p class="text-xs text-slate-500">تدرّب على تمييز الزر الرسمي وتجاوز خطوات المعالج دون تثبيت برمجيات مرافقة ضارة.</p>
+                        </div>
+                        <span id="installer-step-pill" class="px-3.5 py-1 rounded-full bg-blue-600 text-white font-black text-xs">الخطوة 1 من 4</span>
+                    </div>
+
+                    <!-- الخطوة 1 -->
+                    <div id="inst-step-1" class="inst-step-view space-y-4">
+                        <div class="bg-white dark:bg-slate-950 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                            <div class="flex items-center gap-2 text-xs font-mono bg-slate-100 dark:bg-slate-900 px-3 py-2 rounded-xl" dir="ltr">
+                                <span class="text-emerald-600 font-bold">🔒 https://www.videolan.org/vlc/</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold">أمامك صفحة تحميل برنامج VLC؛ أي زر تختار للتحميل الآمن؟</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <button type="button" data-dl-choice="ad1" class="btn-dl-test p-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs shadow">
+                                    ⬇ DOWNLOAD NOW (Fast Ad)
+                                </button>
+                                <button type="button" data-dl-choice="official" class="btn-dl-test p-3 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-black text-xs shadow">
+                                    🟠 تنزيل VLC الرسمي (vlc-3.0.21-win64.exe)
+                                </button>
+                                <button type="button" data-dl-choice="ad2" class="btn-dl-test p-3 rounded-2xl bg-blue-500 hover:bg-blue-600 text-white font-black text-xs shadow">
+                                    ▶ Start Driver_Pack_Setup.zip
+                                </button>
+                            </div>
+                            <div id="dl-choice-feedback" class="hidden p-3 rounded-xl text-xs font-extrabold"></div>
+                        </div>
+                    </div>
+
+                    <!-- الخطوة 2 -->
+                    <div id="inst-step-2" class="inst-step-view hidden space-y-4">
+                        <div class="bg-white dark:bg-slate-950 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3 text-xs sm:text-sm">
+                            <div class="font-mono font-bold text-blue-600 dark:text-sky-400" dir="ltr">Setup Wizard - License Agreement</div>
+                            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-xs leading-relaxed">
+                                GNU General Public License: هذا البرنامج مجاني ومفتوح المصدر. يرجى مراجعة اتفاقية الاستخدام للمتابعة إلى خيارات التثبيت.
+                            </div>
+                            <button type="button" id="btn-inst-to-3" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs">
+                                التالي &gt; أوافق على الاتفاقية (Next / I Agree)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- الخطوة 3 -->
+                    <div id="inst-step-3" class="inst-step-view hidden space-y-4">
+                        <div class="bg-white dark:bg-slate-950 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3 text-xs sm:text-sm">
+                            <div class="font-bold text-amber-600 dark:text-amber-400">⚠️ التثبيت المخصص (Custom): ألغِ تحديد الإضافات الإعلانية غير المرغوبة قبل التثبيت:</div>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <input type="checkbox" checked disabled class="w-4 h-4 accent-blue-600">
+                                <span>تثبيت ملفات البرنامج الأساسية (Standard Core Files)</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 cursor-pointer">
+                                <input type="checkbox" id="chk-bloatware-offer" checked class="w-4 h-4 accent-red-600">
+                                <span>تثبيت شريط بحث إضافي وتغيير الصفحة الرئيسية للمتصفح (برمجية مرافقة)</span>
+                            </label>
+                            <div id="bloatware-warning-msg" class="hidden text-xs font-bold text-red-600">
+                                ⚠️ تنبيه: ألغِ علامة الصح من الخيار الثاني أولاً حتى تحمي متصفحك من الإضافات المزعجة!
+                            </div>
+                            <button type="button" id="btn-inst-to-4" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs">
+                                تثبيت الآن (Install) &gt;
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- الخطوة 4 -->
+                    <div id="inst-step-4" class="inst-step-view hidden space-y-4 text-center">
+                        <div class="bg-white dark:bg-slate-950 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+                            <div class="text-4xl">🎉</div>
+                            <h4 class="font-black text-base sm:text-lg text-emerald-600 dark:text-emerald-400">اكتمل التثبيت بنجاح ونظافة تامة (Finish)!</h4>
+                            <div class="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden max-w-md mx-auto">
+                                <div class="h-full bg-emerald-500" style="width: 100%"></div>
+                            </div>
+                            <p class="text-xs text-slate-500">تعلّمت بنجاح: التحميل من المصدر الرسمي + قراءة الاتفاقية + رفض البرمجيات المرافقة.</p>
+                            <button type="button" id="btn-inst-restart" class="px-5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold text-xs">🔄 إعادة التجربة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المحاكي 3: موجه الأوامر التفاعلي CMD -->
+            <div id="lab-cmd" class="lab-panel hidden max-w-4xl mx-auto">
+                <div class="bg-slate-950 rounded-3xl p-4 sm:p-6 shadow-2xl border-2 border-slate-700 text-slate-100 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3 text-xs">
+                        <span class="font-mono font-bold text-emerald-400" dir="ltr">&gt;_ Command Prompt (CMD Simulator)</span>
+                        <span class="text-slate-400">اختر أمراً أو اكتبه في الأسفل</span>
+                    </div>
+
+                    <div id="cmd-terminal-screen" class="h-56 overflow-y-auto bg-black rounded-2xl p-4 font-mono text-xs space-y-2 border border-slate-800 leading-relaxed" dir="ltr">
+                        <div class="text-sky-400">Microsoft Windows [Version 10.0.22631.4460]</div>
+                        <div class="text-slate-400" dir="rtl">الأوامر المتاحة: <code class="text-amber-300">help</code>, <code class="text-amber-300">dir</code>, <code class="text-amber-300">ver</code>, <code class="text-amber-300">systeminfo</code>, <code class="text-amber-300">ipconfig</code>, <code class="text-amber-300">date</code>, <code class="text-amber-300">time</code>, <code class="text-amber-300">whoami</code>, <code class="text-amber-300">echo</code>, <code class="text-amber-300">cls</code></div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2" dir="ltr">
+                        <button type="button" data-cmd-run="help" class="cmd-chip-btn px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-sky-700 font-mono text-xs font-bold transition">help</button>
+                        <button type="button" data-cmd-run="systeminfo" class="cmd-chip-btn px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-sky-700 font-mono text-xs font-bold transition">systeminfo</button>
+                        <button type="button" data-cmd-run="ipconfig" class="cmd-chip-btn px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-sky-700 font-mono text-xs font-bold transition">ipconfig</button>
+                        <button type="button" data-cmd-run="dir" class="cmd-chip-btn px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-sky-700 font-mono text-xs font-bold transition">dir</button>
+                        <button type="button" data-cmd-run="ver" class="cmd-chip-btn px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-sky-700 font-mono text-xs font-bold transition">ver</button>
+                        <button type="button" data-cmd-run="whoami" class="cmd-chip-btn px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-sky-700 font-mono text-xs font-bold transition">whoami</button>
+                        <button type="button" data-cmd-run="date" class="cmd-chip-btn px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-sky-700 font-mono text-xs font-bold transition">date</button>
+                        <button type="button" data-cmd-run="time" class="cmd-chip-btn px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-sky-700 font-mono text-xs font-bold transition">time</button>
+                        <button type="button" data-cmd-run="echo Hello Computer Lab" class="cmd-chip-btn px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-sky-700 font-mono text-xs font-bold transition">echo</button>
+                        <button type="button" data-cmd-run="cls" class="cmd-chip-btn px-3 py-1.5 rounded-xl bg-red-900/70 hover:bg-red-700 font-mono text-xs font-bold transition">cls</button>
+                    </div>
+
+                    <form id="cmd-terminal-form" class="flex items-center gap-2" dir="ltr">
+                        <span class="font-mono text-emerald-400 font-bold text-xs shrink-0">C:\Users\haider&gt;</span>
+                        <input type="text" id="cmd-terminal-input" placeholder="اكتب الأمر هنا واضغط Enter..." autocomplete="off"
+                            class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 font-mono text-xs text-white focus:border-emerald-400 focus:outline-none">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs">تنفيذ</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- المحاكي 4: مدير المهام Task Manager -->
+            <div id="lab-taskmgr" class="lab-panel hidden max-w-4xl mx-auto">
+                <div class="bg-slate-50 dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-lg space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black">محاكي مدير المهام (Task Manager)</h3>
+                            <p class="text-xs text-slate-500">أحد البرامج متوقف عن الاستجابة ويستهلك 94% من المعالج! حدده واضغط إنهاء المهمة.</p>
+                        </div>
+                        <button type="button" id="btn-reset-taskmgr" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">🔄 إعادة المحاكاة</button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                            <span class="text-xs text-slate-400 block">استهلاك المعالج (CPU)</span>
+                            <strong id="tm-cpu-value" class="text-2xl font-mono font-black text-red-600">94%</strong>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                            <span class="text-xs text-slate-400 block">الذاكرة العشوائية (RAM)</span>
+                            <strong id="tm-ram-value" class="text-2xl font-mono font-black text-amber-500">7.5 / 8.0 GB</strong>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs sm:text-sm">
+                        <div id="frozen-app-row" class="p-3.5 rounded-2xl bg-red-50 dark:bg-red-950/40 border-2 border-red-400 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="font-black text-red-700 dark:text-red-300">⚠️ برنامج تحرير الفيديو (Not Responding - لا يستجيب)</span>
+                                <span class="block text-[11px] text-red-600/80 dark:text-red-400 font-mono">CPU: 86% | Memory: 4,920 MB</span>
+                            </div>
+                            <button type="button" id="btn-kill-frozen-app" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-xs shadow">
+                                🛑 إنهاء المهمة (End Task)
+                            </button>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <div>
+                                <span class="font-bold">🌐 متصفح الويب (Running)</span>
+                                <span class="block text-[11px] text-slate-400 font-mono">CPU: 5% | Memory: 610 MB</span>
+                            </div>
+                            <span class="text-emerald-600 font-bold text-xs">مستقر ✓</span>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <div>
+                                <span class="font-bold">🛡️ Windows Security (Running)</span>
+                                <span class="block text-[11px] text-slate-400 font-mono">CPU: 3% | Memory: 215 MB</span>
+                            </div>
+                            <span class="text-emerald-600 font-bold text-xs">مستقر ✓</span>
+                        </div>
+                    </div>
+
+                    <div id="tm-resolved-banner" class="hidden p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-400 text-emerald-900 dark:text-emerald-200 text-xs font-extrabold">
+                        ✅ أحسنت! تم إغلاق البرنامج المعلّق بنجاح وعاد استهلاك المعالج والذاكرة إلى الوضع الطبيعي المستقر.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         4. القسم الثالث: مستكشف اختصارات لوحة المفاتيح (12 اختصاراً)
+         ========================================================================= -->
+    <section id="shortcuts-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="space-y-2">
+                <span class="px-3.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-900 dark:text-sky-300 font-extrabold text-xs">القسم الثالث • مهارات السرعة</span>
+                <h2 class="text-2xl sm:text-4xl font-black">مستكشف اختصارات لوحة المفاتيح</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm">اضغط على أي اختصار لمشاهدة مفاتيحه المضيئة وشرح وظيفته العملية فوراً.</p>
+            </div>
+        </div>
+
+        <!-- شاشة العرض التفاعلية للاختصار المختار -->
+        <div class="bg-slate-900 text-white rounded-3xl p-6 border-2 border-slate-800 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="space-y-1 text-center sm:text-right">
+                <span class="text-xs font-bold text-sky-400">الاختصار المحدد حالياً:</span>
+                <h3 id="spotlight-sc-title" class="text-lg sm:text-2xl font-black">نسخ العنصر المحدد (Copy)</h3>
+                <p id="spotlight-sc-desc" class="text-xs sm:text-sm text-slate-300">ينسخ النص أو الملف المظلل إلى الحافظة دون حذفه من مكانه الأصلي.</p>
+            </div>
+            <div id="spotlight-sc-keys" class="flex items-center gap-2 font-mono text-base sm:text-xl font-black" dir="ltr">
+                <kbd class="px-4 py-2.5 rounded-2xl bg-sky-500 text-slate-950 shadow-lg border-b-4 border-sky-700">Ctrl</kbd>
+                <span class="text-slate-400">+</span>
+                <kbd class="px-4 py-2.5 rounded-2xl bg-sky-500 text-slate-950 shadow-lg border-b-4 border-sky-700">C</kbd>
+            </div>
+        </div>
+
+        <div id="shortcuts-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- =========================================================================
+         5. القسم الرابع: قاموس مصطلحات الحاسوب (16 مصطلحاً)
+         ========================================================================= -->
+    <section id="glossary-section" class="bg-white dark:bg-slate-900/60 border-y border-slate-200 dark:border-slate-800 py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div class="space-y-2">
+                    <span class="px-3.5 py-1 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-900 dark:text-purple-300 font-extrabold text-xs">القسم الرابع • المرجع المعرفي</span>
+                    <h2 class="text-2xl sm:text-4xl font-black">قاموس مصطلحات الحاسوب (<span id="glossary-count-title">16</span> مصطلحاً)</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">شرح مبسّط وواضح لأهم المصطلحات الإنجليزية والعربية في علوم الحاسوب والشبكات.</p>
+                </div>
+                <input type="text" id="glossary-search-box" placeholder="🔍 صفِّ المصطلحات (CPU, RAM, DNS, BIOS...)"
+                    class="w-full sm:w-80 px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:border-purple-500 focus:outline-none text-xs sm:text-sm font-bold">
+            </div>
+
+            <div id="glossary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         6. القسم الخامس: الاختبار الذكي ذو 3 مستويات + شهادة التفوق
+         ========================================================================= -->
+    <section id="quiz-section" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+            <span class="px-3.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-300 font-extrabold text-xs">القسم الخامس • التقييم النهائي (30 سؤالاً)</span>
+            <h2 class="text-2xl sm:text-4xl font-black">الاختبار الذكي وشهادة التفوق</h2>
+            <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">اختر المستوى المناسب (10 أسئلة لكل مستوى) وأجب عليها للحصول على شهادة التفوق القابلة للطباعة.</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-lg space-y-6">
+            <!-- اختيار المستوى -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-black">
+                <button type="button" data-level="beginner" class="quiz-level-tab p-3 rounded-2xl bg-blue-600 text-white shadow text-center transition">
+                    المستوى الأول: مبتدئ (10 أسئلة)
+                </button>
+                <button type="button" data-level="intermediate" class="quiz-level-tab p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 text-center transition">
+                    المستوى الثاني: متوسط (10 أسئلة)
+                </button>
+                <button type="button" data-level="advanced" class="quiz-level-tab p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 text-center transition">
+                    المستوى الثالث: متقدم (10 أسئلة)
+                </button>
+            </div>
+
+            <!-- شريط النتيجة وإعادة الاختبار -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-black">
+                    <span>النتيجة الحالية:</span>
+                    <span id="quiz-score-pill" class="px-3.5 py-1 rounded-full bg-emerald-600 text-white font-mono">0 / 10</span>
+                </div>
+                <button type="button" id="btn-reset-quiz" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-blue-500 text-xs font-extrabold transition">
+                    🔄 إعادة أسئلة هذا المستوى
+                </button>
+            </div>
+
+            <!-- إدخال اسم الطالب للشهادة -->
+            <div class="flex flex-col sm:flex-row items-center gap-3 text-xs sm:text-sm">
+                <label for="student-cert-input" class="font-extrabold shrink-0">✍️ اكتب اسمك ليُطبع على شهادة التفوق:</label>
+                <input type="text" id="student-cert-input" placeholder="اكتب اسمك الثلاثي هنا..."
+                    class="w-full sm:flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold focus:border-sky-500 focus:outline-none">
+            </div>
+
+            <!-- الأسئلة -->
+            <div id="quiz-cards-container" class="space-y-5"></div>
+
+            <!-- شهادة التفوق القابلة للطباعة -->
+            <div id="certificate-card" class="hidden mt-8 rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white border-4 border-amber-400 shadow-2xl text-center space-y-5">
+                <div class="text-5xl">🏆</div>
+                <div class="text-xs font-extrabold tracking-widest text-amber-300">شهادة تفوق وإتمام الاختبار التقييمي</div>
+                <h3 id="cert-site-title" class="text-2xl sm:text-3xl font-black text-white">الموسوعة الشاملة لتعلم الحاسوب من الصفر</h3>
+                <p class="text-sm sm:text-base text-slate-200 max-w-xl mx-auto leading-relaxed">
+                    تشهد إدارة المشروع بأن الطالب/المتدرب:
+                    <strong id="cert-student-display" class="block text-xl sm:text-2xl text-sky-300 mt-1">طالب متميز في مادة الحاسوب</strong>
+                    قد أتمّ بنجاح اختبارات الكفاءة العملية والنظرية في الحاسوب ونظام التشغيل Windows 10/11.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <span id="cert-grade-display" class="px-5 py-2 rounded-2xl bg-amber-400 text-slate-950 font-black text-sm sm:text-base shadow"></span>
+                    <span id="cert-date-display" class="px-4 py-2 rounded-2xl bg-white/10 text-sky-200 font-bold text-xs sm:text-sm"></span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-white/15 max-w-lg mx-auto text-xs sm:text-sm">
+                    <div class="bg-white/5 p-3.5 rounded-2xl">
+                        <span class="text-slate-400 block text-xs">إعداد الطالب:</span>
+                        <strong id="cert-credit-student" class="text-sky-300 text-base">haider salah Muhammad</strong>
+                    </div>
+                    <div class="bg-white/5 p-3.5 rounded-2xl">
+                        <span class="text-slate-400 block text-xs">إشراف المعلمة:</span>
+                        <strong id="cert-credit-teacher" class="text-amber-300 text-base">hanan</strong>
+                    </div>
+                </div>
+
+                <div class="pt-3">
+                    <button type="button" id="btn-print-cert" onclick="window.print()" class="px-6 py-3 rounded-2xl bg-white hover:bg-sky-100 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition">
+                        🖨️ طباعة الشهادة أو حفظها PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         الفوتر العام النظيف (بدون أي أزرار أو روابط إدارة)
+         ========================================================================= -->
+    <footer class="bg-slate-950 text-slate-300 pt-12 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+            <div class="text-white font-black text-xl flex items-center justify-center gap-2">
+                <span>💻</span>
+                <span id="render-footer-title">الموسوعة الشاملة لتعلم الحاسوب من الصفر</span>
+            </div>
+            <p id="render-footer-desc" class="text-sm text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                مرجع تعليمي تفاعلي متكامل مُعدّ خصيصاً لطلبة الحاسوب لتبسيط مفاهيم نظام ويندوز 10/11 والإنترنت والأمان الرقمي.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                <div class="bg-slate-900 border border-slate-800 px-5 py-2.5 rounded-2xl text-sm">
+                    <span class="text-slate-400">إعداد الطالب: </span>
+                    <strong id="render-footer-student" class="text-sky-400 font-black">haider salah Muhammad</strong>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 px-5 py-2.5 rounded-2xl text-sm">
+                    <span class="text-slate-400">إشراف المعلمة: </span>
+                    <strong id="render-footer-teacher" class="text-amber-400 font-black">hanan</strong>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-slate-900 text-xs text-slate-500">
+                © جميع الحقوق محفوظة — مشروع مادة الحاسوب التعليمي المتكامل
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         نافذة الشرح التفصيلي للمحاور (STEP-BY-STEP DETAIL MODAL)
+         ========================================================================= -->
+    <div id="lesson-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[88vh] rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden">
+            <div class="bg-slate-950 text-white px-6 py-4 flex items-center justify-between gap-3">
+                <div>
+                    <span id="modal-lesson-cat" class="text-[11px] font-extrabold text-sky-400 block"></span>
+                    <h3 id="modal-lesson-title" class="text-base sm:text-xl font-black leading-snug"></h3>
+                </div>
+                <button type="button" id="btn-close-lesson-modal" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-red-600 text-white font-black flex items-center justify-center shrink-0 transition">✕</button>
+            </div>
+            <div id="modal-lesson-body" class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         منطق التشغيل التفاعلي وقراءة البيانات الديناميكية من #site-data
+         ========================================================================= -->
+    <script>
+        const SHORTCUTS_DATA = [
+            { combo: ['Ctrl', 'C'], title: 'نسخ العنصر المحدد (Copy)', desc: 'ينسخ النص أو الملف المظلل إلى الحافظة دون حذفه.' },
+            { combo: ['Ctrl', 'V'], title: 'لصق العنصر (Paste)', desc: 'يلصق العنصر المنسوخ أو المقصوص في الموقع الجديد.' },
+            { combo: ['Ctrl', 'Z'], title: 'تراجع عن آخر خطوة (Undo)', desc: 'يتراجع فوراً عن آخر تعديل أو حذف قمت به.' },
+            { combo: ['Ctrl', 'A'], title: 'تحديد الكل (Select All)', desc: 'يحدد جميع النصوص أو الملفات الموجودة في النافذة دفعة واحدة.' },
+            { combo: ['Alt', 'Tab'], title: 'التبديل بين النوافذ', desc: 'يتنقل بسرعة بين البرامج والنوافذ المفتوحة.' },
+            { combo: ['Win', 'D'], title: 'إظهار سطح المكتب', desc: 'يصغّر جميع النوافذ المفتوحة ويعرض سطح المكتب فوراً.' },
+            { combo: ['Win', 'E'], title: 'فتح مستكشف الملفات', desc: 'يفتح نافذة File Explorer لاستعراض الأقراص والملفات.' },
+            { combo: ['Ctrl', 'Shift', 'Esc'], title: 'فتح مدير المهام', desc: 'يفتح Task Manager مباشرة لإغلاق البرامج المعلّقة.' },
+            { combo: ['F2'], title: 'إعادة تسمية (Rename)', desc: 'يسمح بتغيير اسم الملف أو المجلد المحدد فوراً.' },
+            { combo: ['F5'], title: 'تحديث الصفحة (Refresh)', desc: 'يعيد تحميل صفحة المتصفح أو محتوى النافذة الحالية.' },
+            { combo: ['Alt', 'F4'], title: 'إغلاق البرنامج النشط', desc: 'يغلق النافذة أو التطبيق المفتوح حالياً بسرعة.' },
+            { combo: ['Win', 'L'], title: 'قفل شاشة الحاسوب (Lock)', desc: 'يؤمّن الحاسوب ويقفل الشاشة فوراً لحماية خصوصيتك.' }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. تحليل كتلة البيانات المركزية #site-data
+            let siteData = { meta: {}, modules: [], glossary: [], quiz: {} };
+            try {
+                const rawJson = document.getElementById('site-data').textContent;
+                siteData = JSON.parse(rawJson);
+            } catch (err) {
+                console.error('Error parsing #site-data JSON:', err);
+            }
+
+            const meta = siteData.meta || {};
+            const modulesList = Array.isArray(siteData.modules) ? siteData.modules : [];
+            const glossaryList = Array.isArray(siteData.glossary) ? siteData.glossary : [];
+            const quizBank = siteData.quiz || {};
+
+            // تعبئة النصوص والاعتمادات الديناميكية من #site-data
+            if (meta.siteTitle) {
+                document.title = `${meta.siteTitle} | مشروع مادة الحاسوب`;
+                document.getElementById('render-site-title').textContent = meta.siteTitle;
+                document.getElementById('render-footer-title').textContent = meta.siteTitle;
+                document.getElementById('cert-site-title').textContent = meta.siteTitle;
+            }
+            if (meta.siteSubtitle) document.getElementById('render-site-subtitle').textContent = meta.siteSubtitle;
+            if (meta.studentName) {
+                document.getElementById('render-hero-student').textContent = meta.studentName;
+                document.getElementById('render-footer-student').textContent = meta.studentName;
+                document.getElementById('cert-credit-student').textContent = meta.studentName;
+            }
+            if (meta.teacherName) {
+                document.getElementById('render-hero-teacher').textContent = meta.teacherName;
+                document.getElementById('render-footer-teacher').textContent = meta.teacherName;
+                document.getElementById('cert-credit-teacher').textContent = meta.teacherName;
+            }
+            if (meta.heroHeadline) document.getElementById('render-hero-headline').textContent = meta.heroHeadline;
+            if (meta.heroDescription) document.getElementById('render-hero-desc').textContent = meta.heroDescription;
+            if (meta.footerDescription) document.getElementById('render-footer-desc').textContent = meta.footerDescription;
+
+            document.getElementById('nav-modules-count').textContent = modulesList.length;
+            document.getElementById('stat-modules-num').textContent = modulesList.length;
+            document.getElementById('stat-glossary-num').textContent = glossaryList.length;
+            document.getElementById('glossary-count-title').textContent = glossaryList.length;
+
+            // 2. الوضع الليلي وتكبير/تصغير الخط
+            const htmlEl = document.documentElement;
+            const darkIcon = document.getElementById('dark-mode-icon');
+            if (localStorage.getItem('cg_dark_mode') === 'true') {
+                htmlEl.classList.add('dark');
+                darkIcon.textContent = '☀️';
+            }
+
+            document.getElementById('btn-dark-mode').addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                const isDark = htmlEl.classList.contains('dark');
+                localStorage.setItem('cg_dark_mode', String(isDark));
+                darkIcon.textContent = isDark ? '☀️' : '🌙';
+            });
+
+            let currentFontSize = parseInt(localStorage.getItem('cg_font_size') || '100', 10);
+            htmlEl.style.fontSize = `${currentFontSize}%`;
+
+            document.getElementById('btn-font-inc').addEventListener('click', () => {
+                currentFontSize = Math.min(115, currentFontSize + 5);
+                htmlEl.style.fontSize = `${currentFontSize}%`;
+                localStorage.setItem('cg_font_size', String(currentFontSize));
+            });
+            document.getElementById('btn-font-dec').addEventListener('click', () => {
+                currentFontSize = Math.max(90, currentFontSize - 5);
+                htmlEl.style.fontSize = `${currentFontSize}%`;
+                localStorage.setItem('cg_font_size', String(currentFontSize));
+            });
+            document.getElementById('btn-font-reset').addEventListener('click', () => {
+                currentFontSize = 100;
+                htmlEl.style.fontSize = '100%';
+                localStorage.setItem('cg_font_size', '100');
+            });
+
+            // 3. شريط التقدم في القراءة
+            const progBar = document.getElementById('reading-progress-bar');
+            const progText = document.getElementById('reading-progress-text');
+            window.addEventListener('scroll', () => {
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = maxScroll > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100))) : 0;
+                progBar.style.width = `${pct}%`;
+                progText.textContent = `${pct}%`;
+            }, { passive: true });
+
+            // 4. عرض المحاور التعليمية الثمانية + تتبع الإنجاز + نافذة التفاصيل
+            let completedModules = [];
+            try {
+                completedModules = JSON.parse(localStorage.getItem('cg_completed_modules') || '[]');
+            } catch (e) { completedModules = []; }
+
+            let activeModCategory = 'الكل';
+            const lessonsContainer = document.getElementById('lessons-container');
+
+            function updateCompletedBadge() {
+                document.getElementById('completed-lessons-badge').textContent = `${completedModules.length} / ${modulesList.length}`;
+            }
+
+            function toggleModuleCompletion(modId) {
+                if (completedModules.includes(modId)) {
+                    completedModules = completedModules.filter(item => item !== modId);
+                } else {
+                    completedModules.push(modId);
+                }
+                localStorage.setItem('cg_completed_modules', JSON.stringify(completedModules));
+                updateCompletedBadge();
+                renderModules(document.getElementById('global-search-input').value);
+            }
+
+            function openModuleDetailModal(mod) {
+                document.getElementById('modal-lesson-cat').textContent = `المحور ${mod.num || ''} • ${mod.category || ''}`;
+                document.getElementById('modal-lesson-title').textContent = mod.title || '';
+
+                const imgHtml = mod.imageUrl && mod.imageUrl.trim()
+                    ? `<img src="${mod.imageUrl}" alt="${mod.title}" class="w-full max-h-64 object-cover rounded-2xl border border-slate-200 dark:border-slate-700">`
+                    : '';
+
+                const stepsHtml = (mod.steps || []).map((s, i) => `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-mono font-black text-xs flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                        <span>${s}</span>
+                    </div>
+                `).join('');
+
+                const isDone = completedModules.includes(mod.id);
+                document.getElementById('modal-lesson-body').innerHTML = `
+                    ${imgHtml}
+                    <p class="font-bold text-slate-700 dark:text-slate-200">${mod.summary || ''}</p>
+                    <div class="space-y-2.5">${stepsHtml}</div>
+                    ${mod.tip ? `<div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-r-4 border-amber-400 text-amber-950 dark:text-amber-200 font-bold text-xs">💡 نصيحة عملية: ${mod.tip}</div>` : ''}
+                    <div class="pt-2">
+                        <button type="button" id="btn-modal-complete" class="w-full py-3 rounded-2xl font-black text-xs sm:text-sm transition ${isDone ? 'bg-emerald-600 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white'}">
+                            ${isDone ? '✓ تم إتمام هذا المحور بنجاح' : '✓ تحديد هذا المحور كمكتمل'}
+                        </button>
+                    </div>
+                `;
+
+                document.getElementById('btn-modal-complete').addEventListener('click', () => {
+                    toggleModuleCompletion(mod.id);
+                    openModuleDetailModal(mod);
+                });
+
+                document.getElementById('lesson-detail-modal').classList.remove('hidden');
+            }
+
+            function renderModules(searchQuery = '') {
+                const q = searchQuery.trim().toLowerCase();
+                lessonsContainer.innerHTML = '';
+
+                modulesList.forEach(mod => {
+                    if (activeModCategory !== 'الكل' && mod.category !== activeModCategory) return;
+                    const fullText = `${mod.title} ${mod.summary} ${(mod.steps || []).join(' ')} ${mod.tip || ''}`.toLowerCase();
+                    if (q && !fullText.includes(q)) return;
+
+                    const isDone = completedModules.includes(mod.id);
+                    const card = document.createElement('article');
+                    card.className = `bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 ${isDone ? 'border-emerald-500/70' : 'border-slate-200 dark:border-slate-800'} shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4`;
+
+                    const cardImgHtml = mod.imageUrl && mod.imageUrl.trim()
+                        ? `<img src="${mod.imageUrl}" alt="${mod.title}" class="w-full h-44 object-cover rounded-2xl border border-slate-200 dark:border-slate-700">`
+                        : '';
+
+                    card.innerHTML = `
+                        <div class="space-y-3">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-11 h-11 rounded-2xl bg-blue-950 text-sky-300 font-black flex items-center justify-center text-lg shrink-0 shadow">${mod.icon || mod.num}</span>
+                                    <div>
+                                        <span class="text-[11px] font-extrabold text-sky-600 dark:text-sky-400">${mod.category} • محور ${mod.num}</span>
+                                        <h3 class="text-base sm:text-lg font-black leading-snug">${mod.title}</h3>
+                                    </div>
+                                </div>
+                                ${isDone ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 text-[11px] font-black shrink-0">✓ مكتمل</span>' : ''}
+                            </div>
+                            ${cardImgHtml}
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${mod.summary}</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                            <button type="button" data-open-mod="${mod.id}" class="btn-open-mod flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs transition">
+                                📖 قراءة الخطوات التفصيلية
+                            </button>
+                            <label class="flex items-center gap-2 py-2.5 px-3.5 rounded-xl border text-xs font-extrabold cursor-pointer transition ${isDone ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-emerald-500'}">
+                                <input type="checkbox" data-chk-mod="${mod.id}" ${isDone ? 'checked' : ''} class="w-4 h-4 accent-emerald-500 cursor-pointer">
+                                <span>${isDone ? 'مكتمل' : 'إتمام'}</span>
+                            </label>
+                        </div>
+                    `;
+                    lessonsContainer.appendChild(card);
+                });
+
+                lessonsContainer.querySelectorAll('.btn-open-mod').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const mod = modulesList.find(m => m.id === btn.dataset.openMod);
+                        if (mod) openModuleDetailModal(mod);
+                    });
+                });
+
+                lessonsContainer.querySelectorAll('[data-chk-mod]').forEach(chk => {
+                    chk.addEventListener('change', () => toggleModuleCompletion(chk.dataset.chkMod));
+                });
+            }
+
+            updateCompletedBadge();
+            renderModules();
+
+            document.getElementById('btn-close-lesson-modal').addEventListener('click', () => {
+                document.getElementById('lesson-detail-modal').classList.add('hidden');
+            });
+            document.getElementById('lesson-detail-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'lesson-detail-modal') {
+                    e.target.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('.mod-cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.mod-cat-btn').forEach(b => {
+                        b.classList.remove('bg-blue-600', 'text-white', 'shadow');
+                        b.classList.add('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-800');
+                    });
+                    btn.classList.add('bg-blue-600', 'text-white', 'shadow');
+                    btn.classList.remove('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-800');
+                    activeModCategory = btn.dataset.modCat;
+                    renderModules(document.getElementById('global-search-input').value);
+                });
+            });
+
+            // 5. المختبر التفاعلي (4 تبويبات)
+            document.querySelectorAll('.lab-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.lab-tab-btn').forEach(b => {
+                        b.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
+                        b.classList.add('bg-slate-100', 'dark:bg-slate-800');
+                    });
+                    btn.classList.add('bg-blue-600', 'text-white', 'shadow-md');
+                    btn.classList.remove('bg-slate-100', 'dark:bg-slate-800');
+
+                    const targetId = btn.dataset.labTab;
+                    document.querySelectorAll('.lab-panel').forEach(p => p.classList.toggle('hidden', p.id !== targetId));
+                });
+            });
+
+            // 5.1 محاكي سطح مكتب ويندوز 10/11
+            const startMenu = document.getElementById('win-start-menu');
+            document.getElementById('btn-win-start').addEventListener('click', () => {
+                startMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.win-icon-trigger').forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const appId = trigger.dataset.winApp;
+                    document.querySelectorAll('.desktop-app-box').forEach(box => box.classList.add('hidden'));
+                    const targetApp = document.getElementById(appId);
+                    if (targetApp) targetApp.classList.remove('hidden');
+                    startMenu.classList.add('hidden');
+                });
+            });
+
+            document.querySelectorAll('.btn-close-desktop-app').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.target.closest('.desktop-app-box').classList.add('hidden');
+                });
+            });
+
+            function updateDesktopClock() {
+                const el = document.getElementById('desktop-live-clock');
+                if (el) el.textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            }
+            updateDesktopClock();
+            setInterval(updateDesktopClock, 15000);
+
+            // إنشاء / إعادة تسمية / حذف مجلد
+            let folderCounter = 1;
+            const foldersGrid = document.getElementById('sim-folders-grid');
+            document.getElementById('btn-create-sim-folder').addEventListener('click', () => {
+                const div = document.createElement('div');
+                div.className = 'sim-folder-item p-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/50 border border-sky-300 dark:border-sky-800 flex items-center justify-between gap-1';
+                div.innerHTML = `
+                    <span class="sim-folder-label truncate">📁 مجلد_جديد (${folderCounter++})</span>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" class="btn-rename-sim-folder text-sky-600 font-bold px-1" title="إعادة تسمية">✏️</button>
+                        <button type="button" class="btn-del-sim-folder text-red-500 font-bold px-1" title="حذف">🗑️</button>
+                    </div>
+                `;
+                foldersGrid.appendChild(div);
+            });
+
+            foldersGrid.addEventListener('click', (e) => {
+                const row = e.target.closest('.sim-folder-item');
+                if (!row) return;
+                if (e.target.classList.contains('btn-del-sim-folder')) {
+                    const labelText = row.querySelector('.sim-folder-label')?.textContent?.trim() || 'مجلد_محذوف';
+                    document.getElementById('sim-recycle-box').textContent = labelText;
+                    row.remove();
+                } else if (e.target.classList.contains('btn-rename-sim-folder')) {
+                    const labelEl = row.querySelector('.sim-folder-label');
+                    if (labelEl) {
+                        const isFolder = labelEl.textContent.includes('📁');
+                        labelEl.textContent = `${isFolder ? '📁' : '📄'} مجلد_معدّل_${Math.floor(10 + Math.random() * 89)}`;
+                    }
+                }
+            });
+
+            document.getElementById('btn-sim-empty').addEventListener('click', () => {
+                document.getElementById('sim-recycle-box').innerHTML = '<span class="text-slate-400">🗑️ سلة المحذوفات فارغة.</span>';
+            });
+            document.getElementById('btn-sim-restore').addEventListener('click', () => {
+                document.getElementById('sim-recycle-box').innerHTML = '<span class="text-emerald-600 font-bold">♻️ تمت استعادة العناصر إلى مجلداتي!</span>';
+            });
+
+            // قائمة الطاقة
+            const powerOverlay = document.getElementById('win-power-overlay');
+            document.querySelectorAll('.btn-power-action').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const mode = btn.dataset.powerMode;
+                    startMenu.classList.add('hidden');
+                    powerOverlay.classList.remove('hidden');
+
+                    if (mode === 'sleep') {
+                        document.getElementById('win-power-icon').textContent = '🌙';
+                        document.getElementById('win-power-title').textContent = 'وضع السكون (Sleep Mode)';
+                        document.getElementById('win-power-desc').textContent = 'تم إطفاء الشاشة لتوفير الطاقة مع إبقاء نوافذك المفتوحة في الذاكرة RAM.';
+                    } else if (mode === 'restart') {
+                        document.getElementById('win-power-icon').textContent = '🔄';
+                        document.getElementById('win-power-title').textContent = 'جاري إعادة تشغيل ويندوز (Restarting)...';
+                        document.getElementById('win-power-desc').textContent = 'يتم إغلاق النظام وإعادة تشغيله تلقائياً خلال لحظات.';
+                        setTimeout(() => powerOverlay.classList.add('hidden'), 1800);
+                    } else {
+                        document.getElementById('win-power-icon').textContent = '⏻';
+                        document.getElementById('win-power-title').textContent = 'تم إيقاف تشغيل الحاسوب (Shut Down)';
+                        document.getElementById('win-power-desc').textContent = 'تم حفظ إعدادات النظام وإغلاق الجهاز بأمان تام.';
+                    }
+                });
+            });
+
+            document.getElementById('btn-wake-pc').addEventListener('click', () => {
+                powerOverlay.classList.add('hidden');
+            });
+
+            // 5.2 محاكي التحميل والتثبيت الآمن
+            function showInstallerStep(stepNum) {
+                document.querySelectorAll('.inst-step-view').forEach((el, idx) => {
+                    el.classList.toggle('hidden', idx + 1 !== stepNum);
+                });
+                document.getElementById('installer-step-pill').textContent = `الخطوة ${stepNum} من 4`;
+            }
+
+            document.querySelectorAll('.btn-dl-test').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const choice = btn.dataset.dlChoice;
+                    const fb = document.getElementById('dl-choice-feedback');
+                    fb.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-emerald-100', 'text-emerald-800');
+                    if (choice === 'official') {
+                        fb.classList.add('bg-emerald-100', 'text-emerald-800');
+                        fb.textContent = '✅ أحسنت! هذا هو الملف الرسمي بصيغة .exe من الموقع الموثوق. جاري الانتقال لمعالج التثبيت...';
+                        setTimeout(() => showInstallerStep(2), 900);
+                    } else {
+                        fb.classList.add('bg-red-100', 'text-red-800');
+                        fb.textContent = '❌ انتبه! هذا زر إعلان مزيف قد يحمّل برامج ضارة. اختر الزر الرسمي (vlc-3.0.21-win64.exe).';
+                    }
+                });
+            });
+
+            document.getElementById('btn-inst-to-3').addEventListener('click', () => showInstallerStep(3));
+            document.getElementById('btn-inst-to-4').addEventListener('click', () => {
+                const bloatChk = document.getElementById('chk-bloatware-offer');
+                const warnMsg = document.getElementById('bloatware-warning-msg');
+                if (bloatChk.checked) {
+                    warnMsg.classList.remove('hidden');
+                    return;
+                }
+                warnMsg.classList.add('hidden');
+                showInstallerStep(4);
+            });
+            document.getElementById('btn-inst-restart').addEventListener('click', () => {
+                document.getElementById('dl-choice-feedback').classList.add('hidden');
+                document.getElementById('chk-bloatware-offer').checked = true;
+                showInstallerStep(1);
+            });
+
+            // 5.3 محاكي موجه الأوامر CMD
+            const cmdScreen = document.getElementById('cmd-terminal-screen');
+            const cmdInput = document.getElementById('cmd-terminal-input');
+            const CMD_REPLIES = {
+                help: `<div class="text-sky-300" dir="rtl">الأوامر المدعومة:<br>• <b>systeminfo</b> : مواصفات الحاسوب ونظام ويندوز<br>• <b>ipconfig</b> : عنوان الشبكة IP والبوابة الافتراضية<br>• <b>dir</b> : استعراض الملفات والمجلدات الحالية<br>• <b>ver</b> : رقم إصدار نظام التشغيل<br>• <b>whoami</b> : اسم المستخدم الحالي<br>• <b>date / time</b> : التاريخ والوقت الحالي<br>• <b>echo [text]</b> : طباعة نص على الشاشة<br>• <b>cls</b> : تنظيف الشاشة</div>`,
+                systeminfo: `<div class="text-amber-200">Host Name: HAIDER-PC<br>OS Name: Microsoft Windows 11 Pro<br>Processor: Intel(R) Core(TM) i7-13700H @ 2.40GHz<br>Total Physical Memory: 16,384 MB (16 GB RAM)</div>`,
+                ipconfig: `<div class="text-emerald-300">Wireless LAN adapter Wi-Fi:<br>   IPv4 Address. . . . . . . . . . . : 192.168.1.108<br>   Subnet Mask . . . . . . . . . . . : 255.255.255.0<br>   Default Gateway . . . . . . . . . : 192.168.1.1</div>`,
+                dir: `<div class="text-slate-200">Directory of C:\\Users\\haider<br>12/13/2026  &lt;DIR&gt;  Desktop<br>12/13/2026  &lt;DIR&gt;  Documents<br>12/13/2026  &lt;DIR&gt;  Downloads<br>12/13/2026  64,500 index.html</div>`,
+                ver: `<div class="text-sky-300">Microsoft Windows [Version 10.0.22631.4460]</div>`,
+                whoami: `<div class="text-emerald-300">haider-pc\\haider_salah</div>`
+            };
+
+            function executeCmd(raw) {
+                const trimmed = raw.trim();
+                const cmd = trimmed.toLowerCase();
+                if (!cmd) return;
+                if (cmd === 'cls') {
+                    cmdScreen.innerHTML = '';
+                    return;
+                }
+
+                const promptLine = document.createElement('div');
+                promptLine.className = 'text-white font-bold';
+                promptLine.textContent = `C:\\Users\\haider> ${trimmed}`;
+                cmdScreen.appendChild(promptLine);
+
+                const resLine = document.createElement('div');
+                if (cmd === 'date') {
+                    resLine.innerHTML = `<span class="text-sky-300">The current date is: ${new Date().toLocaleDateString('en-US')}</span>`;
+                } else if (cmd === 'time') {
+                    resLine.innerHTML = `<span class="text-sky-300">The current time is: ${new Date().toLocaleTimeString('en-US')}</span>`;
+                } else if (cmd.startsWith('echo ')) {
+                    resLine.textContent = trimmed.slice(5);
+                    resLine.className = 'text-amber-300';
+                } else {
+                    resLine.innerHTML = CMD_REPLIES[cmd] || `<span class="text-red-400">'${trimmed}' is not recognized as an internal command. Type 'help' to see commands.</span>`;
+                }
+
+                cmdScreen.appendChild(resLine);
+                cmdScreen.scrollTop = cmdScreen.scrollHeight;
+            }
+
+            document.getElementById('cmd-terminal-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                executeCmd(cmdInput.value);
+                cmdInput.value = '';
+            });
+            document.querySelectorAll('.cmd-chip-btn').forEach(chip => {
+                chip.addEventListener('click', () => executeCmd(chip.dataset.cmdRun));
+            });
+
+            // 5.4 محاكي مدير المهام
+            const frozenRow = document.getElementById('frozen-app-row');
+            const resolvedBanner = document.getElementById('tm-resolved-banner');
+            document.getElementById('btn-kill-frozen-app').addEventListener('click', () => {
+                frozenRow.classList.add('hidden');
+                resolvedBanner.classList.remove('hidden');
+                const cpuEl = document.getElementById('tm-cpu-value');
+                cpuEl.textContent = '8%';
+                cpuEl.className = 'text-2xl font-mono font-black text-emerald-500';
+                const ramEl = document.getElementById('tm-ram-value');
+                ramEl.textContent = '2.4 / 8.0 GB';
+                ramEl.className = 'text-2xl font-mono font-black text-sky-500';
+            });
+
+            document.getElementById('btn-reset-taskmgr').addEventListener('click', () => {
+                frozenRow.classList.remove('hidden');
+                resolvedBanner.classList.add('hidden');
+                const cpuEl = document.getElementById('tm-cpu-value');
+                cpuEl.textContent = '94%';
+                cpuEl.className = 'text-2xl font-mono font-black text-red-600';
+                const ramEl = document.getElementById('tm-ram-value');
+                ramEl.textContent = '7.5 / 8.0 GB';
+                ramEl.className = 'text-2xl font-mono font-black text-amber-500';
+            });
+
+            // 6. مستكشف الاختصارات
+            const shortcutsGrid = document.getElementById('shortcuts-grid');
+            function renderShortcuts(searchQuery = '') {
+                const q = searchQuery.trim().toLowerCase();
+                shortcutsGrid.innerHTML = '';
+
+                SHORTCUTS_DATA.forEach(sc => {
+                    const text = `${sc.combo.join('+')} ${sc.title} ${sc.desc}`.toLowerCase();
+                    if (q && !text.includes(q)) return;
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'text-right bg-white dark:bg-slate-900 hover:bg-sky-50 dark:hover:bg-slate-800 p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-sky-500 transition space-y-2 shadow-sm';
+                    btn.innerHTML = `
+                        <div class="font-mono font-black text-xs sm:text-sm text-blue-700 dark:text-sky-400" dir="ltr">${sc.combo.join(' + ')}</div>
+                        <div class="font-extrabold text-xs sm:text-sm">${sc.title}</div>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">${sc.desc}</p>
+                    `;
+
+                    btn.addEventListener('click', () => {
+                        document.getElementById('spotlight-sc-title').textContent = sc.title;
+                        document.getElementById('spotlight-sc-desc').textContent = sc.desc;
+                        document.getElementById('spotlight-sc-keys').innerHTML = sc.combo.map(k =>
+                            `<kbd class="px-4 py-2.5 rounded-2xl bg-sky-500 text-slate-950 shadow-lg border-b-4 border-sky-700">${k}</kbd>`
+                        ).join('<span class="text-slate-400">+</span>');
+                    });
+
+                    shortcutsGrid.appendChild(btn);
+                });
+            }
+            renderShortcuts();
+
+            // 7. قاموس المصطلحات
+            const glossaryGrid = document.getElementById('glossary-grid');
+            function renderGlossary(searchQuery = '') {
+                const q = searchQuery.trim().toLowerCase();
+                glossaryGrid.innerHTML = '';
+
+                glossaryList.forEach(item => {
+                    const hay = `${item.en} ${item.ar} ${item.desc}`.toLowerCase();
+                    if (q && !hay.includes(q)) return;
+
+                    const card = document.createElement('div');
+                    card.className = 'bg-slate-50 dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-purple-400 transition space-y-1.5';
+                    card.innerHTML = `
+                        <div class="font-mono font-black text-sm text-purple-700 dark:text-purple-400" dir="ltr">${item.en}</div>
+                        <div class="font-black text-sm">${item.ar}</div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${item.desc}</p>
+                    `;
+                    glossaryGrid.appendChild(card);
+                });
+            }
+            renderGlossary();
+            document.getElementById('glossary-search-box').addEventListener('input', (e) => renderGlossary(e.target.value));
+
+            // 8. البحث الفوري الشامل مع زر X
+            const globalSearch = document.getElementById('global-search-input');
+            const clearSearchBtn = document.getElementById('btn-clear-search');
+            globalSearch.addEventListener('input', () => {
+                const val = globalSearch.value;
+                clearSearchBtn.classList.toggle('hidden', !val.trim());
+                renderModules(val);
+                renderShortcuts(val);
+                renderGlossary(val);
+            });
+            clearSearchBtn.addEventListener('click', () => {
+                globalSearch.value = '';
+                clearSearchBtn.classList.add('hidden');
+                renderModules('');
+                renderShortcuts('');
+                renderGlossary('');
+                globalSearch.focus();
+            });
+
+            // 9. الاختبار الذكي ذو 3 مستويات + الشهادة
+            let currentQuizLevel = 'beginner';
+            const levelNamesAr = { beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم' };
+            const quizContainer = document.getElementById('quiz-cards-container');
+            const scorePill = document.getElementById('quiz-score-pill');
+            const certCard = document.getElementById('certificate-card');
+
+            function renderQuizLevel(levelKey) {
+                const questions = quizBank[levelKey] || [];
+                const total = questions.length;
+                let score = 0;
+                let answered = 0;
+
+                scorePill.textContent = `0 / ${total}`;
+                certCard.classList.add('hidden');
+                quizContainer.innerHTML = '';
+
+                questions.forEach((qObj) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3';
+                    card.innerHTML = `<h3 class="font-extrabold text-sm sm:text-base leading-snug">${qObj.q}</h3>`;
+
+                    const optsGrid = document.createElement('div');
+                    optsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+
+                    const expBox = document.createElement('div');
+                    expBox.className = 'hidden text-xs bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 text-sky-950 dark:text-sky-200 p-3 rounded-xl font-bold';
+                    expBox.textContent = `💡 التوضيح: ${qObj.exp}`;
+
+                    qObj.opts.forEach((optText, oIdx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'text-right px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 hover:border-sky-500 font-bold text-xs sm:text-sm transition flex items-center justify-between gap-2';
+                        btn.innerHTML = `<span>${optText}</span><span class="opt-mark font-black"></span>`;
+
+                        btn.addEventListener('click', () => {
+                            if (optsGrid.dataset.locked === '1') return;
+                            optsGrid.dataset.locked = '1';
+                            answered++;
+
+                            optsGrid.querySelectorAll('button').forEach((b, idx) => {
+                                b.disabled = true;
+                                if (idx === qObj.ans) {
+                                    b.classList.remove('border-slate-200', 'dark:border-slate-700');
+                                    b.classList.add('bg-emerald-50', 'dark:bg-emerald-950/60', 'border-emerald-500', 'text-emerald-900', 'dark:text-emerald-300');
+                                    b.querySelector('.opt-mark').textContent = '✓';
+                                }
+                            });
+
+                            if (oIdx === qObj.ans) {
+                                score++;
+                            } else {
+                                btn.classList.remove('border-slate-200', 'dark:border-slate-700');
+                                btn.classList.add('bg-red-50', 'dark:bg-red-950/60', 'border-red-500', 'text-red-900', 'dark:text-red-300');
+                                btn.querySelector('.opt-mark').textContent = '✕';
+                            }
+
+                            expBox.classList.remove('hidden');
+                            scorePill.textContent = `${score} / ${total}`;
+
+                            if (answered === total) {
+                                const nameVal = document.getElementById('student-cert-input').value.trim();
+                                document.getElementById('cert-student-display').textContent = nameVal || 'طالب متميز في مادة الحاسوب';
+                                const pct = Math.round((score / total) * 100);
+                                document.getElementById('cert-grade-display').textContent = `النتيجة: ${score} من ${total} (${pct}%) • المستوى: ${levelNamesAr[levelKey]}`;
+                                document.getElementById('cert-date-display').textContent = `التاريخ: ${new Date().toLocaleDateString('ar-IQ')}`;
+                                certCard.classList.remove('hidden');
+                                certCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+                        });
+
+                        optsGrid.appendChild(btn);
+                    });
+
+                    card.appendChild(optsGrid);
+                    card.appendChild(expBox);
+                    quizContainer.appendChild(card);
+                });
+            }
+
+            renderQuizLevel(currentQuizLevel);
+
+            document.querySelectorAll('.quiz-level-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.quiz-level-tab').forEach(t => {
+                        t.classList.remove('bg-blue-600', 'text-white', 'shadow');
+                        t.classList.add('bg-slate-100', 'dark:bg-slate-800');
+                    });
+                    tab.classList.add('bg-blue-600', 'text-white', 'shadow');
+                    tab.classList.remove('bg-slate-100', 'dark:bg-slate-800');
+                    currentQuizLevel = tab.dataset.level;
+                    renderQuizLevel(currentQuizLevel);
+                });
+            });
+
+            document.getElementById('btn-reset-quiz').addEventListener('click', () => renderQuizLevel(currentQuizLevel));
+            document.getElementById('student-cert-input').addEventListener('input', (e) => {
+                const v = e.target.value.trim();
+                document.getElementById('cert-student-display').textContent = v || 'طالب متميز في مادة الحاسوب';
+            });
+        });
+    </script>
+</body>
+</html>
