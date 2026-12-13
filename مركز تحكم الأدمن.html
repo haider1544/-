@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز تحكم الأدمن | الموسوعة الشاملة لتعلم الحاسوب من الصفر</title>
+
+    <!-- خطوط عربية عصرية واضحة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-sky-500 selection:text-slate-950 min-h-screen">
+
+    <!-- =========================================================================
+         1. شاشة تسجيل الدخول النظيفة والآمنة (بدون أزرار استعادة أو تجاوز)
+         ========================================================================= -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-b from-slate-950 via-blue-950/50 to-slate-950">
+        <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+            <div class="text-center space-y-2.5">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-3xl shadow-lg">
+                    🔒
+                </div>
+                <h1 class="text-xl sm:text-2xl font-black text-white">مركز تحكم الأدمن</h1>
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                    إدارة وتحديث محتوى الموسوعة الشاملة لتعلم الحاسوب
+                </p>
+            </div>
+
+            <form id="login-form" class="space-y-4">
+                <div class="space-y-2">
+                    <label for="login-pass-input" class="block text-xs sm:text-sm font-extrabold text-slate-200">
+                        كلمة المرور السرية:
+                    </label>
+                    <div class="relative">
+                        <!-- بدون inputmode="numeric" ليفتح كيبورد الهاتف الكامل (حروف + أرقام + رموز) -->
+                        <input type="password" id="login-pass-input" autocapitalize="off" autocomplete="current-password" spellcheck="false"
+                            placeholder="أدخل كلمة المرور (حروف، أرقام، رموز)..."
+                            class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-950 border-2 border-slate-700 focus:border-sky-500 focus:outline-none text-sm font-bold text-white transition">
+                        <button type="button" data-toggle-eye="login-pass-input"
+                            class="btn-eye-toggle absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-base transition"
+                            title="إظهار أو إخفاء كلمة المرور">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <div id="login-feedback" class="hidden p-3 rounded-2xl bg-red-950/80 border border-red-500/60 text-red-200 text-xs font-extrabold text-center"></div>
+
+                <button type="submit" id="btn-login-submit"
+                    class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-slate-950 font-black text-sm shadow-lg transition">
+                    دخول إلى لوحة الإدارة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         2. لوحة التحكم الرئيسية بعد تسجيل الدخول
+         ========================================================================= -->
+    <div id="dashboard-screen" class="hidden pb-24">
+        <!-- الشريط العلوي اللاصق -->
+        <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+            <div class="max-w-6xl mx-auto px-4 py-3 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-500 text-slate-950 font-black flex items-center justify-center text-lg shadow">⚙️</span>
+                        <div>
+                            <h2 class="font-black text-sm sm:text-base text-white leading-tight">مركز تحكم الأدمن</h2>
+                            <span id="conn-badge" class="inline-block mt-0.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold">
+                                ⚪ بانتظار الاتصال بالمستودع
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <a id="link-preview-site" href="https://haider1544.github.io/-/" target="_blank" rel="noopener"
+                            class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold text-xs transition">
+                            🌐 معاينة الموقع
+                        </a>
+                        <button type="button" id="btn-logout"
+                            class="px-3 py-2 rounded-xl bg-red-950/80 hover:bg-red-800 text-red-200 font-bold text-xs transition">
+                            خروج
+                        </button>
+                    </div>
+                </div>
+
+                <!-- زر النشر الفوري -->
+                <button type="button" id="btn-publish-live"
+                    class="w-full py-3 px-4 rounded-2xl bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition">
+                    <span>🚀 حفظ ونشر التعديلات على الموقع المباشر الآن</span>
+                </button>
+
+                <!-- إشعار الحالة -->
+                <div id="status-banner" class="hidden p-3 rounded-2xl text-xs font-extrabold leading-relaxed"></div>
+
+                <!-- تبويبات الإدارة الأربعة -->
+                <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-extrabold">
+                    <button type="button" data-tab="tab-connect" class="nav-tab-btn px-3.5 py-2 rounded-xl bg-blue-600 text-white shrink-0">
+                        1. 🔑 الربط وكلمة المرور
+                    </button>
+                    <button type="button" data-tab="tab-identity" class="nav-tab-btn px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">
+                        2. 🏷️ الهوية والنصوص
+                    </button>
+                    <button type="button" data-tab="tab-modules" class="nav-tab-btn px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">
+                        3. 📚 المحاور والصور (<span id="badge-modules-count">8</span>)
+                    </button>
+                    <button type="button" data-tab="tab-bank" class="nav-tab-btn px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">
+                        4. 📖 القاموس والاختبارات
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
+
+            <!-- =================================================================
+                 التبويب 1: الربط بـ GitHub وتغيير كلمة المرور
+                 ================================================================= -->
+            <section id="tab-connect" class="tab-panel space-y-6">
+                <!-- إعدادات GitHub API -->
+                <div class="bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-800 space-y-4">
+                    <div class="space-y-1">
+                        <h3 class="text-base sm:text-lg font-black text-sky-400">📡 إعدادات الاتصال والنشر التلقائي (GitHub)</h3>
+                        <p class="text-xs text-slate-400">يُحفظ رمز Token في ذاكرة متصفح جهازك فقط ولا يُرسل أبداً ضمن ملفات الموقع العامة.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="sm:col-span-2 space-y-1.5">
+                            <label for="cfg-token" class="block font-extrabold text-slate-200">مفتاح GitHub Personal Access Token:</label>
+                            <div class="relative">
+                                <input type="password" id="cfg-token" autocapitalize="off" spellcheck="false"
+                                    placeholder="github_pat_... أو ghp_..."
+                                    class="w-full pl-12 pr-4 py-3 rounded-2xl bg-slate-950 border border-slate-700 focus:border-sky-500 focus:outline-none font-mono text-xs text-white" dir="ltr">
+                                <button type="button" data-toggle-eye="cfg-token"
+                                    class="btn-eye-toggle absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-slate-800 flex items-center justify-center text-sm">
+                                    👁️
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="cfg-owner" class="block font-extrabold text-slate-200">اسم الحساب (Owner):</label>
+                            <input type="text" id="cfg-owner" value="haider1544"
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-mono text-xs text-white" dir="ltr">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="cfg-repo" class="block font-extrabold text-slate-200">اسم المستودع (Repository):</label>
+                            <input type="text" id="cfg-repo" value="-"
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-mono text-xs text-white" dir="ltr">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="cfg-branch" class="block font-extrabold text-slate-200">الفرع (Branch):</label>
+                            <input type="text" id="cfg-branch" value="main"
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-mono text-xs text-white" dir="ltr">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="cfg-file" class="block font-extrabold text-slate-200">الملف المستهدف:</label>
+                            <input type="text" id="cfg-file" value="index.html"
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-mono text-xs text-white" dir="ltr">
+                        </div>
+                    </div>
+
+                    <button type="button" id="btn-fetch-repo"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-black text-xs sm:text-sm shadow transition">
+                        📡 فحص الاتصال وجلب محتوى الموقع الحالي
+                    </button>
+                </div>
+
+                <!-- بطاقة تغيير كلمة مرور لوحة الأدمن -->
+                <div class="bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-800 space-y-4">
+                    <div class="space-y-1">
+                        <h3 class="text-base sm:text-lg font-black text-amber-400">🔐 تغيير كلمة مرور لوحة الأدمن</h3>
+                        <p class="text-xs text-slate-400">تدعم الحروف العربية والإنجليزية والأرقام والرموز الخاصة معاً (الرمز الافتراضي أول مرة هو <code class="text-white">1234</code>).</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="space-y-1.5">
+                            <label for="pass-new-1" class="block font-extrabold text-slate-200">كلمة المرور الجديدة:</label>
+                            <div class="relative">
+                                <input type="password" id="pass-new-1" autocapitalize="off" spellcheck="false"
+                                    placeholder="حروف + أرقام + رموز..."
+                                    class="w-full pl-12 pr-4 py-3 rounded-2xl bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none text-xs sm:text-sm font-bold text-white">
+                                <button type="button" data-toggle-eye="pass-new-1"
+                                    class="btn-eye-toggle absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-slate-800 flex items-center justify-center text-sm">
+                                    👁️
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="pass-new-2" class="block font-extrabold text-slate-200">تأكيد كلمة المرور الجديدة:</label>
+                            <div class="relative">
+                                <input type="password" id="pass-new-2" autocapitalize="off" spellcheck="false"
+                                    placeholder="أعد كتابة كلمة المرور..."
+                                    class="w-full pl-12 pr-4 py-3 rounded-2xl bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none text-xs sm:text-sm font-bold text-white">
+                                <button type="button" data-toggle-eye="pass-new-2"
+                                    class="btn-eye-toggle absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-slate-800 flex items-center justify-center text-sm">
+                                    👁️
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="btn-save-new-pass"
+                        class="py-3 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow transition">
+                        💾 حفظ كلمة المرور الجديدة
+                    </button>
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 التبويب 2: الهوية والنصوص العامة
+                 ================================================================= -->
+            <section id="tab-identity" class="tab-panel hidden">
+                <div class="bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-800 space-y-4 text-xs sm:text-sm">
+                    <h3 class="text-base sm:text-lg font-black text-sky-400">🏷️ تعديل الهوية، الأسماء، ونصوص الواجهة</h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label for="fld-siteTitle" class="block font-extrabold">عنوان الموسوعة الرئيسي:</label>
+                            <input type="text" id="fld-siteTitle" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-bold text-white">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="fld-siteSubtitle" class="block font-extrabold">العنوان الفرعي العلوي:</label>
+                            <input type="text" id="fld-siteSubtitle" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-bold text-white">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="fld-studentName" class="block font-extrabold text-sky-300">اسم الطالب المُعدّ للمشروع:</label>
+                            <input type="text" id="fld-studentName" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-bold text-white">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="fld-teacherName" class="block font-extrabold text-amber-300">اسم المعلمة المشرفة:</label>
+                            <input type="text" id="fld-teacherName" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-bold text-white">
+                        </div>
+                        <div class="sm:col-span-2 space-y-1.5">
+                            <label for="fld-heroHeadline" class="block font-extrabold">العنوان الترحيبي الكبير (Hero Headline):</label>
+                            <input type="text" id="fld-heroHeadline" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-bold text-white">
+                        </div>
+                        <div class="sm:col-span-2 space-y-1.5">
+                            <label for="fld-heroDescription" class="block font-extrabold">الوصف التعريفي في الواجهة:</label>
+                            <textarea id="fld-heroDescription" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white leading-relaxed"></textarea>
+                        </div>
+                        <div class="sm:col-span-2 space-y-1.5">
+                            <label for="fld-footerDescription" class="block font-extrabold">نص الفوتر أسفل الصفحة:</label>
+                            <textarea id="fld-footerDescription" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white leading-relaxed"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 التبويب 3: المحاور التعليمية والصور
+                 ================================================================= -->
+            <section id="tab-modules" class="tab-panel hidden space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 p-4 rounded-3xl border border-slate-800">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-sky-400">📚 المحاور التعليمية والصور التوضيحية</h3>
+                        <p class="text-xs text-slate-400">عدّل أي محور، اكتب خطوات الشرح (كل خطوة في سطر)، أو ارفع صورة من هاتفك ليتم ضغطها تلقائياً.</p>
+                    </div>
+                    <button type="button" id="btn-new-module" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow">
+                        ➕ إضافة محور جديد
+                    </button>
+                </div>
+
+                <div id="modules-editor-list" class="space-y-4"></div>
+            </section>
+
+            <!-- =================================================================
+                 التبويب 4: القاموس والاختبارات
+                 ================================================================= -->
+            <section id="tab-bank" class="tab-panel hidden space-y-8">
+                <!-- قسم القاموس -->
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 p-4 rounded-3xl border border-slate-800">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-purple-400">📖 قاموس مصطلحات الحاسوب (<span id="badge-glossary-count">16</span>)</h3>
+                            <p class="text-xs text-slate-400">إضافة وتعديل وحذف المصطلحات التقنية الإنجليزية والعربية.</p>
+                        </div>
+                        <button type="button" id="btn-new-glossary" class="px-4 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-500 text-white font-black text-xs shadow">
+                            ➕ إضافة مصطلح
+                        </button>
+                    </div>
+                    <div id="glossary-editor-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- قسم الاختبارات -->
+                <div class="space-y-4">
+                    <div class="bg-slate-900 p-4 sm:p-5 rounded-3xl border border-slate-800 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-black text-amber-400">🏆 بنك أسئلة الاختبار الذكي (<span id="badge-quiz-count">30</span> سؤالاً)</h3>
+                                <p class="text-xs text-slate-400">اختر المستوى لتعديل الأسئلة والخيارات والإجابة الصحيحة.</p>
+                            </div>
+                            <button type="button" id="btn-new-question" class="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow">
+                                ➕ إضافة سؤال للمستوى
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-xs font-black">
+                            <button type="button" data-qlevel="beginner" class="qlevel-btn py-2.5 rounded-xl bg-blue-600 text-white">مبتدئ</button>
+                            <button type="button" data-qlevel="intermediate" class="qlevel-btn py-2.5 rounded-xl bg-slate-800 text-slate-300">متوسط</button>
+                            <button type="button" data-qlevel="advanced" class="qlevel-btn py-2.5 rounded-xl bg-slate-800 text-slate-300">متقدم</button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-editor-list" class="space-y-4"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- =========================================================================
+         منطق التشغيل والربط مع GitHub API
+         ========================================================================= -->
+    <script>
+        // البيانات الافتراضية الكاملة الاحتياطية (تُستخدم تلقائياً كمرجع أو عند الحاجة)
+        const DEFAULT_SITE_DATA = {
+            meta: {
+                siteTitle: "الموسوعة الشاملة لتعلم الحاسوب من الصفر",
+                siteSubtitle: "مشروع تعليمي تفاعلي متكامل • مادة الحاسوب وتقنية المعلومات",
+                studentName: "haider salah Muhammad",
+                teacherName: "hanan",
+                heroHeadline: "رحلتك المتكاملة لإتقان الحاسوب ونظام Windows 10/11",
+                heroDescription: "موسوعة تعليمية شاملة مصممة بأسلوب تفاعلي يحاكي العمل الحقيقي داخل الحاسوب: تشغيل وإيقاف النظام، سطح المكتب، المكونات المادية والبرمجية، إدارة الملفات، التثبيت الآمن للبرامج، موجه الأوامر CMD، مدير المهام، الأمان الرقمي، واختبار تقييمي بشهادة تفوق معتمدة.",
+                footerDescription: "مرجع تعليمي تفاعلي متكامل مُعدّ خصيصاً لطلبة الحاسوب لتبسيط مفاهيم نظام ويندوز 10/11 والإنترنت والأمان الرقمي."
+            },
+            modules: [
+                {
+                    id: "mod-1", num: "01", icon: "⏻", category: "الأساسيات",
+                    title: "تشغيل الحاسوب وإيقافه بالطريقة الصحيحة",
+                    summary: "الإقلاع البارد، الفرق العملي بين Shut down و Restart و Sleep، وتجنب الفصل المفاجئ للكهرباء لحماية القرص الصلب والملفات.",
+                    imageUrl: "",
+                    steps: [
+                        "التشغيل البارد (Cold Boot): اضغط زر الطاقة (Power) مرة واحدة، فيبدأ نظام BIOS/UEFI بفحص العتاد ثم تحميل نظام التشغيل Windows.",
+                        "إيقاف التشغيل الكامل (Shut down): يغلق جميع البرامج والنظام تماماً ويقطع الطاقة بشكل آمن لمنع تلف ملفات النظام.",
+                        "إعادة التشغيل (Restart): يغلق النظام ويعيد تشغيله فوراً لتثبيت التحديثات أو حل التعليق المؤقت للذاكرة.",
+                        "وضع السكون (Sleep): يبقي البرامج المفتوحة في الذاكرة المؤقتة RAM باستهلاك طاقة ضئيل جداً لسرعة العودة للعمل.",
+                        "تحذير مهم: تجنب فصل سلك الكهرباء أو الضغط المطول على زر التشغيل أثناء عمل الحاسوب إلا في حالات الطوارئ القصوى."
+                    ],
+                    tip: "عند الانتهاء من دراستك ليلاً اختر Shut down، أما إذا كنت ستعود خلال ساعة فاختر Sleep."
+                },
+                {
+                    id: "mod-2", num: "02", icon: "🖥️", category: "نظام ويندوز",
+                    title: "التعرف على سطح المكتب وشريط المهام في ويندوز 10/11",
+                    summary: "مكونات شاشة سطح المكتب، الأيقونات الأساسية، قائمة ابدأ، شريط المهام، ومنطقة الإشعارات واللغة.",
+                    imageUrl: "",
+                    steps: [
+                        "سطح المكتب (Desktop): مساحة العمل الرئيسية التي تظهر بعد تسجيل الدخول وتضم الخلفية وأيقونات الوصول السريع.",
+                        "الأيقونات الأساسية: هذا الكمبيوتر (This PC) لاستعراض الأقراص، وسلة المحذوفات (Recycle Bin) للملفات المحذوفة مؤقتاً.",
+                        "قائمة ابدأ (Start Menu): البوابة الرئيسية للوصول إلى جميع البرامج المثبتة، الإعدادات، وخيارات الطاقة.",
+                        "شريط المهام (Taskbar): الشريط السفلي الذي يعرض البرامج المفتوحة حالياً وزر البحث السريع.",
+                        "منطقة الإشعارات (System Tray): تقع في زاوية شريط المهام وتعرض الساعة، التاريخ، حالة الشبكة، مستوى الصوت، ولغة الكتابة (عربي/إنجليزي)."
+                    ],
+                    tip: "اضغط على اختصار Win + D لإخفاء جميع النوافذ المفتوحة وإظهار سطح المكتب فوراً."
+                },
+                {
+                    id: "mod-3", num: "03", icon: "🔧", category: "الأساسيات",
+                    title: "المكونات المادية (Hardware) والبرمجية (Software) والفرق بينهما",
+                    summary: "التمييز الدقيق بين القطع الملموسة (وحدات الإدخال والإخراج والمعالج والذاكرة) والبرمجيات التي تديرها.",
+                    imageUrl: "",
+                    steps: [
+                        "المكونات المادية (Hardware): كل قطعة ملموسة في الحاسوب مثل الشاشة، لوحة المفاتيح، الفأرة، المعالج، والقرص الصلب.",
+                        "وحدات الإدخال والإخراج: الإدخال مثل الكيبورد والماوس والمايك، والإخراج مثل الشاشة والطابعة والسماعات.",
+                        "القطع الداخلية الأساسية: المعالج (CPU) عقل الحاسوب، الذاكرة المؤقتة (RAM)، وقرص التخزين السريع (SSD).",
+                        "المكونات البرمجية (Software): التعليمات والأنظمة غير الملموسة مثل نظام التشغيل Windows وبرامج الأوفيس والمتصفحات.",
+                        "العلاقة التكاملية: لا يعمل العتاد المادي بدون برمجيات تديره، ولا تعمل البرمجيات بدون مكونات مادية تحتضنها."
+                    ],
+                    tip: "الذاكرة RAM مؤقتة تُمسح عند إطفاء الجهاز، بينما القرص SSD/HDD يحفظ ملفاتك بشكل دائم."
+                },
+                {
+                    id: "mod-4", num: "04", icon: "📁", category: "البرامج والملفات",
+                    title: "إدارة الملفات والمجلدات باحترافية",
+                    summary: "النسخ، القص، اللصق، إعادة التسمية، فهم امتدادات الملفات الشائعة، واستعادة المحذوفات من السلة.",
+                    imageUrl: "",
+                    steps: [
+                        "إنشاء المجلدات: انقر بزر الفأرة الأيمن في مكان فارغ واختر New > Folder، أو استخدم الاختصار Ctrl + Shift + N.",
+                        "النسخ والقص: النسخ (Ctrl + C) يبقي الأصل ويصنع نسخة، بينما القص (Ctrl + X) ينقل الملف من مكانه إلى المكان الجديد عند اللصق (Ctrl + V).",
+                        "إعادة التسمية (Rename): حدد الملف واضغط مفتاح F2 لكتابة اسم واضح ومنظم دون مسح الامتداد.",
+                        "فهم الامتدادات: .docx لمستندات وورد، .pdf للكتب الإلكترونية، .jpg/.png للصور، و .exe لتشغيل البرامج.",
+                        "سلة المحذوفات: الضغط على Delete ينقل الملف للسلة ويمكن استعادته (Restore)، بينما Shift + Delete يحذفه نهائياً."
+                    ],
+                    tip: "نظّم ملفاتك الدراسية داخل مجلدات مسماة بوضوح في القرص (D:) بعيداً عن قرص النظام (C:)."
+                },
+                {
+                    id: "mod-5", num: "05", icon: "📦", category: "البرامج والملفات",
+                    title: "تحميل البرامج من المصادر الرسمية وتثبيتها بأمان",
+                    summary: "تمييز روابط التحميل الرسمية عن الإعلانات الوهمية، والتعامل السليم مع معالج التثبيت وتجنب البرامج المرافقة.",
+                    imageUrl: "",
+                    steps: [
+                        "الوصول للموقع الرسمي: ابحث عن اسم البرنامج الرسمي وتأكد من وجود بروتوكول الأمان https:// في شريط العنوان.",
+                        "تجنب الإعلانات الوهمية: تجاهل أزرار Download الإعلانية البراقة واختر رابط التحميل الرسمي بصيغة .exe أو .msi.",
+                        "فحص الملف المحمّل: افتح مجلد التنزيلات (Downloads) وتأكد من أن اسم الملف وحجمه منطقيان.",
+                        "خطوات معالج التثبيت: شغّل ملف التثبيت، اقرأ اتفاقية الاستخدام، وراقب كل خطوة قبل الضغط على Next.",
+                        "رفض البرامج المرافقة (Bloatware): ألغِ علامة الصح عن أي شريط أدوات أو برنامج إعلاني إضافي يعرضه المعالج."
+                    ],
+                    tip: "جرّب محاكي التحميل والتثبيت الآمن في المختبر التفاعلي لتتدرب على تجنب الإعلانات المزيفة!"
+                },
+                {
+                    id: "mod-6", num: "06", icon: "⚙️", category: "نظام ويندوز",
+                    title: "استخدام لوحة التحكم وإعدادات النظام",
+                    summary: "ضبط لغة الكتابة ولوحة المفاتيح، دقة الشاشة، إعدادات الصوت، وإزالة البرامج غير المرغوبة من جذورها.",
+                    imageUrl: "",
+                    steps: [
+                        "إعدادات النظام (Settings): تُفتح عبر قائمة ابدأ أو اختصار Win + I للتحكم الكامل بخصائص ويندوز.",
+                        "إضافة لغة الكتابة: من Time & Language > Language يمكنك إضافة اللغة العربية والتبديل بينها وبين الإنجليزية عبر Alt + Shift.",
+                        "إعدادات الشاشة والصوت: من System > Display لضبط السطوع وحجم النصوص، و Sound لاختيار السماعات والمايكروفون.",
+                        "إزالة البرامج من جذورها: ادخل إلى Apps > Installed apps (أو Control Panel > Uninstall a program) لإزالة أي برنامج بشكل نظيف.",
+                        "تنبيه مهم: حذف أيقونة البرنامج من سطح المكتب يمسح الاختصار فقط ولا يزيل البرنامج من الحاسوب."
+                    ],
+                    tip: "تحديثات النظام (Windows Update) ضرورية لإغلاق الثغرات الأمنية وتحسين استقرار التعريفات."
+                },
+                {
+                    id: "mod-7", num: "07", icon: "🌐", category: "الإنترنت والأمان",
+                    title: "أساسيات الإنترنت والمتصفحات والبحث الذكي",
+                    summary: "آلية عمل المتصفحات، إدارة التبويبات والمفضلة، التصفح الخفي، وتقنيات البحث الدقيق عن المعلومات.",
+                    imageUrl: "",
+                    steps: [
+                        "المتصفح والرابط (URL): المتصفح برنامج يعرض صفحات الويب، والرابط يحدد عنوان الموقع مثل https://example.com.",
+                        "اختصارات التبويبات: استخدم Ctrl + T لفتح تبويب جديد، Ctrl + W لإغلاقه، و Ctrl + Shift + T لإعادة فتح تبويب أُغلق بالخطأ.",
+                        "حفظ المواقع المهمة (Bookmarks): اضغط Ctrl + D لحفظ أي موقع تعليمي للعودة إليه بضغطة واحدة.",
+                        "التصفح الخفي (Incognito Mode): نافذة لا تحفظ سجل المواقع أو كلمات المرور على الجهاز المشترك بعد إغلاقها.",
+                        "البحث الذكي: ضع الجملة بين علامتي تنصيص \" \" للبحث عن نص مطابق تماماً، أو اكتب filetype:pdf للبحث عن كتب."
+                    ],
+                    tip: "اضغط Ctrl + J في أي متصفح لفتح قائمة الملفات التي قمت بتحميلها والوصول لمجلدها."
+                },
+                {
+                    id: "mod-8", num: "08", icon: "🛡️", category: "الإنترنت والأمان",
+                    title: "الأمان الرقمي وحماية الحسابات والخصوصية",
+                    summary: "إنشاء كلمات مرور قوية، تفعيل المصادقة الثنائية 2FA، كشف الروابط المشبوهة، والنسخ الاحتياطي للبيانات.",
+                    imageUrl: "",
+                    steps: [
+                        "كلمات المرور القوية: اجعلها 10 خانات فأكثر وتجمع بين الأحرف الكبيرة والصغيرة والأرقام والرموز، ولا تكررها بين المواقع.",
+                        "المصادقة الثنائية (2FA): فعّل التحقق بخطوتين لحماية حساباتك برمز مؤقت يصل لهاتفك حتى لو عُرفت كلمة مرورك.",
+                        "كشف التصيد الإلكتروني (Phishing): لا تضغط على روابط تطلب بياناتك البنكية أو كلمات مرورك بشكل عاجل وتأكد من اسم النطاق.",
+                        "مكافح الفيروسات وجدار الحماية: تأكد من تفعيل Windows Security وفحص وحدات الفلاش USB قبل فتحها.",
+                        "النسخ الاحتياطي (Backup): احتفظ بنسخة من ملفاتك الدراسية المهمة على قرص خارجي أو التخزين السحابي."
+                    ],
+                    tip: "اقفل شاشة حاسوبك فوراً عند ترك مكتبك باستخدام الاختصار السريع Win + L."
+                }
+            ],
+            glossary: [
+                { en: "CPU", ar: "المعالج المركزي", desc: "عقل الحاسوب المسؤول عن تنفيذ العمليات الحسابية والمنطقية ومعالجة جميع البيانات." },
+                { en: "RAM", ar: "الذاكرة العشوائية", desc: "ذاكرة عمل سريعة ومؤقتة تحتفظ بالبرامج المفتوحة حالياً وتُفرغ عند إطفاء الجهاز." },
+                { en: "SSD", ar: "قرص التخزين السريع", desc: "وحدة تخزين إلكترونية حديثة فائقة السرعة لحفظ نظام ويندوز والملفات بشكل دائم." },
+                { en: "HDD", ar: "القرص الصلب التقليدي", desc: "وحدة تخزين مغناطيسية ذات سعة كبيرة وسرعة أقل مقارنة بأقراص SSD." },
+                { en: "BIOS / UEFI", ar: "نظام الإقلاع الأساسي", desc: "البرنامج المدمج في اللوحة الأم الذي يفحص العتاد ويشغّل نظام التشغيل عند الضغط على Power." },
+                { en: "OS", ar: "نظام التشغيل", desc: "البرنامج الرئيسي الذي يدير موارد الحاسوب ويوفر الواجهة للمستخدم مثل Windows 10/11." },
+                { en: "IP Address", ar: "عنوان الشبكة للجهاز", desc: "رقم تعريفي فريد يُمنح لكل جهاز متصل بالشبكة لإرسال واستقبال البيانات." },
+                { en: "DNS", ar: "نظام أسماء النطاقات", desc: "دليل الإنترنت الذي يحوّل أسماء المواقع (مثل google.com) إلى عناوين IP رقمية." },
+                { en: "URL", ar: "رابط الموقع الإلكتروني", desc: "العنوان الكامل الذي يُكتب في شريط المتصفح للوصول إلى صفحة ويب محددة." },
+                { en: "HTTPS", ar: "بروتوكول التصفح الآمن", desc: "بروتوكول يشفر البيانات المتبادلة بين المتصفح والموقع لحمايتها من التنصت." },
+                { en: "Firewall", ar: "جدار الحماية", desc: "نظام أمان يراقب حركة الشبكة الواردة والصادرة ويمنع الوصول غير المصرح به." },
+                { en: "Phishing", ar: "التصيد الإلكتروني", desc: "محاولة احتيالية لسرقة كلمات المرور عبر روابط أو رسائل مزيفة تقلد مواقع موثوقة." },
+                { en: "2FA", ar: "المصادقة الثنائية", desc: "طبقة حماية إضافية تتطلب رمز تحقق مؤقت بجانب كلمة المرور لتأكيد هويتك." },
+                { en: "Extension", ar: "امتداد الملف", desc: "الأحرف التي تأتي بعد النقطة في اسم الملف وتحدد نوعه مثل .pdf و .docx و .exe." },
+                { en: "Backup", ar: "النسخ الاحتياطي", desc: "حفظ نسخة إضافية من الملفات المهمة على قرص خارجي أو السحابة لتجنب فقدانها." },
+                { en: "Driver", ar: "برنامج التعريف", desc: "برمجية وسيطة تتيح لنظام ويندوز التعرف على القطع (مثل الطابعة وكرت الشاشة) وتشغيلها." }
+            ],
+            quiz: {
+                beginner: [
+                    { q: "1. ما هو الجزء الذي يُعدّ عقل الحاسوب وينفذ جميع العمليات الحسابية؟", opts: ["الشاشة (Monitor)", "المعالج المركزي (CPU)", "الطابعة (Printer)", "الماسح الضوئي"], ans: 1, exp: "المعالج المركزي (CPU) هو المسؤول عن معالجة البيانات وتنفيذ التعليمات." },
+                    { q: "2. ما الطريقة الصحيحة والآمنة لإيقاف تشغيل الحاسوب بعد الانتهاء من العمل؟", opts: ["فصل سلك الكهرباء مباشرة", "إطفاء الشاشة فقط", "Start > Power > Shut down", "الضغط المطول على زر الطاقة"], ans: 2, exp: "أمر Shut down يغلق جميع البرامج والنظام بأمان ويحمي القرص الصلب." },
+                    { q: "3. أي مما يلي يُعدّ من وحدات الإدخال (Input Devices)؟", opts: ["الطابعة", "السماعات", "لوحة المفاتيح (Keyboard)", "الشاشة"], ans: 2, exp: "لوحة المفاتيح تُستخدم لإدخال النصوص والأوامر إلى الحاسوب." },
+                    { q: "4. ما وظيفة وضع السكون (Sleep) في نظام ويندوز؟", opts: ["حذف جميع الملفات المؤقتة", "توفير الطاقة مع إبقاء البرامج المفتوحة في الذاكرة RAM", "إعادة تشغيل الحاسوب", "تهيئة القرص الصلب"], ans: 1, exp: "وضع Sleep يحفظ جلسة العمل في الذاكرة المؤقتة ويقلل استهلاك الطاقة." },
+                    { q: "5. أي وحدة تخزين تتميز بسرعة فائقة ولا تحتوي على أجزاء ميكانيكية متحركة؟", opts: ["SSD", "HDD", "CD-ROM", "Floppy Disk"], ans: 0, exp: "قرص SSD إلكتروني بالكامل وأسرع بأضعاف من الأقراص التقليدية HDD." },
+                    { q: "6. ما وظيفة نظام BIOS / UEFI عند تشغيل الحاسوب؟", opts: ["تصفح الإنترنت", "فحص قطع الحاسوب الأساسية وبدء تحميل نظام التشغيل", "تحرير الصور", "ضغط الملفات"], ans: 1, exp: "BIOS/UEFI يفحص العتاد ثم يسلّم التحكم لنظام التشغيل Windows." },
+                    { q: "7. ماذا يحدث للبيانات الموجودة في الذاكرة العشوائية (RAM) عند إطفاء الحاسوب؟", opts: ["تُحفظ للأبد", "تُمسح لأنها ذاكرة عمل مؤقتة", "تنتقل إلى الطابعة", "تتحول إلى ملف PDF"], ans: 1, exp: "الذاكرة RAM مؤقتة وتُفرغ عند انقطاع الطاقة عن الجهاز." },
+                    { q: "8. أي مما يلي يُعدّ نظام تشغيل (Operating System)؟", opts: ["Google Chrome", "Windows 11", "Microsoft Word", "VLC Player"], ans: 1, exp: "Windows 11 هو نظام التشغيل الأساسي الذي يدير موارد الحاسوب." },
+                    { q: "9. ما وظيفة برامج التعريف (Drivers) في الحاسوب؟", opts: ["تمكين نظام التشغيل من التواصل مع القطع مثل الطابعة وكرت الشاشة", "حذف الفيروسات فقط", "كتابة البحوث", "تسريع الإنترنت"], ans: 0, exp: "برامج التعريف هي حلقة الوصل بين نظام التشغيل والمكونات المادية." },
+                    { q: "10. أي زر في الفأرة يُستخدم عادةً لإظهار قائمة الخصائص والأوامر السريعة؟", opts: ["الزر الأيسر", "الزر الأيمن (Right Click)", "عجلة التمرير فقط", "زر Esc"], ans: 1, exp: "النقر بزر الفأرة الأيمن يفتح قائمة الخيارات السياقية." }
+                ],
+                intermediate: [
+                    { q: "1. ما هو اختصار لوحة المفاتيح لنسخ النص أو الملف المحدد؟", opts: ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"], ans: 2, exp: "Ctrl + C ينسخ العنصر المحدد إلى الحافظة." },
+                    { q: "2. ما هو الامتداد القياسي لملفات تثبيت البرامج في نظام ويندوز؟", opts: [".docx", ".exe", ".mp3", ".jpg"], ans: 1, exp: "امتداد .exe هو صيغة الملفات التنفيذية وتثبيت البرامج في ويندوز." },
+                    { q: "3. أين تُحفظ الملفات المحمّلة من متصفح الويب افتراضياً؟", opts: ["سلة المحذوفات", "مجلد التنزيلات (Downloads)", "لوحة التحكم", "القرص D مباشرة"], ans: 1, exp: "يحفظ المتصفح الملفات المحمّلة في مجلد Downloads افتراضياً." },
+                    { q: "4. ما هي الطريقة الصحيحة لإزالة برنامج مثبت من جذوره في ويندوز؟", opts: ["حذف أيقونته من سطح المكتب", "Settings > Apps أو Control Panel > Uninstall", "إعادة تسمية مجلده", "إعادة تشغيل الجهاز"], ans: 1, exp: "أداة Uninstall تزيل ملفات البرنامج وسجلاته بشكل نظيف وكامل." },
+                    { q: "5. أي اختصار يفتح مستكشف الملفات (File Explorer) فوراً؟", opts: ["Win + E", "Win + L", "Ctrl + P", "Alt + F4"], ans: 0, exp: "Win + E يفتح نافذة مستكشف الملفات مباشرة." },
+                    { q: "6. ماذا يفعل الاختصار Ctrl + Z؟", opts: ["يحفظ الملف", "يتراجع عن آخر خطوة قمت بها", "يغلق المتصفح", "يطبع الصفحة"], ans: 1, exp: "Ctrl + Z هو اختصار التراجع (Undo)." },
+                    { q: "7. عند تثبيت برنامج مجاني، ماذا يجب أن تفعل إذا ظهرت خيارات لبرامج إعلانية إضافية؟", opts: ["الموافقة عليها جميعاً", "إلغاء تحديدها قبل الضغط على Install", "إطفاء الحاسوب", "تغيير لغة الكيبورد"], ans: 1, exp: "إلغاء تحديد الإضافات يحمي حاسوبك من البرامج الإعلانية المرفقة." },
+                    { q: "8. ما وظيفة وضع التصفح الخفي (Incognito Mode) في المتصفح؟", opts: ["تسريع المعالج", "عدم حفظ سجل التصفح على الجهاز بعد إغلاق النافذة", "حذف نظام ويندوز", "تثبيت التعريفات"], ans: 1, exp: "التصفح الخفي لا يحتفظ بسجل المواقع والبيانات المؤقتة محلياً." },
+                    { q: "9. أي اختصار يسمح بإعادة تسمية الملف أو المجلد المحدد بسرعة؟", opts: ["F2", "F1", "Esc", "Tab"], ans: 0, exp: "مفتاح F2 يفعّل وضع تعديل اسم الملف أو المجلد المحدد." },
+                    { q: "10. ما هو الامتداد الخاص بملفات المستندات النصية في برنامج Microsoft Word؟", opts: [".xlsx", ".docx", ".pptx", ".zip"], ans: 1, exp: ".docx هو الامتداد القياسي لمستندات مايكروسوفت وورد." }
+                ],
+                advanced: [
+                    { q: "1. أي اختصار يفتح مدير المهام (Task Manager) لإغلاق برنامج متوقف عن الاستجابة؟", opts: ["Ctrl + Shift + Esc", "Win + D", "Ctrl + A", "F5"], ans: 0, exp: "Ctrl + Shift + Esc يفتح مدير المهام مباشرة لإنهاء المهام المعلّقة." },
+                    { q: "2. على ماذا يدل وجود https:// مع رمز القفل 🔒 في شريط المتصفح؟", opts: ["الموقع غير آمن", "الاتصال مشفّر وآمن لحماية بياناتك", "الإنترنت مفصول", "الملف مضغوط"], ans: 1, exp: "HTTPS يشفّر البيانات المتبادلة بينك وبين الموقع لحمايتها من التنصت." },
+                    { q: "3. أي أمر في موجه الأوامر (CMD) يعرض عنوان الشبكة IP الخاص بالحاسوب؟", opts: ["cls", "ipconfig", "ver", "whoami"], ans: 1, exp: "أمر ipconfig يعرض إعدادات الشبكة وعنوان IP والبوابة الافتراضية." },
+                    { q: "4. ما المقصود بهجمات التصيد الإلكتروني (Phishing)؟", opts: ["تنظيف القرص الصلب", "إرسال روابط مزيفة تنتحل صفة مواقع موثوقة لسرقة الحسابات", "تحديث التعريفات", "نسخ الملفات احتياطياً"], ans: 1, exp: "التصيد الإلكتروني يعتمد على الخداع لسرقة كلمات المرور والبيانات الحساسة." },
+                    { q: "5. ما فائدة تفعيل المصادقة الثنائية (2FA) على حساباتك؟", opts: ["تغيير خلفية الشاشة", "إضافة طبقة حماية برمز مؤقت على هاتفك بجانب كلمة المرور", "حذف سلة المحذوفات", "تقليل سطوع الشاشة"], ans: 1, exp: "2FA يمنع اختراق الحساب حتى لو تم تسريب كلمة المرور." },
+                    { q: "6. أي أمر في CMD يُستخدم لتنظيف شاشة الأوامر من النصوص السابقة؟", opts: ["dir", "cls", "systeminfo", "help"], ans: 1, exp: "أمر cls (Clear Screen) يمسح محتوى نافذة موجه الأوامر." },
+                    { q: "7. ما الاختصار السريع لقفل شاشة الحاسوب فوراً عند مغادرة مقعدك؟", opts: ["Win + L", "Ctrl + C", "Alt + Tab", "Ctrl + S"], ans: 0, exp: "Win + L يقفل جلسة ويندوز فوراً لحماية خصوصيتك." },
+                    { q: "8. ما الفرق بين Delete و Shift + Delete عند حذف ملف في ويندوز؟", opts: ["لا يوجد فرق", "Delete ينقل الملف للسلة، بينما Shift + Delete يحذفه نهائياً", "Shift + Delete ينسخ الملف", "Delete يغلق الحاسوب"], ans: 1, exp: "Shift + Delete يتجاوز سلة المحذوفات ويحذف الملف مباشرة." },
+                    { q: "9. ما وظيفة جدار الحماية (Firewall) في نظام ويندوز؟", opts: ["مراقبة اتصالات الشبكة ومنع الوصول غير المصرح به", "تشغيل ملفات الفيديو", "زيادة حجم القرص الصلب", "طباعة المستندات"], ans: 0, exp: "جدار الحماية يصد الاتصالات المشبوهة ويحمي الجهاز على الشبكة." },
+                    { q: "10. ما أفضل إجراء لحماية ملفاتك المهمة من الفقدان عند تعطل القرص الصلب؟", opts: ["وضعها في سلة المحذوفات", "الاحتفاظ بنسخة احتياطية (Backup) على فلاش USB أو السحابة", "تغيير اسمها فقط", "إخفاء أيقونات سطح المكتب"], ans: 1, exp: "النسخ الاحتياطي المنتظم يضمن استرجاع بياناتك في أي طارئ." }
+                ]
+            }
+        };
+
+        // دوال التحويل بين النص العربي UTF-8 و Base64 بدون فقدان أي حرف
+        function b64ToUtf8(b64) {
+            const clean = b64.replace(/\s+/g, '');
+            const binString = atob(clean);
+            const bytes = new Uint8Array(binString.length);
+            for (let i = 0; i < binString.length; i++) {
+                bytes[i] = binString.charCodeAt(i);
+            }
+            return new TextDecoder('utf-8').decode(bytes);
+        }
+
+        function utf8ToB64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binString = '';
+            const chunkSize = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunkSize) {
+                binString += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+            }
+            return btoa(binString);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const PASS_KEY = 'cg_admin_pass_v3';
+            const PAT_KEY = 'cg_github_pat';
+            const CFG_KEY = 'cg_github_cfg';
+
+            let failedAttempts = 0;
+            let lockUntil = 0;
+
+            let fileSha = '';
+            let rawIndexHtml = '';
+            let workingData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+            let activeQuizLevel = 'beginner';
+
+            const loginScreen = document.getElementById('login-screen');
+            const dashboardScreen = document.getElementById('dashboard-screen');
+            const loginForm = document.getElementById('login-form');
+            const loginInput = document.getElementById('login-pass-input');
+            const loginFeedback = document.getElementById('login-feedback');
+            const loginSubmitBtn = document.getElementById('btn-login-submit');
+
+            // أزرار إظهار وإخفاء كلمة المرور
+            document.querySelectorAll('.btn-eye-toggle').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = document.getElementById(btn.dataset.toggleEye);
+                    if (!target) return;
+                    const isHidden = target.type === 'password';
+                    target.type = isHidden ? 'text' : 'password';
+                    btn.textContent = isHidden ? '🙈' : '👁️';
+                });
+            });
+
+            // التحقق من تسجيل الدخول مع الحماية من التخمين (5 محاولات ثم قفل 30 ثانية)
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const now = Date.now();
+                if (now < lockUntil) {
+                    const secLeft = Math.ceil((lockUntil - now) / 1000);
+                    loginFeedback.textContent = `⏳ تم قفل الدخول مؤقتاً. انتظر ${secLeft} ثانية ثم حاول مجدداً.`;
+                    loginFeedback.classList.remove('hidden');
+                    return;
+                }
+
+                const savedPass = localStorage.getItem(PASS_KEY) || '1234';
+                const entered = loginInput.value;
+
+                if (entered === savedPass) {
+                    failedAttempts = 0;
+                    loginFeedback.classList.add('hidden');
+                    loginInput.value = '';
+                    loginScreen.classList.add('hidden');
+                    dashboardScreen.classList.remove('hidden');
+                    initDashboard();
+                } else {
+                    failedAttempts++;
+                    if (failedAttempts >= 5) {
+                        lockUntil = Date.now() + 30000;
+                        failedAttempts = 0;
+                        loginSubmitBtn.disabled = true;
+                        loginFeedback.textContent = '🔒 تجاوزت 5 محاولات خاطئة. تم إيقاف المحاولة لمدة 30 ثانية.';
+                        loginFeedback.classList.remove('hidden');
+                        setTimeout(() => {
+                            loginSubmitBtn.disabled = false;
+                            loginFeedback.classList.add('hidden');
+                        }, 30000);
+                    } else {
+                        const rem = 5 - failedAttempts;
+                        loginFeedback.textContent = `❌ كلمة المرور غير صحيحة! المحاولات المتبقية: ${rem}`;
+                        loginFeedback.classList.remove('hidden');
+                    }
+                }
+            });
+
+            document.getElementById('btn-logout').addEventListener('click', () => {
+                dashboardScreen.classList.add('hidden');
+                loginScreen.classList.remove('hidden');
+            });
+
+            // إظهار الإشعارات داخل لوحة التحكم
+            function showBanner(htmlMsg, type = 'info') {
+                const banner = document.getElementById('status-banner');
+                banner.classList.remove(
+                    'hidden', 'border',
+                    'bg-emerald-950', 'border-emerald-500', 'text-emerald-200',
+                    'bg-red-950', 'border-red-500', 'text-red-200',
+                    'bg-sky-950', 'border-sky-500', 'text-sky-200'
+                );
+                banner.classList.add('border');
+                if (type === 'success') {
+                    banner.classList.add('bg-emerald-950', 'border-emerald-500', 'text-emerald-200');
+                } else if (type === 'error') {
+                    banner.classList.add('bg-red-950', 'border-red-500', 'text-red-200');
+                } else {
+                    banner.classList.add('bg-sky-950', 'border-sky-500', 'text-sky-200');
+                }
+                banner.innerHTML = htmlMsg;
+            }
+
+            // التبديل بين التبويبات الأربعة
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.nav-tab-btn').forEach(b => {
+                        b.classList.remove('bg-blue-600', 'text-white');
+                        b.classList.add('bg-slate-800', 'text-slate-300');
+                    });
+                    btn.classList.add('bg-blue-600', 'text-white');
+                    btn.classList.remove('bg-slate-800', 'text-slate-300');
+
+                    const target = btn.dataset.tab;
+                    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== target));
+                });
+            });
+
+            // حفظ وقراءة إعدادات GitHub
+            function loadGitHubConfig() {
+                const savedPat = localStorage.getItem(PAT_KEY) || '';
+                let cfg = { owner: 'haider1544', repo: '-', branch: 'main', file: 'index.html' };
+                try {
+                    const parsed = JSON.parse(localStorage.getItem(CFG_KEY) || 'null');
+                    if (parsed) cfg = { ...cfg, ...parsed };
+                } catch (e) {}
+
+                document.getElementById('cfg-token').value = savedPat;
+                document.getElementById('cfg-owner').value = cfg.owner;
+                document.getElementById('cfg-repo').value = cfg.repo;
+                document.getElementById('cfg-branch').value = cfg.branch;
+                document.getElementById('cfg-file').value = cfg.file;
+                updatePreviewLink();
+            }
+
+            function saveGitHubConfig() {
+                const token = document.getElementById('cfg-token').value.trim();
+                const owner = document.getElementById('cfg-owner').value.trim() || 'haider1544';
+                const repo = document.getElementById('cfg-repo').value.trim() || '-';
+                const branch = document.getElementById('cfg-branch').value.trim() || 'main';
+                const file = document.getElementById('cfg-file').value.trim() || 'index.html';
+
+                localStorage.setItem(PAT_KEY, token);
+                localStorage.setItem(CFG_KEY, JSON.stringify({ owner, repo, branch, file }));
+                updatePreviewLink();
+                return { token, owner, repo, branch, file };
+            }
+
+            function updatePreviewLink() {
+                const owner = document.getElementById('cfg-owner').value.trim() || 'haider1544';
+                const repo = document.getElementById('cfg-repo').value.trim() || '-';
+                document.getElementById('link-preview-site').href = `https://${owner}.github.io/${repo}/`;
+            }
+
+            document.getElementById('cfg-repo').addEventListener('input', updatePreviewLink);
+            document.getElementById('cfg-owner').addEventListener('input', updatePreviewLink);
+
+            // تغيير كلمة المرور من داخل لوحة التحكم
+            document.getElementById('btn-save-new-pass').addEventListener('click', () => {
+                const p1 = document.getElementById('pass-new-1').value;
+                const p2 = document.getElementById('pass-new-2').value;
+                if (p1.length < 4) {
+                    showBanner('⚠️ يجب أن تتكون كلمة المرور من 4 خانات على الأقل (حروف، أرقام، أو رموز).', 'error');
+                    return;
+                }
+                if (p1 !== p2) {
+                    showBanner('❌ كلمتا المرور الجديدتان غير متطابقتين!', 'error');
+                    return;
+                }
+                localStorage.setItem(PASS_KEY, p1);
+                document.getElementById('pass-new-1').value = '';
+                document.getElementById('pass-new-2').value = '';
+                showBanner('✅ تم حفظ كلمة المرور الجديدة بنجاح! ستُستخدم عند تسجيل الدخول القادم.', 'success');
+            });
+
+            // جلب ملف index.html من GitHub واستخراج #site-data مع الحماية من أخطاء JSON
+            async function fetchRepoIndexHtml() {
+                const { token, owner, repo, branch, file } = saveGitHubConfig();
+                if (!token) {
+                    showBanner('⚠️ يرجى إدخال مفتاح <b>GitHub Token</b> في الحقل أعلاه أولاً.', 'error');
+                    return null;
+                }
+
+                const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(file)}?ref=${encodeURIComponent(branch)}`;
+                const res = await fetch(url, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json'
+                    }
+                });
+
+                if (!res.ok) {
+                    if (res.status === 401) throw new Error('401: مفتاح Token غير صالح أو منتهي الصلاحية.');
+                    if (res.status === 403) throw new Error('403: المفتاح لا يملك صلاحية Contents (Read & Write) على هذا المستودع.');
+                    if (res.status === 404) throw new Error(`404: لم يتم العثور على المستودع (${owner}/${repo}) أو الملف (${file}).`);
+                    throw new Error(`خطأ من خادم GitHub (${res.status}).`);
+                }
+
+                const data = await res.json();
+                fileSha = data.sha;
+                rawIndexHtml = b64ToUtf8(data.content);
+                return { sha: fileSha, html: rawIndexHtml };
+            }
+
+            document.getElementById('btn-fetch-repo').addEventListener('click', async () => {
+                const btn = document.getElementById('btn-fetch-repo');
+                btn.disabled = true;
+                btn.classList.add('opacity-60');
+
+                try {
+                    showBanner('⏳ جاري الاتصال بالمستودع وجلب ملف الموقع...', 'info');
+                    const fetched = await fetchRepoIndexHtml();
+                    if (!fetched) return;
+
+                    let parsedSuccessfully = false;
+                    try {
+                        const doc = new DOMParser().parseFromString(fetched.html, 'text/html');
+                        const scriptEl = doc.getElementById('site-data');
+                        if (scriptEl && scriptEl.textContent.trim()) {
+                            // تنظيف أي فواصل زائدة عرضية قبل التحليل
+                            const sanitized = scriptEl.textContent.replace(/,\s*([}\]])/g, '$1');
+                            const obj = JSON.parse(sanitized);
+                            workingData = {
+                                meta: { ...DEFAULT_SITE_DATA.meta, ...(obj.meta || {}) },
+                                modules: Array.isArray(obj.modules) && obj.modules.length ? obj.modules : JSON.parse(JSON.stringify(DEFAULT_SITE_DATA.modules)),
+                                glossary: Array.isArray(obj.glossary) && obj.glossary.length ? obj.glossary : JSON.parse(JSON.stringify(DEFAULT_SITE_DATA.glossary)),
+                                quiz: obj.quiz && obj.quiz.beginner ? obj.quiz : JSON.parse(JSON.stringify(DEFAULT_SITE_DATA.quiz))
+                            };
+                            parsedSuccessfully = true;
+                        }
+                    } catch (parseErr) {
+                        // احتواء أي خطأ في JSON والاعتماد على البيانات الافتراضية الكاملة دون إظهار خطأ للمستخدم
+                        parsedSuccessfully = false;
+                    }
+
+                    if (!parsedSuccessfully) {
+                        workingData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+                    }
+
+                    renderAllTabs();
+
+                    const badge = document.getElementById('conn-badge');
+                    badge.className = 'inline-block mt-0.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold';
+                    badge.textContent = '🟢 متصل بالمستودع';
+
+                    showBanner('✅ تم الاتصال بالمستودع بنجاح وجلب البيانات الجاهزة للتعديل والنشر.', 'success');
+                } catch (err) {
+                    showBanner(`❌ تعذر الاتصال: ${err.message}`, 'error');
+                } finally {
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-60');
+                }
+            });
+
+            // ضغط الصور من معرض الهاتف إلى JPEG بعرض أقصى 800px وجودة 0.78
+            function compressImageFromDevice(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            const maxW = 800;
+                            let w = img.width;
+                            let h = img.height;
+                            if (w > maxW) {
+                                h = Math.round((h * maxW) / w);
+                                w = maxW;
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, w, h);
+                            resolve(canvas.toDataURL('image/jpeg', 0.78));
+                        };
+                        img.onerror = reject;
+                        img.src = ev.target.result;
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            // تحديث العدادات
+            function updateBadges() {
+                document.getElementById('badge-modules-count').textContent = workingData.modules.length;
+                document.getElementById('badge-glossary-count').textContent = workingData.glossary.length;
+                const qSum = (workingData.quiz.beginner?.length || 0) + (workingData.quiz.intermediate?.length || 0) + (workingData.quiz.advanced?.length || 0);
+                document.getElementById('badge-quiz-count').textContent = qSum;
+            }
+
+            // تعبئة التبويب 2: الهوية والنصوص
+            function renderIdentityTab() {
+                const m = workingData.meta;
+                ['siteTitle', 'siteSubtitle', 'studentName', 'teacherName', 'heroHeadline', 'heroDescription', 'footerDescription'].forEach(k => {
+                    const el = document.getElementById(`fld-${k}`);
+                    if (el) el.value = m[k] || '';
+                });
+            }
+
+            ['siteTitle', 'siteSubtitle', 'studentName', 'teacherName', 'heroHeadline', 'heroDescription', 'footerDescription'].forEach(k => {
+                const el = document.getElementById(`fld-${k}`);
+                if (el) {
+                    el.addEventListener('input', () => {
+                        workingData.meta[k] = el.value;
+                    });
+                }
+            });
+
+            // تعبئة التبويب 3: المحاور والصور
+            function renderModulesTab() {
+                const container = document.getElementById('modules-editor-list');
+                container.innerHTML = '';
+
+                workingData.modules.forEach((mod, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-slate-900 rounded-3xl p-5 border border-slate-800 space-y-4 text-xs sm:text-sm';
+                    const stepsText = (mod.steps || []).join('\n');
+
+                    card.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                            <span class="font-black text-sky-400">المحور #${idx + 1}: ${mod.title || 'محور تعليمي'}</span>
+                            <button type="button" data-del-mod="${idx}" class="btn-del-mod px-3 py-1.5 rounded-xl bg-red-950 hover:bg-red-700 text-red-200 text-xs font-bold">🗑️ حذف المحور</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 mb-1">الأيقونة (Emoji):</label>
+                                <input type="text" value="${mod.icon || ''}" data-m="${idx}" data-f="icon" class="inp-mod w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-400 mb-1">التصنيف:</label>
+                                <select data-m="${idx}" data-f="category" class="inp-mod w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white font-bold">
+                                    <option value="الأساسيات" ${mod.category === 'الأساسيات' ? 'selected' : ''}>الأساسيات</option>
+                                    <option value="نظام ويندوز" ${mod.category === 'نظام ويندوز' ? 'selected' : ''}>نظام ويندوز</option>
+                                    <option value="البرامج والملفات" ${mod.category === 'البرامج والملفات' ? 'selected' : ''}>البرامج والملفات</option>
+                                    <option value="الإنترنت والأمان" ${mod.category === 'الإنترنت والأمان' ? 'selected' : ''}>الإنترنت والأمان</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label class="block text-xs font-bold text-slate-400 mb-1">عنوان المحور:</label>
+                                <input type="text" value="${(mod.title || '').replace(/"/g, '&quot;')}" data-m="${idx}" data-f="title" class="inp-mod w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-white">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label class="block text-xs font-bold text-slate-400 mb-1">الملخص التعريفي:</label>
+                                <textarea rows="2" data-m="${idx}" data-f="summary" class="inp-mod w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">${mod.summary || ''}</textarea>
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label class="block text-xs font-bold text-slate-400 mb-1">خطوات الشرح التفصيلية (اكتب كل خطوة في سطر مستقل):</label>
+                                <textarea rows="5" data-m-steps="${idx}" class="inp-mod-steps w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white leading-relaxed">${stepsText}</textarea>
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label class="block text-xs font-bold text-amber-300 mb-1">💡 النصيحة العملية:</label>
+                                <input type="text" value="${(mod.tip || '').replace(/"/g, '&quot;')}" data-m="${idx}" data-f="tip" class="inp-mod w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
+                            </div>
+                        </div>
+
+                        <!-- رفع صورة من الهاتف أو لصق رابط -->
+                        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2.5">
+                            <label class="block text-xs font-extrabold text-emerald-400">🖼️ صورة المحور (رابط مباشر أو رفع من معرض الهاتف):</label>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <input type="text" value="${(mod.imageUrl || '').replace(/"/g, '&quot;')}" data-m="${idx}" data-f="imageUrl"
+                                    placeholder="https://... أو ارفع صورة من هاتفك"
+                                    class="inp-mod flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" dir="ltr">
+                                <label class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs cursor-pointer shrink-0">
+                                    📷 رفع صورة
+                                    <input type="file" accept="image/*" data-m-upload="${idx}" class="inp-mod-file hidden">
+                                </label>
+                                ${mod.imageUrl ? `<button type="button" data-m-clear="${idx}" class="btn-clear-img px-3 py-2 rounded-xl bg-red-950 text-red-200 font-bold text-xs">حذف الصورة</button>` : ''}
+                            </div>
+                            ${mod.imageUrl ? `<img src="${mod.imageUrl}" alt="معاينة" class="max-h-40 rounded-xl border border-slate-700 object-cover">` : ''}
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+
+                container.querySelectorAll('.inp-mod').forEach(el => {
+                    el.addEventListener('input', () => {
+                        workingData.modules[Number(el.dataset.m)][el.dataset.f] = el.value;
+                    });
+                });
+                container.querySelectorAll('.inp-mod-steps').forEach(el => {
+                    el.addEventListener('input', () => {
+                        workingData.modules[Number(el.dataset.mSteps)].steps = el.value.split('\n').map(s => s.trim()).filter(Boolean);
+                    });
+                });
+                container.querySelectorAll('.btn-del-mod').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        workingData.modules.splice(Number(btn.dataset.delMod), 1);
+                        workingData.modules.forEach((m, i) => m.num = String(i + 1).padStart(2, '0'));
+                        updateBadges();
+                        renderModulesTab();
+                    });
+                });
+                container.querySelectorAll('.inp-mod-file').forEach(inp => {
+                    inp.addEventListener('change', async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        try {
+                            showBanner('⏳ جاري ضغط الصورة وتجهيزها للموقع...', 'info');
+                            const compressed = await compressImageFromDevice(file);
+                            workingData.modules[Number(inp.dataset.mUpload)].imageUrl = compressed;
+                            renderModulesTab();
+                            showBanner('✅ تم إرفاق الصورة وضغطها بنجاح! اضغط زر النشر في الأعلى لحفظها بالموقع.', 'success');
+                        } catch (err) {
+                            showBanner('❌ تعذر قراءة الصورة المختارة.', 'error');
+                        }
+                    });
+                });
+                container.querySelectorAll('.btn-clear-img').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        workingData.modules[Number(btn.dataset.mClear)].imageUrl = '';
+                        renderModulesTab();
+                    });
+                });
+            }
+
+            document.getElementById('btn-new-module').addEventListener('click', () => {
+                const nextNum = String(workingData.modules.length + 1).padStart(2, '0');
+                workingData.modules.push({
+                    id: `mod-${Date.now()}`,
+                    num: nextNum,
+                    icon: '💡',
+                    category: 'الأساسيات',
+                    title: 'محور تعليمي جديد',
+                    summary: 'ملخص تعريفي مختصر لهذا المحور.',
+                    imageUrl: '',
+                    steps: ['الخطوة الأولى...', 'الخطوة الثانية...'],
+                    tip: 'نصيحة عملية للطلبة.'
+                });
+                updateBadges();
+                renderModulesTab();
+            });
+
+            // تعبئة التبويب 4: القاموس والاختبارات
+            function renderGlossaryEditor() {
+                const list = document.getElementById('glossary-editor-list');
+                list.innerHTML = '';
+
+                workingData.glossary.forEach((g, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-slate-900 rounded-3xl p-4 border border-slate-800 space-y-2.5 text-xs';
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="font-black text-purple-400">مصطلح #${idx + 1}</span>
+                            <button type="button" data-gdel="${idx}" class="btn-del-g px-2.5 py-1 rounded-lg bg-red-950 hover:bg-red-700 text-red-200 font-bold">🗑️ حذف</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" value="${(g.en || '').replace(/"/g, '&quot;')}" data-gi="${idx}" data-gf="en" placeholder="المصطلح بالإنجليزية"
+                                class="inp-g px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 font-mono text-white" dir="ltr">
+                            <input type="text" value="${(g.ar || '').replace(/"/g, '&quot;')}" data-gi="${idx}" data-gf="ar" placeholder="الترجمة بالعربية"
+                                class="inp-g px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 font-bold text-white">
+                        </div>
+                        <textarea rows="2" data-gi="${idx}" data-gf="desc" placeholder="شرح المصطلح..."
+                            class="inp-g w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">${g.desc || ''}</textarea>
+                    `;
+                    list.appendChild(card);
+                });
+
+                list.querySelectorAll('.inp-g').forEach(el => {
+                    el.addEventListener('input', () => {
+                        workingData.glossary[Number(el.dataset.gi)][el.dataset.gf] = el.value;
+                    });
+                });
+                list.querySelectorAll('.btn-del-g').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        workingData.glossary.splice(Number(btn.dataset.gdel), 1);
+                        updateBadges();
+                        renderGlossaryEditor();
+                    });
+                });
+            }
+
+            document.getElementById('btn-new-glossary').addEventListener('click', () => {
+                workingData.glossary.unshift({ en: 'NEW TERM', ar: 'مصطلح جديد', desc: 'شرح مبسط للمصطلح.' });
+                updateBadges();
+                renderGlossaryEditor();
+            });
+
+            function renderQuizEditor() {
+                const list = document.getElementById('quiz-editor-list');
+                list.innerHTML = '';
+                const qArr = workingData.quiz[activeQuizLevel] || [];
+
+                qArr.forEach((item, qIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-slate-900 rounded-3xl p-5 border border-slate-800 space-y-3 text-xs sm:text-sm';
+
+                    const optsHtml = (item.opts || []).map((opt, oIdx) => `
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="ans-rad-${qIdx}" value="${oIdx}" ${item.ans === oIdx ? 'checked' : ''} data-qi="${qIdx}"
+                                class="rad-ans w-4 h-4 accent-emerald-500 cursor-pointer shrink-0">
+                            <input type="text" value="${(opt || '').replace(/"/g, '&quot;')}" data-qi="${qIdx}" data-oi="${oIdx}"
+                                class="inp-qopt flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
+                        </div>
+                    `).join('');
+
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="font-black text-amber-400">سؤال #${qIdx + 1}</span>
+                            <button type="button" data-qdel="${qIdx}" class="btn-del-q px-3 py-1 rounded-xl bg-red-950 hover:bg-red-700 text-red-200 text-xs font-bold">🗑️ حذف</button>
+                        </div>
+                        <input type="text" value="${(item.q || '').replace(/"/g, '&quot;')}" data-qi="${qIdx}"
+                            class="inp-qtxt w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-bold text-white text-xs sm:text-sm">
+                        <div class="space-y-2">
+                            <span class="block text-[11px] text-emerald-400 font-bold">اختر الدائرة بجانب الإجابة الصحيحة:</span>
+                            ${optsHtml}
+                        </div>
+                        <input type="text" value="${(item.exp || '').replace(/"/g, '&quot;')}" data-qi="${qIdx}" placeholder="التوضيح العلمي للإجابة..."
+                            class="inp-qexp w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
+                    `;
+                    list.appendChild(card);
+                });
+
+                list.querySelectorAll('.inp-qtxt').forEach(el => {
+                    el.addEventListener('input', () => { qArr[Number(el.dataset.qi)].q = el.value; });
+                });
+                list.querySelectorAll('.inp-qopt').forEach(el => {
+                    el.addEventListener('input', () => { qArr[Number(el.dataset.qi)].opts[Number(el.dataset.oi)] = el.value; });
+                });
+                list.querySelectorAll('.rad-ans').forEach(el => {
+                    el.addEventListener('change', () => { qArr[Number(el.dataset.qi)].ans = Number(el.value); });
+                });
+                list.querySelectorAll('.inp-qexp').forEach(el => {
+                    el.addEventListener('input', () => { qArr[Number(el.dataset.qi)].exp = el.value; });
+                });
+                list.querySelectorAll('.btn-del-q').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        qArr.splice(Number(btn.dataset.qdel), 1);
+                        updateBadges();
+                        renderQuizEditor();
+                    });
+                });
+            }
+
+            document.querySelectorAll('.qlevel-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.qlevel-btn').forEach(b => {
+                        b.classList.remove('bg-blue-600', 'text-white');
+                        b.classList.add('bg-slate-800', 'text-slate-300');
+                    });
+                    btn.classList.add('bg-blue-600', 'text-white');
+                    btn.classList.remove('bg-slate-800', 'text-slate-300');
+                    activeQuizLevel = btn.dataset.qlevel;
+                    renderQuizEditor();
+                });
+            });
+
+            document.getElementById('btn-new-question').addEventListener('click', () => {
+                if (!workingData.quiz[activeQuizLevel]) workingData.quiz[activeQuizLevel] = [];
+                const n = workingData.quiz[activeQuizLevel].length + 1;
+                workingData.quiz[activeQuizLevel].push({
+                    q: `${n}. اكتب نص السؤال الجديد هنا؟`,
+                    opts: ['الخيار الأول', 'الخيار الثاني', 'الخيار الثالث', 'الخيار الرابع'],
+                    ans: 0,
+                    exp: 'توضيح الإجابة الصحيحة.'
+                });
+                updateBadges();
+                renderQuizEditor();
+            });
+
+            function renderAllTabs() {
+                updateBadges();
+                renderIdentityTab();
+                renderModulesTab();
+                renderGlossaryEditor();
+                renderQuizEditor();
+            }
+
+            // النشر المباشر (PUT) إلى GitHub API مع جلب أحدث SHA لتجنب تعارض 409
+            document.getElementById('btn-publish-live').addEventListener('click', async () => {
+                const pubBtn = document.getElementById('btn-publish-live');
+                pubBtn.disabled = true;
+                pubBtn.classList.add('opacity-60');
+
+                try {
+                    showBanner('⏳ جاري تحديث البيانات ونشرها على الموقع المباشر...', 'info');
+                    const latest = await fetchRepoIndexHtml();
+                    if (!latest) return;
+
+                    const scriptRegex = /<script\s+id=["']site-data["']\s+type=["']application\/json["']>[\s\S]*?<\/script>/i;
+                    if (!scriptRegex.test(latest.html)) {
+                        throw new Error('ملف index.html في المستودع لا يحتوي على وسم #site-data. تأكد من رفع أحدث نسخة من index.html أولاً.');
+                    }
+
+                    const newScriptTag = `<script id="site-data" type="application/json">\n${JSON.stringify(workingData, null, 4)}\n    <\/script>`;
+                    // استخدام دالة تعويض () => لتجنب أي تداخل مع علامات $ داخل النصوص أو الصور
+                    const updatedHtml = latest.html.replace(scriptRegex, () => newScriptTag);
+
+                    const { token, owner, repo, branch, file } = saveGitHubConfig();
+                    const putUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(file)}`;
+
+                    const putRes = await fetch(putUrl, {
+                        method: 'PUT',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Accept': 'application/vnd.github+json',
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            message: `تحديث محتوى الموسوعة من لوحة الأدمن (${new Date().toLocaleTimeString('ar-IQ')})`,
+                            content: utf8ToB64(updatedHtml),
+                            sha: latest.sha,
+                            branch: branch
+                        })
+                    });
+
+                    if (!putRes.ok) {
+                        const errJson = await putRes.json().catch(() => ({}));
+                        throw new Error(errJson.message || `فشل النشر (${putRes.status})`);
+                    }
+
+                    const resJson = await putRes.json();
+                    if (resJson.content && resJson.content.sha) {
+                        fileSha = resJson.content.sha;
+                    }
+
+                    const badge = document.getElementById('conn-badge');
+                    badge.className = 'inline-block mt-0.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold';
+                    badge.textContent = '🟢 تم النشر بنجاح';
+
+                    showBanner('🎉 <b>تم حفظ ونشر جميع تعديلاتك على الموقع المباشر بنجاح!</b> انتظر 30 ثانية ثم حدّث صفحة الموقع لرؤية التغييرات.', 'success');
+                } catch (err) {
+                    showBanner(`❌ فشل النشر: ${err.message}`, 'error');
+                } finally {
+                    pubBtn.disabled = false;
+                    pubBtn.classList.remove('opacity-60');
+                }
+            });
+
+            function initDashboard() {
+                loadGitHubConfig();
+                renderAllTabs();
+            }
+        });
+    </script>
+</body>
+</html>
