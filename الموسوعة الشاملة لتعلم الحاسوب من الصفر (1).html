@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموسوعة الشاملة لتعلم الحاسوب من الصفر | مشروع مادة الحاسوب</title>
+
+    <!-- خطوط عربية عصرية واضحة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* خلفية ويندوز 10 الزرقاء المضيئة */
+        .win10-wallpaper {
+            background-color: #011428;
+            background-image:
+                radial-gradient(circle at 74% 48%, rgba(56, 189, 248, 0.58) 0%, rgba(2, 132, 199, 0.30) 28%, rgba(1, 20, 40, 0.96) 68%),
+                linear-gradient(120deg, #020b18 10%, #043363 52%, #0078d7 76%, #011630 96%);
+        }
+
+        .win10-pane {
+            background: linear-gradient(135deg, rgba(186, 230, 253, 0.94) 0%, rgba(56, 189, 248, 0.68) 55%, rgba(2, 132, 199, 0.38) 100%);
+            box-shadow: 0 0 38px rgba(56, 189, 248, 0.70), inset 0 0 16px rgba(255, 255, 255, 0.75);
+            transform: perspective(520px) rotateY(-18deg) skewY(-3deg);
+        }
+
+        @keyframes ledPulse {
+            0%, 100% { box-shadow: 0 0 8px #10b981, 0 0 20px #10b981; }
+            50% { box-shadow: 0 0 3px #10b981; }
+        }
+        .led-glow { animation: ledPulse 2s infinite ease-in-out; }
+
+        @keyframes pointerClick {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            45% { transform: translate(-4px, -4px) scale(1); }
+            50% { transform: translate(-4px, -4px) scale(0.85); }
+            55% { transform: translate(-4px, -4px) scale(1); }
+        }
+        .animate-cursor { animation: pointerClick 2.2s infinite ease-in-out; }
+
+        .key-active {
+            background: linear-gradient(135deg, #0284c7, #1d4ed8) !important;
+            color: #ffffff !important;
+            border-color: #7dd3fc !important;
+            transform: translateY(2px);
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.85) !important;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-printable, #certificate-printable * { visibility: visible; }
+            #certificate-printable {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                background: white;
+                z-index: 9999;
+            }
+        }
+    </style>
+
+    <!-- مخزن بيانات الموقع المدمج (يُحدّث تلقائياً عند النشر إلى GitHub ليراه جميع الزوار) -->
+    <script id="site-state" type="application/json">
+{
+    "siteTitle": "الموسوعة الشاملة لتعلم الحاسوب من الصفر",
+    "siteSubtitle": "مشروع تعليمي متكامل • الصف الدراسي ومادة الحاسوب",
+    "adminName": "حيدر",
+    "teacherName": "أ. نور الهدى",
+    "schoolName": "الصف الدراسي / مختبر الحاسوب",
+    "adminPin": "1234",
+    "httpsUrl": "haider1544.github.io/-/",
+    "heroBadge": "10 فصول تعليمية متكاملة • محاكاة عملية داخل الحاسوب",
+    "heroDesc": "موسوعة تعليمية شاملة مصممة بأسلوب تفاعلي يحاكي العمل الحقيقي داخل الحاسوب: سطح مكتب ويندوز 10، المكونات الداخلية، إدارة الملفات والصيغ، تنزيل البرامج، اختصارات لوحة المفاتيح، الأمان الرقمي، واختبار تقييمي بشهادة إتمام.",
+    "footerDesc": "مرجع تعليمي تفاعلي متكامل مُعدّ خصيصاً لطلبة الحاسوب لتبسيط مفاهيم نظام ويندوز 10 والإنترنت والأمان الرقمي.",
+    "customCards": [
+        {
+            "id": "lesson_1",
+            "badge": "درس مصوّر 1",
+            "title": "إنشاء مجلد جديد وتنظيم الملفات (New Folder)",
+            "body": "لترتيب ملفاتك على سطح المكتب: اضغط بزر الفأرة الأيمن في أي مساحة فارغة، اختر (جديد New) ثم (مجلد Folder)، واكتب اسماً واضحاً للمجلد مثل (بحوث الحاسوب) ثم اضغط Enter.",
+            "tip": "يمكنك تغيير شكل أيقونة المجلد من خلال الضغط عليه بزر الفأرة الأيمن ثم Properties > Customize > Change Icon.",
+            "visualType": "builtin",
+            "builtinId": "new-folder-sim",
+            "imageUrl": ""
+        },
+        {
+            "id": "lesson_2",
+            "badge": "درس مصوّر 2",
+            "title": "التقاط صورة للشاشة (Screenshot) وحفظها",
+            "body": "لتصوير شاشة الحاسوب أو جزء محدد منها: اضغط على المفاتيح الثلاثة (Win + Shift + S) معاً، ستظهر أداة القص في أعلى الشاشة؛ اسحب الفأرة لتحديد المنطقة المطلوبة وستُحفظ الصورة تلقائياً.",
+            "tip": "يمكنك لصق الصورة الملتقطة مباشرة داخل برنامج الوورد أو الرسام باستخدام Ctrl + V.",
+            "visualType": "builtin",
+            "builtinId": "screenshot-sim",
+            "imageUrl": ""
+        },
+        {
+            "id": "lesson_3",
+            "badge": "درس مصوّر 3",
+            "title": "نقل الملفات إلى الفلاش ميموري (USB Flash Drive)",
+            "body": "أدخل الفلاش ميموري في منفذ USB بالحاسوب، افتح (هذا الكمبيوتر This PC) ستظهر أيقونة القرص القابل للإزالة؛ انسخ ملفاتك (Ctrl+C) والصقها بداخله (Ctrl+V). قبل سحب الفلاش اضغط على أيقونته في شريط المهام واختر Eject.",
+            "tip": "استخدام خيار Eject يحمي الفلاش ميموري والملفات الموجودة بداخله من التلف.",
+            "visualType": "builtin",
+            "builtinId": "usb-sim",
+            "imageUrl": ""
+        }
+    ],
+    "quiz": [
+        {
+            "question": "1. ما هو الجزء الذي يُلقّب بـ (عقل الحاسوب) والمسؤول عن تنفيذ جميع العمليات الحسابية والمنطقية؟",
+            "options": ["القرص الصلب (HDD)", "المعالج المركزي (CPU)", "الشاشة (Monitor)", "الطابعة (Printer)"],
+            "correctIndex": 1,
+            "explanation": "المعالج المركزي (CPU) هو عقل الحاسوب الذي يعالج البيانات وينفذ أوامر البرامج."
+        },
+        {
+            "question": "2. ما الفرق الأساسي بين الذاكرة العشوائية (RAM) ووحدة التخزين (SSD)؟",
+            "options": [
+                "RAM تخزن الملفات بشكل دائم، وSSD مؤقتة",
+                "RAM ذاكرة مؤقتة تُفرغ عند إطفاء الكهرباء، بينما SSD تخزن نظام ويندوز والملفات بشكل دائم",
+                "لا يوجد أي فرق بينهما",
+                "RAM هي وحدة إخراج للصور"
+            ],
+            "correctIndex": 1,
+            "explanation": "الرام (RAM) ذاكرة عمل مؤقتة وسريعة جداً، أما SSD فتحتفظ بالبيانات بشكل دائم حتى بعد إطفاء الحاسوب."
+        },
+        {
+            "question": "3. ما هو اسم الشريط الممتد أسفل شاشة سطح المكتب في ويندوز 10؟",
+            "options": ["شريط العناوين (Address Bar)", "شريط المهام (Taskbar)", "سلة المحذوفات (Recycle Bin)", "مجلد التنزيلات (Downloads)"],
+            "correctIndex": 1,
+            "explanation": "شريط المهام (Taskbar) يقع أسفل الشاشة ويضم زر ابدأ ومربع البحث والبرامج المفتوحة والساعة."
+        },
+        {
+            "question": "4. ما هي الطريقة الصحيحة والآمنة لإطفاء الحاسوب؟",
+            "options": [
+                "فصل سلك الكهرباء من الحائط مباشرة",
+                "الضغط المطول على زر التشغيل",
+                "الضغط على قائمة ابدأ (Start) ثم اختيار إيقاف التشغيل (Shut down)",
+                "إطفاء الشاشة فقط"
+            ],
+            "correctIndex": 2,
+            "explanation": "الإطفاء النظامي عبر Start > Power > Shut down يحفظ إعدادات النظام ويحمي القرص الصلب من التلف."
+        },
+        {
+            "question": "5. على ماذا يدل وجود https:// مع رمز القفل 🔒 في شريط عنوان المتصفح؟",
+            "options": [
+                "أن الموقع متصل ببروتوكول الويب الآمن والمشفّر",
+                "أن الحاسوب غير متصل بالإنترنت",
+                "أن الملف تالف",
+                "أن سلة المحذوفات ممتلئة"
+            ],
+            "correctIndex": 0,
+            "explanation": "حرف S في https:// يرمز إلى Secure أي أن الموقع مشفّر وآمن لتبادل البيانات."
+        },
+        {
+            "question": "6. في أي مجلد تُحفظ البرامج والملفات التي نحمّلها من المتصفح تلقائياً؟",
+            "options": [
+                "مجلد الصور (Pictures)",
+                "مجلد التنزيلات (Downloads) داخل هذا الكمبيوتر",
+                "لوحة التحكم (Control Panel)",
+                "سلة المحذوفات (Recycle Bin)"
+            ],
+            "correctIndex": 1,
+            "explanation": "يحفظ المتصفح جميع الملفات المحمّلة تلقائياً في مجلد التنزيلات (Downloads)."
+        },
+        {
+            "question": "7. ما هي صيغة ملفات تثبيت البرامج في نظام ويندوز؟",
+            "options": [".mp4", ".jpg", ".exe", ".mp3"],
+            "correctIndex": 2,
+            "explanation": "امتداد .exe (Executable) هو امتداد الملفات التنفيذية وتثبيت البرامج في ويندوز."
+        },
+        {
+            "question": "8. ما هو اختصار لوحة المفاتيح لنسخ النص أو الملف المحدد؟",
+            "options": ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"],
+            "correctIndex": 2,
+            "explanation": "Ctrl + C يقوم بنسخ العنصر المحدد، بينما Ctrl + V يقوم بلصقه."
+        },
+        {
+            "question": "9. أي اختصار يُستخدم للتراجع الفوري عن آخر خطوة أو خطأ في الكتابة؟",
+            "options": ["Ctrl + Z", "Alt + F4", "Win + D", "Ctrl + A"],
+            "correctIndex": 0,
+            "explanation": "Ctrl + Z هو اختصار التراجع (Undo) في معظم برامج ويندوز."
+        },
+        {
+            "question": "10. أي برنامج من حزمة مايكروسوفت أوفيس يُستخدم لكتابة البحوث والتقارير النصية؟",
+            "options": ["Microsoft Excel", "Microsoft Word", "VLC Media Player", "WinRAR"],
+            "correctIndex": 1,
+            "explanation": "Microsoft Word هو البرنامج المتخصص في كتابة وتنسيق المستندات والبحوث."
+        },
+        {
+            "question": "11. كيف نقوم بحذف برنامج مثبت من جذوره في نظام ويندوز؟",
+            "options": [
+                "نحذف أيقونته من سطح المكتب فقط",
+                "نذهب إلى لوحة التحكم (Control Panel) > البرامج والميزات (Programs and Features) ونختار Uninstall",
+                "نعيد تشغيل الحاسوب",
+                "نغير خلفية سطح المكتب"
+            ],
+            "correctIndex": 1,
+            "explanation": "إزالة التثبيت من Control Panel أو Settings > Apps تحذف ملفات البرنامج بالكامل."
+        },
+        {
+            "question": "12. ما هو اختصار التبديل السريع بين لغة الكتابة العربية والإنجليزية في لوحة المفاتيح؟",
+            "options": ["Alt + Shift", "Ctrl + P", "F5", "Esc"],
+            "correctIndex": 0,
+            "explanation": "مفتاحا Alt + Shift يبدّلان لغة الكتابة بين العربية والإنجليزية فوراً."
+        }
+    ]
+}
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-200 selection:text-blue-950">
+
+    <!-- =========================================================================
+         1. الواجهة العامة للموسوعة التعليمية (PUBLIC ENCYCLOPEDIA VIEW)
+         ========================================================================= -->
+    <div id="public-site-view">
+
+        <!-- شريط التنقل العلوي اللاصق + البحث الفوري -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-center justify-between py-2.5 sm:py-3 gap-3">
+                    <a href="#top" class="flex items-center gap-3 shrink-0 group">
+                        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-blue-950 via-blue-800 to-sky-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <span id="render-site-title" class="font-black text-sm sm:text-lg text-blue-950 block leading-tight">الموسوعة الشاملة لتعلم الحاسوب من الصفر</span>
+                            <span id="render-site-subtitle" class="text-[11px] text-slate-500 font-bold block">مشروع تعليمي متكامل • الصف الدراسي ومادة الحاسوب</span>
+                        </div>
+                    </a>
+
+                    <div class="relative flex-1 max-w-xs sm:max-w-sm order-3 lg:order-2 w-full">
+                        <input type="search" id="global-search-input" placeholder="🔍 ابحث في الدروس (مثلاً: RAM، اختصارات، صيغ...)" class="w-full pl-8 pr-4 py-2 rounded-2xl bg-slate-100 border border-slate-200 focus:bg-white focus:border-blue-500 focus:outline-none text-xs sm:text-sm font-semibold transition">
+                        <span id="search-result-badge" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] font-black bg-blue-600 text-white px-2 py-0.5 rounded-full">0</span>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-2xl text-[11px] sm:text-xs order-2 lg:order-3">
+                        <div class="text-right">
+                            <span class="text-slate-400 font-semibold block text-[10px]">إشراف المعلمة</span>
+                            <span id="render-teacher-badge" class="font-extrabold text-blue-950">أ. نور الهدى</span>
+                        </div>
+                        <div class="w-px h-6 bg-slate-200"></div>
+                        <div class="text-right">
+                            <span class="text-slate-400 font-semibold block text-[10px]">إعداد الطالب</span>
+                            <span id="render-admin-badge" class="font-extrabold text-sky-700">حيدر</span>
+                        </div>
+                    </div>
+                </div>
+
+                <nav aria-label="فهرس الفصول" class="flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-1 text-xs font-extrabold text-slate-600 border-t border-slate-100">
+                    <a href="#ch1-desktop" class="px-3 py-1.5 rounded-xl bg-sky-50 text-sky-800 hover:bg-sky-600 hover:text-white transition shrink-0">1. سطح المكتب</a>
+                    <a href="#ch2-hardware" class="px-3 py-1.5 rounded-xl hover:bg-slate-100 transition shrink-0">2. المكونات المادية والبرمجية</a>
+                    <a href="#ch3-power" class="px-3 py-1.5 rounded-xl hover:bg-slate-100 transition shrink-0">3. التشغيل والإطفاء</a>
+                    <a href="#ch4-files" class="px-3 py-1.5 rounded-xl hover:bg-slate-100 transition shrink-0">4. الملفات والصيغ</a>
+                    <a href="#ch5-downloads" class="px-3 py-1.5 rounded-xl hover:bg-slate-100 transition shrink-0">5. تنزيل وتثبيت البرامج</a>
+                    <a href="#ch6-settings" class="px-3 py-1.5 rounded-xl hover:bg-slate-100 transition shrink-0">6. لوحة التحكم والإعدادات</a>
+                    <a href="#ch7-shortcuts" class="px-3 py-1.5 rounded-xl hover:bg-slate-100 transition shrink-0">7. اختصارات الكيبورد</a>
+                    <a href="#ch8-internet" class="px-3 py-1.5 rounded-xl hover:bg-slate-100 transition shrink-0">8. الإنترنت والأمان</a>
+                    <a href="#ch9-software" class="px-3 py-1.5 rounded-xl hover:bg-slate-100 transition shrink-0">9. أهم البرامج</a>
+                    <a href="#ch10-gallery-quiz" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-500 hover:text-white transition shrink-0">10. دروس إضافية والاختبار</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- شريط المتصفح التفاعلي (HTTPS Protocol Simulation Bar) -->
+        <div id="top" class="bg-slate-950 border-b border-slate-800 py-3 px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-slate-900 border border-slate-700/90 rounded-2xl p-2.5 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2 flex-1 min-w-[250px]" dir="ltr">
+                            <div class="hidden sm:flex items-center gap-1.5 px-1.5">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <div class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 flex items-center gap-2 text-xs sm:text-sm font-mono overflow-x-auto">
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold shrink-0 flex items-center gap-1">
+                                    🔒 https://
+                                </span>
+                                <span id="render-https-url" class="text-slate-200 font-semibold truncate">haider1544.github.io/-/</span>
+                            </div>
+                        </div>
+
+                        <button type="button" id="btn-toggle-https-guide" class="px-3.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 text-xs font-extrabold flex items-center gap-1.5 transition shrink-0">
+                            <span>💡</span>
+                            <span>ما معنى https؟ (شرح مصوّر)</span>
+                        </button>
+                    </div>
+
+                    <div id="https-guide-panel" class="mt-3 pt-3 border-t border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-300">
+                        <div class="bg-slate-950/90 p-3 rounded-xl border border-emerald-500/25">
+                            <div class="font-mono font-bold text-emerald-400 mb-1" dir="ltr">🔒 https:// (البروتوكول الآمن)</div>
+                            <p class="leading-relaxed">اختصار لـ HyperText Transfer Protocol Secure؛ ويعني أن الاتصال مشفّر ومؤمّن بقفل الحماية SSL لحماية بياناتك.</p>
+                        </div>
+                        <div class="bg-slate-950/90 p-3 rounded-xl border border-sky-500/25">
+                            <div class="font-mono font-bold text-sky-400 mb-1" dir="ltr">haider1544.github.io (اسم النطاق)</div>
+                            <p class="leading-relaxed">هو عنوان الموقع الفريد على شبكة الإنترنت (Domain Name) الذي يستضيف صفحات المشروع.</p>
+                        </div>
+                        <div class="bg-slate-950/90 p-3 rounded-xl border border-amber-500/25">
+                            <div class="font-mono font-bold text-amber-400 mb-1" dir="ltr">/-/ (مسار المشروع)</div>
+                            <p class="leading-relaxed">يحدد مجلد أو مستودع المشروع المنشور على خادم الويب.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- المقدمة الترحيبية للموسوعة -->
+        <section class="bg-gradient-to-b from-slate-950 via-blue-950 to-slate-900 text-white py-12 sm:py-16 relative overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5 relative z-10">
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-extrabold">
+                    <span>📚</span>
+                    <span id="render-hero-badge">10 فصول تعليمية متكاملة • محاكاة عملية داخل الحاسوب</span>
+                    <span>•</span>
+                    <span id="render-school-badge">الصف الدراسي / مختبر الحاسوب</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight">
+                    رحلتك الكاملة لإتقان <span class="text-sky-400">الحاسوب ونظام ويندوز</span> من الصفر حتى الاحتراف
+                </h1>
+                <p id="render-hero-desc" class="text-slate-300 text-sm sm:text-lg max-w-3xl mx-auto leading-relaxed">
+                    موسوعة تعليمية شاملة مصممة بأسلوب تفاعلي يحاكي العمل الحقيقي داخل الحاسوب: سطح مكتب ويندوز 10، المكونات الداخلية، إدارة الملفات والصيغ، تنزيل البرامج، اختصارات لوحة المفاتيح، الأمان الرقمي، واختبار تقييمي بشهادة إتمام.
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto pt-4">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                        <div class="text-2xl font-black text-sky-400">10</div>
+                        <div class="text-xs text-slate-300 font-bold">فصول تعليمية مفصلة</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                        <div class="text-2xl font-black text-emerald-400">5</div>
+                        <div class="text-xs text-slate-300 font-bold">محاكيات ويندوز تفاعلية</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                        <div class="text-2xl font-black text-amber-400">20+</div>
+                        <div class="text-xs text-slate-300 font-bold">اختصاراً وصيغة ملفات</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                        <div class="text-2xl font-black text-purple-400">12</div>
+                        <div class="text-xs text-slate-300 font-bold">سؤال اختبار + شهادة</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الفصل 1: محاكاة سطح مكتب ويندوز 10 التفاعلية -->
+        <section id="ch1-desktop" class="search-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-900 font-extrabold text-xs">الفصل الأول • التطبيق العملي المباشر</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900">محاكاة سطح مكتب ويندوز 10 التفاعلية</h2>
+                <p class="text-slate-600 text-sm sm:text-base">اضغط على أي أيقونة على سطح المكتب أو افتح قائمة <strong>ابدأ (Start)</strong> لترى نافذة شرحها فوراً!</p>
+            </div>
+
+            <div class="bg-slate-900 rounded-3xl p-2 sm:p-4 shadow-2xl border-4 border-slate-800 max-w-6xl mx-auto">
+                <div class="win10-wallpaper rounded-2xl overflow-hidden relative min-h-[460px] sm:min-h-[520px] flex flex-col justify-between select-none border border-sky-500/30">
+                    <div class="hidden md:grid grid-cols-2 gap-3 w-60 h-52 absolute left-16 top-1/2 -translate-y-1/2 opacity-85 pointer-events-none">
+                        <div class="win10-pane rounded-sm"></div>
+                        <div class="win10-pane rounded-sm"></div>
+                        <div class="win10-pane rounded-sm"></div>
+                        <div class="win10-pane rounded-sm"></div>
+                    </div>
+
+                    <div class="p-4 sm:p-6 grid grid-cols-4 sm:grid-cols-2 gap-2.5 sm:gap-3 w-full sm:w-64 relative z-10">
+                        <button type="button" class="desktop-app-trigger flex flex-col items-center p-2 rounded-xl hover:bg-white/15 focus:bg-sky-500/35 focus:ring-2 focus:ring-sky-300 transition text-center"
+                            data-title="هذا الكمبيوتر (This PC)"
+                            data-click="نقر مزدوج (Double Click) بزر الفأرة الأيسر"
+                            data-desc="البوابة الرئيسية للوصول إلى جميع وحدات التخزين الداخلية (القرص C: والقرص D:)، بالإضافة إلى الفلاش ميموري (USB) والمجلدات الرئيسية مثل التنزيلات (Downloads) والمستندات."
+                            data-uses="معرفة المساحة الفارغة في القرص، فتح الفلاش ميموري، والوصول السريع للمجلدات.">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-b from-sky-400 to-blue-700 flex items-center justify-center text-2xl shadow-md border border-white/30">💻</div>
+                            <span class="text-[11px] font-bold text-white drop-shadow mt-1 leading-tight">هذا الكمبيوتر<br><span class="text-[9px] text-sky-200 font-normal">This PC</span></span>
+                        </button>
+
+                        <button type="button" class="desktop-app-trigger flex flex-col items-center p-2 rounded-xl hover:bg-white/15 focus:bg-sky-500/35 focus:ring-2 focus:ring-sky-300 transition text-center"
+                            data-title="سلة المحذوفات (Recycle Bin)"
+                            data-click="نقر مزدوج (Double Click) أو زر الفأرة الأيمن ثم Empty Recycle Bin"
+                            data-desc="مجلد خاص يحتفظ بالملفات والصور التي تحذفها من الحاسوب بشكل مؤقت، مما يمنحك فرصة استعادتها (Restore) إذا حذفتها بالخطأ قبل حذفها نهائياً."
+                            data-uses="استرجاع الملفات المحذوفة بالخطأ، أو إفراغ السلة لتوفير مساحة تخزين.">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-b from-slate-200 to-slate-400 flex items-center justify-center text-2xl shadow-md border border-white/40">🗑️</div>
+                            <span class="text-[11px] font-bold text-white drop-shadow mt-1 leading-tight">سلة المحذوفات<br><span class="text-[9px] text-sky-200 font-normal">Recycle Bin</span></span>
+                        </button>
+
+                        <button type="button" class="desktop-app-trigger flex flex-col items-center p-2 rounded-xl hover:bg-white/15 focus:bg-sky-500/35 focus:ring-2 focus:ring-sky-300 transition text-center"
+                            data-title="لوحة التحكم (Control Panel)"
+                            data-click="نقر مزدوج (Double Click) أو البحث عنها في شريط المهام"
+                            data-desc="مركز التحكم الكامل في إعدادات نظام ويندوز الكلاسيكية؛ تتيح لك إدارة البرامج المثبتة، ضبط الفأرة ولوحة المفاتيح، إعدادات الشبكة، وحسابات المستخدمين."
+                            data-uses="إزالة البرامج غير المرغوب بها (Uninstall)، وتغيير إعدادات اللغة والوقت.">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-b from-indigo-400 to-blue-800 flex items-center justify-center text-2xl shadow-md border border-white/30">⚙️</div>
+                            <span class="text-[11px] font-bold text-white drop-shadow mt-1 leading-tight">لوحة التحكم<br><span class="text-[9px] text-sky-200 font-normal">Control Panel</span></span>
+                        </button>
+
+                        <button type="button" class="desktop-app-trigger flex flex-col items-center p-2 rounded-xl hover:bg-white/15 focus:bg-sky-500/35 focus:ring-2 focus:ring-sky-300 transition text-center"
+                            data-title="مجلد الدروس (Lessons Folder)"
+                            data-click="نقر مزدوج (Double Click) لفتح المجلد واستعراض ملفاته"
+                            data-desc="المجلد (Folder) هو حاوية رقمية لتنظيم الملفات والصور والبحوث حسب الموضوع. يمكنك إنشاء مجلد جديد بالضغط بزر الفأرة الأيمن ثم New > Folder."
+                            data-uses="تنظيم المواد الدراسية، حفظ الصور، ومنع تبعثر الملفات على سطح المكتب.">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 flex items-center justify-center text-2xl shadow-md border border-white/40">📁</div>
+                            <span class="text-[11px] font-bold text-white drop-shadow mt-1 leading-tight">مجلد الدروس<br><span class="text-[9px] text-sky-200 font-normal">Lessons</span></span>
+                        </button>
+
+                        <button type="button" class="desktop-app-trigger flex flex-col items-center p-2 rounded-xl hover:bg-white/15 focus:bg-sky-500/35 focus:ring-2 focus:ring-sky-300 transition text-center"
+                            data-title="متصفح جوجل كروم (Google Chrome)"
+                            data-click="نقر مزدوج على سطح المكتب أو نقرة واحدة على شريط المهام"
+                            data-desc="أشهر برنامج لتصفح مواقع الإنترنت عبر بروتوكول https:// والبحث في محركات البحث وتنزيل البرامج والملفات التعليمية."
+                            data-uses="الدخول للمواقع التعليمية، البحث عن المعلومات، وتحميل البرامج.">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-b from-emerald-400 via-amber-400 to-red-500 flex items-center justify-center text-2xl shadow-md border border-white/40">🌐</div>
+                            <span class="text-[11px] font-bold text-white drop-shadow mt-1 leading-tight">متصفح كروم<br><span class="text-[9px] text-sky-200 font-normal">Chrome</span></span>
+                        </button>
+
+                        <button type="button" class="desktop-app-trigger flex flex-col items-center p-2 rounded-xl hover:bg-white/15 focus:bg-sky-500/35 focus:ring-2 focus:ring-sky-300 transition text-center"
+                            data-title="مايكروسوفت وورد (Microsoft Word)"
+                            data-click="نقر مزدوج (Double Click) لإنشاء مستند نصي جديد"
+                            data-desc="برنامج معالجة النصوص الأشهر عالمياً ضمن حزمة Microsoft Office؛ يُستخدم لكتابة التقارير والبحوث المدرسية وتنسيق الخطوط وإدراج الجداول والصور."
+                            data-uses="كتابة البحوث المدرسية، طباعة الأسئلة والملخصات، وحفظ الملفات بصيغة .docx أو .pdf.">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-b from-blue-500 to-indigo-800 flex items-center justify-center text-2xl shadow-md border border-white/30">📝</div>
+                            <span class="text-[11px] font-bold text-white drop-shadow mt-1 leading-tight">مايكروسوفت وورد<br><span class="text-[9px] text-sky-200 font-normal">MS Word</span></span>
+                        </button>
+
+                        <button type="button" class="desktop-app-trigger flex flex-col items-center p-2 rounded-xl hover:bg-white/15 focus:bg-sky-500/35 focus:ring-2 focus:ring-sky-300 transition text-center"
+                            data-title="حماية ويندوز (Windows Security)"
+                            data-click="نقر مزدوج على أيقونة الدرع في شريط المهام أو قائمة ابدأ"
+                            data-desc="درع الحماية المدمج في نظام ويندوز 10 لمكافحة الفيروسات والبرمجيات الخبيثة وفحص الملفات المحمّلة من الإنترنت والفلاش ميموري."
+                            data-uses="فحص الفلاش ميموري من الفيروسات، وتفعيل جدار الحماية الناري.">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-b from-teal-400 to-emerald-700 flex items-center justify-center text-2xl shadow-md border border-white/30">🛡️</div>
+                            <span class="text-[11px] font-bold text-white drop-shadow mt-1 leading-tight">حماية ويندوز<br><span class="text-[9px] text-sky-200 font-normal">Security</span></span>
+                        </button>
+
+                        <button type="button" class="desktop-app-trigger flex flex-col items-center p-2 rounded-xl hover:bg-white/15 focus:bg-sky-500/35 focus:ring-2 focus:ring-sky-300 transition text-center"
+                            data-title="موجه الأوامر (Command Prompt - CMD)"
+                            data-click="نقر مزدوج أو كتابة cmd في مربع البحث"
+                            data-desc="شاشة نصية تتيح للمستخدمين المتقدمين التفاعل المباشر مع نظام التشغيل عبر كتابة أوامر نصية مثل فحص اتصال الشبكة (ping) أو معرفة عنوان الجهاز (ipconfig)."
+                            data-uses="فحص الشبكة والإنترنت وإصلاح ملفات النظام عبر الأوامر النصية.">
+                            <div class="w-11 h-11 rounded-xl bg-slate-950 flex items-center justify-center text-lg font-mono font-black text-emerald-400 shadow-md border border-slate-600">&gt;_</div>
+                            <span class="text-[11px] font-bold text-white drop-shadow mt-1 leading-tight">موجه الأوامر<br><span class="text-[9px] text-sky-200 font-normal">CMD</span></span>
+                        </button>
+                    </div>
+
+                    <div id="win10-popup-window" class="mx-4 sm:mx-0 sm:absolute sm:left-6 sm:top-6 sm:w-[430px] bg-white rounded-2xl shadow-2xl border border-slate-300 overflow-hidden z-20 mb-4 sm:mb-0">
+                        <div class="bg-slate-900 text-white px-3.5 py-2 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2 font-bold">
+                                <span class="text-sky-400">🪟</span>
+                                <span id="win10-win-header">هذا الكمبيوتر (This PC)</span>
+                            </div>
+                            <div class="flex items-center gap-2 font-mono text-slate-400" dir="ltr">
+                                <span class="px-1.5 hover:bg-slate-700 rounded cursor-pointer">—</span>
+                                <span class="px-1.5 hover:bg-slate-700 rounded cursor-pointer">□</span>
+                                <button type="button" id="btn-close-win10-popup" class="px-1.5 hover:bg-red-600 hover:text-white rounded font-bold">×</button>
+                            </div>
+                        </div>
+                        <div class="p-4 space-y-3 text-slate-800 text-xs sm:text-sm">
+                            <div class="bg-sky-50 border border-sky-200 rounded-xl px-3 py-2 flex items-center justify-between">
+                                <span class="font-bold text-sky-900">طريقة الفتح:</span>
+                                <span id="win10-win-click" class="font-extrabold text-blue-700">نقر مزدوج (Double Click) بزر الفأرة الأيسر</span>
+                            </div>
+                            <p id="win10-win-desc" class="leading-relaxed text-slate-700">
+                                البوابة الرئيسية للوصول إلى جميع وحدات التخزين الداخلية (القرص C: والقرص D:)، بالإضافة إلى الفلاش ميموري (USB) والمجلدات الرئيسية مثل التنزيلات (Downloads).
+                            </p>
+                            <div class="bg-amber-50 border-r-4 border-amber-400 p-2.5 rounded-lg text-xs text-amber-950">
+                                <strong>أهم الاستخدامات:</strong> <span id="win10-win-uses">معرفة المساحة الفارغة في القرص، فتح الفلاش ميموري، والوصول السريع للمجلدات.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="win10-start-menu" class="hidden absolute bottom-12 right-2 sm:right-3 w-[310px] sm:w-[390px] bg-slate-900/95 backdrop-blur-xl border border-slate-700 rounded-2xl shadow-2xl text-white z-30 overflow-hidden">
+                        <div class="grid grid-cols-12">
+                            <div class="col-span-4 bg-slate-950/90 p-3 flex flex-col justify-between border-l border-slate-800 text-xs">
+                                <div class="space-y-2">
+                                    <div class="font-black text-sky-400 pb-2 border-b border-slate-800">☰ القائمة</div>
+                                    <button type="button" class="start-menu-item w-full text-right px-2 py-1.5 rounded-lg hover:bg-white/10 flex items-center gap-1.5"
+                                        data-title="حساب المستخدم (User Account)"
+                                        data-click="نقر واحد في قائمة ابدأ"
+                                        data-desc="يعرض اسم الطالب أو المستخدم المسجّل حالياً، ويتيح قفل الشاشة (Lock) أو تبديل المستخدم."
+                                        data-uses="تأمين الحاسوب بكلمة مرور عند تركه.">
+                                        <span>👤</span><span>المستخدم</span>
+                                    </button>
+                                    <button type="button" class="start-menu-item w-full text-right px-2 py-1.5 rounded-lg hover:bg-white/10 flex items-center gap-1.5"
+                                        data-title="الإعدادات (Windows Settings)"
+                                        data-click="نقر واحد أو اختصار Win + I"
+                                        data-desc="الواجهة الحديثة لضبط الشاشة، الصوت، الواي فاي، الطابعات، وتحديثات ويندوز."
+                                        data-uses="تغيير خلفية الشاشة وضبط الشبكة واللغة.">
+                                        <span>⚙️</span><span>الإعدادات</span>
+                                    </button>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-800 space-y-1">
+                                    <div class="text-[10px] text-amber-400 font-bold mb-1">⏻ خيارات الطاقة:</div>
+                                    <button type="button" class="start-menu-item w-full text-right px-2 py-1 rounded bg-white/5 hover:bg-sky-600 text-[11px]"
+                                        data-title="وضع السكون (Sleep)"
+                                        data-click="ابدأ ➔ الطاقة ➔ Sleep"
+                                        data-desc="يحفظ عملك المفتوح في الذاكرة المؤقتة ويطفئ الشاشة لتوفير الكهرباء، ويعود للعمل خلال ثانيتين عند تحريك الفأرة."
+                                        data-uses="الاستراحة القصيرة دون إغلاق البرامج.">
+                                        🌙 سكون (Sleep)
+                                    </button>
+                                    <button type="button" class="start-menu-item w-full text-right px-2 py-1 rounded bg-blue-600/40 hover:bg-blue-600 text-[11px] font-bold"
+                                        data-title="إيقاف التشغيل الآمن (Shut down)"
+                                        data-click="ابدأ ➔ الطاقة ➔ Shut down"
+                                        data-desc="يغلق جميع البرامج ونظام ويندوز بطريقة نظامية آمنة ثم يقطع الطاقة عن الحاسوب بالكامل."
+                                        data-uses="الطريقة الصحيحة لإطفاء الحاسوب عند الانتهاء من العمل.">
+                                        ⏻ إيقاف التشغيل
+                                    </button>
+                                    <button type="button" class="start-menu-item w-full text-right px-2 py-1 rounded bg-white/5 hover:bg-sky-600 text-[11px]"
+                                        data-title="إعادة التشغيل (Restart)"
+                                        data-click="ابدأ ➔ الطاقة ➔ Restart"
+                                        data-desc="يطفئ النظام ويعيد تشغيله فوراً لتحديث الإعدادات أو تثبيت البرامج الجديدة أو حل بطء الجهاز."
+                                        data-uses="بعد تثبيت برنامج جديد أو عند حدوث تعليق مؤقت.">
+                                        🔄 إعادة التشغيل
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="col-span-8 p-3 space-y-3">
+                                <div class="text-xs font-extrabold text-slate-300">البرامج المثبتة (Pinned Tiles)</div>
+                                <div class="grid grid-cols-2 gap-2 text-center text-xs font-bold">
+                                    <button type="button" class="start-menu-item bg-blue-700 hover:bg-blue-600 p-3 rounded-xl flex flex-col items-center gap-1"
+                                        data-title="مايكروسوفت وورد (Word)"
+                                        data-click="نقر واحد من قائمة ابدأ"
+                                        data-desc="برنامج كتابة وتنسيق المستندات والبحوث المدرسية."
+                                        data-uses="كتابة النصوص والتقارير.">
+                                        <span class="text-xl">📝</span><span>Word</span>
+                                    </button>
+                                    <button type="button" class="start-menu-item bg-emerald-700 hover:bg-emerald-600 p-3 rounded-xl flex flex-col items-center gap-1"
+                                        data-title="مايكروسوفت إكسل (Excel)"
+                                        data-click="نقر واحد من قائمة ابدأ"
+                                        data-desc="برنامج الجداول الإلكترونية والعمليات الحسابية والرسوم البيانية."
+                                        data-uses="حساب درجات الطلاب والميزانيات.">
+                                        <span class="text-xl">📊</span><span>Excel</span>
+                                    </button>
+                                    <button type="button" class="start-menu-item bg-orange-700 hover:bg-orange-600 p-3 rounded-xl flex flex-col items-center gap-1"
+                                        data-title="مايكروسوفت بوربوينت (PowerPoint)"
+                                        data-click="نقر واحد من قائمة ابدأ"
+                                        data-desc="برنامج تصميم العروض التقديمية والشرائح التعليمية المتحركة."
+                                        data-uses="تقديم الدروس والمشاريع أمام الصف.">
+                                        <span class="text-xl">📽️</span><span>PowerPoint</span>
+                                    </button>
+                                    <button type="button" class="start-menu-item bg-sky-700 hover:bg-sky-600 p-3 rounded-xl flex flex-col items-center gap-1"
+                                        data-title="الحاسبة (Calculator)"
+                                        data-click="نقر واحد من قائمة ابدأ"
+                                        data-desc="آلة حاسبة علمية وقياسية مدمجة في نظام ويندوز لإجراء العمليات الحسابية وتحويل الوحدات."
+                                        data-uses="الحسابات السريعة والهندسية.">
+                                        <span class="text-xl">🧮</span><span>الحاسبة</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/95 backdrop-blur-md border-t border-slate-700 px-3 py-1.5 flex items-center justify-between text-white relative z-30">
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="btn-win10-start" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow transition">
+                                <span>⊞</span>
+                                <span>ابدأ (Start)</span>
+                            </button>
+                            <div class="hidden sm:flex items-center gap-2 bg-slate-800 border border-slate-600 rounded-lg px-3 py-1 text-xs text-slate-400 w-48">
+                                <span>🔍</span>
+                                <span>اكتب هنا للبحث...</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 text-[11px] font-mono text-slate-200">
+                            <span>ع</span>
+                            <span>🔋</span>
+                            <span>📶</span>
+                            <span>🔊</span>
+                            <span id="live-desktop-clock" class="font-bold text-sky-300">12:49 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الفصل 2: موسوعة مكونات الحاسوب المادية والبرمجية -->
+        <section id="ch2-hardware" class="search-section bg-white border-y border-slate-200 py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <div class="text-center max-w-3xl mx-auto space-y-2">
+                    <span class="px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-900 font-extrabold text-xs">الفصل الثاني • البنية الداخلية والخارجية</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-slate-900">مكونات الحاسوب المادية والبرمجية بالتفصيل</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">يتكون الحاسوب من جزأين متكاملين: <strong>المكونات المادية (Hardware)</strong> التي نلمسها باليد، و<strong>البرمجيات (Software)</strong> التي تشغّل الجهاز.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-7 bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <h3 class="text-xl font-black text-blue-950">1. وحدات الإدخال (Input Devices)</h3>
+                            <span class="px-3 py-1 rounded-xl bg-blue-100 text-blue-900 text-xs font-extrabold">تُدخل البيانات للحاسوب</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-1">
+                                <div class="font-black text-slate-900 flex items-center gap-2"><span>⌨️</span><span>لوحة المفاتيح (Keyboard)</span></div>
+                                <p class="text-xs text-slate-600 leading-relaxed">تُستخدم لإدخال الحروف والأرقام والرموز وتنفيذ الاختصارات السريعة.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-1">
+                                <div class="font-black text-slate-900 flex items-center gap-2"><span>🖱️</span><span>الفأرة (Mouse)</span></div>
+                                <p class="text-xs text-slate-600 leading-relaxed">تُستخدم لتحريك المؤشر على الشاشة والنقر على الأيقونات والقوائم.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-1">
+                                <div class="font-black text-slate-900 flex items-center gap-2"><span>🎙️</span><span>المايكروفون (Microphone)</span></div>
+                                <p class="text-xs text-slate-600 leading-relaxed">يُدخل الصوت إلى الحاسوب للتسجيل الصوتي أو الدروس الإلكترونية.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-1">
+                                <div class="font-black text-slate-900 flex items-center gap-2"><span>🖨️</span><span>الماسح الضوئي (Scanner)</span></div>
+                                <p class="text-xs text-slate-600 leading-relaxed">يحوّل الأوراق والصور المطبوعة إلى صور رقمية داخل الحاسوب.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-800 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-black text-sky-400">🖱️ وظائف أزرار الفأرة (اضغط للتجربة)</h3>
+                            <span class="text-[11px] bg-slate-800 px-2.5 py-1 rounded-lg text-slate-300">تفاعلي</span>
+                        </div>
+
+                        <div class="flex items-center justify-center py-2">
+                            <div class="w-44 h-56 rounded-[60px] bg-slate-800 border-4 border-slate-600 p-2 flex flex-col justify-between shadow-2xl relative">
+                                <div class="grid grid-cols-12 gap-1.5 h-24">
+                                    <button type="button" class="mouse-part-btn col-span-5 bg-slate-700 hover:bg-amber-500 rounded-tr-[45px] rounded-tl-lg rounded-b-lg flex items-center justify-center text-[10px] font-black transition"
+                                        data-mouse-title="الزر الأيمن (Right Click)"
+                                        data-mouse-info="يُستخدم لفتح القائمة المختصرة (Context Menu) التي تحتوي على خيارات مثل: نسخ (Copy)، لصق (Paste)، إعادة تسمية (Rename)، خصائص (Properties)، وإنشاء مجلد جديد.">
+                                        زر أيمن
+                                    </button>
+                                    <button type="button" class="mouse-part-btn col-span-2 bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-full my-2 flex items-center justify-center text-[10px] font-black transition"
+                                        data-mouse-title="عجلة التمرير (Scroll Wheel)"
+                                        data-mouse-info="تُستخدم لتحريك الصفحات الطويلة والمواقع والمستندات إلى الأعلى والأسفل بسهولة دون الحاجة لسحب شريط التمرير الجانبي.">
+                                        ⇅
+                                    </button>
+                                    <button type="button" class="mouse-part-btn col-span-5 bg-slate-700 hover:bg-emerald-500 rounded-tl-[45px] rounded-tr-lg rounded-b-lg flex items-center justify-center text-[10px] font-black transition"
+                                        data-mouse-title="الزر الأيسر (Left Click & Double Click)"
+                                        data-mouse-info="النقرة الواحدة: لتحديد أيقونة أو الضغط على زر. النقرتان المتتاليتان بسرعة (Double Click): لفتح المجلدات والبرامج الموجودة على سطح المكتب.">
+                                        زر أيسر
+                                    </button>
+                                </div>
+                                <div class="text-center text-[11px] text-slate-400 font-mono pb-4">Optical Mouse</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 border border-slate-700 rounded-2xl p-3.5 text-xs space-y-1">
+                            <div id="mouse-demo-title" class="font-black text-emerald-400">الزر الأيسر (Left Click & Double Click)</div>
+                            <p id="mouse-demo-info" class="text-slate-300 leading-relaxed">النقرة الواحدة: لتحديد أيقونة أو الضغط على زر. النقرتان المتتاليتان بسرعة (Double Click): لفتح المجلدات والبرامج الموجودة على سطح المكتب.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                        <h3 class="text-xl font-black text-emerald-950">2. وحدات الإخراج (Output Devices)</h3>
+                        <span class="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-extrabold">تعرض النتائج والمعلومات للمستخدم</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                            <div class="text-2xl">🖥️</div>
+                            <h4 class="font-black text-slate-900">الشاشة (Monitor)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">الوحدة الأساسية لعرض النصوص والصور والفيديوهات وواجهة نظام ويندوز.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                            <div class="text-2xl">🖨️</div>
+                            <h4 class="font-black text-slate-900">الطابعة (Printer)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">تُخرج المستندات والصور والبحوث مطبوعة على الورق بشكل ملموس.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                            <div class="text-2xl">🔊</div>
+                            <h4 class="font-black text-slate-900">السماعات (Speakers)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">تُخرج الأصوات والمؤثرات الصوتية والدروس المرئية من الحاسوب.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                            <div class="text-2xl">📽️</div>
+                            <h4 class="font-black text-slate-900">جهاز العرض (Data Show)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">يعرض شاشة الحاسوب بحجم كبير على السبورة لشرح الدروس في الصف.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-xl sm:text-2xl font-black text-slate-900">3. داخل صندوق الحاسوب (وحدة النظام System Unit)</h3>
+                        <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">أهم 6 قطع إلكترونية داخل الحاسوب</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
+                        <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 hover:border-blue-500 transition space-y-2 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl">🧠</span>
+                                <span class="font-mono text-xs font-bold bg-blue-50 text-blue-800 px-2.5 py-1 rounded-lg">CPU</span>
+                            </div>
+                            <h4 class="text-lg font-black text-slate-900">المعالج المركزي (CPU)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">هو <strong>"عقل الحاسوب"</strong> المسؤول عن تنفيذ جميع العمليات الحسابية والمنطقية ومعالجة البيانات، وتُقاس سرعته بالجيجاهرتز (GHz) مثل Intel Core i5 / i7.</p>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 hover:border-emerald-500 transition space-y-2 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl">⚡</span>
+                                <span class="font-mono text-xs font-bold bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg">RAM</span>
+                            </div>
+                            <h4 class="text-lg font-black text-slate-900">الذاكرة العشوائية (RAM)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">ذاكرة سريعة <strong>مؤقتة</strong> تحتفظ بالبرامج المفتوحة حالياً أثناء عمل الحاسوب، وتُفرغ محتوياتها بمجرد إطفاء الكهرباء. كلما زادت سعتها (8GB أو 16GB) زادت سرعة فتح البرامج.</p>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 hover:border-indigo-500 transition space-y-2 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl">💾</span>
+                                <span class="font-mono text-xs font-bold bg-indigo-50 text-indigo-800 px-2.5 py-1 rounded-lg">SSD vs HDD</span>
+                            </div>
+                            <h4 class="text-lg font-black text-slate-900">وحدة التخزين الدائمة (SSD / HDD)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">المكان الذي يُحفظ فيه نظام ويندوز وجميع ملفاتك وبرامجك <strong>بشكل دائم</strong> حتى بعد إطفاء الجهاز. قرص <strong>SSD</strong> أسرع بـ 5 إلى 10 أضعاف من القرص التقليدي HDD.</p>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 hover:border-purple-500 transition space-y-2 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl">🔌</span>
+                                <span class="font-mono text-xs font-bold bg-purple-50 text-purple-800 px-2.5 py-1 rounded-lg">Motherboard</span>
+                            </div>
+                            <h4 class="text-lg font-black text-slate-900">اللوحة الأم (Motherboard)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">اللوحة الإلكترونية الرئيسية التي تربط المعالج والرام والقرص الصلب وكرت الشاشة ومنافذ USB ببعضها البعض وتنظم نقل البيانات بينها.</p>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 hover:border-rose-500 transition space-y-2 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl">🎮</span>
+                                <span class="font-mono text-xs font-bold bg-rose-50 text-rose-800 px-2.5 py-1 rounded-lg">GPU</span>
+                            </div>
+                            <h4 class="text-lg font-black text-slate-900">كرت الشاشة (GPU)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">المسؤول عن معالجة الصور والرسوميات والفيديوهات عالية الدقة وعرضها بوضوح على الشاشة، وهو ضروري لبرامج التصميم والمونتاج.</p>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 hover:border-amber-500 transition space-y-2 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl">🔋</span>
+                                <span class="font-mono text-xs font-bold bg-amber-50 text-amber-800 px-2.5 py-1 rounded-lg">PSU</span>
+                            </div>
+                            <h4 class="text-lg font-black text-slate-900">مزود الطاقة (Power Supply)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">يحوّل الكهرباء المنزلية المترددة (AC) إلى تيار مستمر منخفض (DC) مناسب لتغذية جميع قطع الحاسوب الداخلية بأمان.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الفصل 3: تشغيل وإطفاء الحاسوب بالطريقة الصحيحة -->
+        <section id="ch3-power" class="search-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-extrabold text-xs">الفصل الثالث • التعامل الآمن مع الطاقة</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900">تشغيل وإطفاء الحاسوب بالطريقة الصحيحة</h2>
+                <p class="text-slate-600 text-sm sm:text-base">خطوات تشغيل الحاسوب من البداية، والفرق بين أوضاع الطاقة الأربعة في ويندوز 10.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="text-xl font-black text-slate-900">أولاً: خطوات تشغيل الحاسوب (Power On)</h3>
+                        <span class="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-extrabold">4 مراحل</span>
+                    </div>
+
+                    <div class="bg-slate-900 rounded-2xl p-4 border-2 border-slate-800 text-white grid grid-cols-12 gap-3 items-center">
+                        <div class="col-span-4 bg-slate-800 rounded-xl p-3 flex flex-col items-center border border-slate-700">
+                            <div class="w-12 h-12 rounded-full bg-slate-950 border-2 border-slate-500 flex items-center justify-center relative">
+                                <span class="text-emerald-400 font-black text-xl">⏻</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 led-glow absolute -top-0.5 -right-0.5"></span>
+                            </div>
+                            <span class="text-[11px] font-bold mt-1.5">زر Power</span>
+                        </div>
+                        <div class="col-span-8 win10-wallpaper rounded-xl p-3 text-center border border-sky-500/30">
+                            <div class="text-[10px] text-sky-300 font-mono">Windows 10 Boot</div>
+                            <div class="text-2xl font-black font-mono">08:30</div>
+                            <div class="mt-1 bg-white/15 rounded-lg py-1 px-2.5 text-[11px] inline-block">👤 شاشة القفل ➔ سطح المكتب</div>
+                        </div>
+                    </div>
+
+                    <ol class="space-y-2.5 text-sm text-slate-700 list-decimal list-inside font-medium">
+                        <li><strong>توصيل الطاقة:</strong> تأكد من توصيل الحاسوب والشاشة بمصدر الكهرباء.</li>
+                        <li><strong>الضغط على زر الطاقة (⏻):</strong> اضغط ضغطة واحدة خفيفة وانتظر إضاءة المؤشر.</li>
+                        <li><strong>مرحلة الإقلاع (Booting):</strong> يقوم الحاسوب بفحص القطع المادية ثم تحميل نظام ويندوز.</li>
+                        <li><strong>شاشة القفل (Lock Screen):</strong> اضغط أي مفتاح وأدخل كلمة المرور لتصل إلى سطح المكتب.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="text-xl font-black text-slate-900">ثانياً: إطفاء الحاسوب بأمان (Shut down)</h3>
+                        <span class="px-3 py-1 rounded-xl bg-blue-100 text-blue-800 text-xs font-extrabold">خطوة مهمة</span>
+                    </div>
+
+                    <div class="bg-slate-900 rounded-2xl pt-3 px-4 pb-0 border-2 border-slate-800 text-white overflow-hidden">
+                        <div class="max-w-[260px] mx-auto bg-slate-800 border border-slate-600 rounded-t-xl p-2.5 space-y-1.5 text-xs relative">
+                            <div class="px-2.5 py-1 rounded text-slate-300 flex justify-between"><span>🌙 سكون (Sleep)</span><span class="text-[10px] text-slate-400">توفير طاقة</span></div>
+                            <div class="px-2.5 py-1.5 rounded bg-blue-600 text-white font-extrabold flex justify-between ring-2 ring-amber-300 relative">
+                                <span>⏻ إيقاف التشغيل (Shut down)</span>
+                                <svg class="w-4 h-4 text-white absolute -left-1.5 -bottom-2.5 animate-cursor" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 01.35-.15h6.87a.5.5 0 00.35-.85L6.35 2.85a.5.5 0 00-.85.36z"/>
+                                </svg>
+                            </div>
+                            <div class="px-2.5 py-1 rounded text-slate-300 flex justify-between"><span>🔄 إعادة التشغيل (Restart)</span><span class="text-[10px] text-slate-400">تحديث</span></div>
+                        </div>
+                        <div class="bg-slate-950 border-t border-slate-700 -mx-4 px-4 py-1.5 flex items-center justify-between text-[11px]">
+                            <span class="px-2 py-0.5 rounded bg-sky-600/30 text-sky-400 font-bold">⊞ ابدأ (Start)</span>
+                            <span class="font-mono text-slate-400">12:49 PM</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50 border-r-4 border-red-600 p-4 rounded-2xl text-xs sm:text-sm text-red-950 space-y-1">
+                        <div class="font-black text-red-800">⚠️ تحذير هام جداً: لا تطفئ الحاسوب من الكهرباء مباشرة!</div>
+                        <p class="leading-relaxed">فصل سلك الكهرباء أو الضغط المطول على زر التشغيل والحاسوب يعمل يؤدي إلى <strong>ضياع ملفاتك غير المحفوظة</strong> وتلف ملفات نظام ويندوز والقرص الصلب.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الفصل 4: مستكشف الملفات التفاعلي وموسوعة صيغ الملفات -->
+        <section id="ch4-files" class="search-section bg-white border-y border-slate-200 py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <div class="text-center max-w-3xl mx-auto space-y-2">
+                    <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs">الفصل الرابع • تنظيم البيانات</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-slate-900">إدارة الملفات ومستكشف ويندوز وصيغ الملفات</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">تصفح المجلدات داخل نافذة <strong>File Explorer</strong> التفاعلية وتعرف على أشهر 10 صيغ للملفات في الحاسوب.</p>
+                </div>
+
+                <div class="max-w-5xl mx-auto rounded-3xl overflow-hidden border-2 border-slate-300 bg-white shadow-xl">
+                    <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-2 font-bold">
+                            <span>📁</span>
+                            <span>مستكشف الملفات (Windows File Explorer)</span>
+                        </div>
+                        <span class="text-slate-400 font-mono" dir="ltr">— □ ×</span>
+                    </div>
+
+                    <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-1.5 font-mono text-slate-700" dir="ltr">
+                            <span>💻 This PC</span>
+                            <span>&gt;</span>
+                            <span id="explorer-current-path" class="bg-blue-600 text-white px-2.5 py-0.5 rounded-lg font-bold">Downloads (التنزيلات)</span>
+                        </div>
+                        <span class="text-slate-500 font-bold">اختر مجلداً من القائمة الجانبية ↓</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 min-h-[260px]">
+                        <div class="md:col-span-4 bg-slate-50 border-b md:border-b-0 md:border-l border-slate-200 p-3 space-y-1.5 text-xs font-bold">
+                            <button type="button" class="explorer-folder-btn w-full text-right px-3 py-2.5 rounded-xl bg-blue-100 text-blue-900 flex items-center justify-between" data-folder="downloads">
+                                <span>⬇️ التنزيلات (Downloads)</span><span class="text-[10px] font-mono">3 ملفات</span>
+                            </button>
+                            <button type="button" class="explorer-folder-btn w-full text-right px-3 py-2.5 rounded-xl hover:bg-slate-200/70 text-slate-700 flex items-center justify-between" data-folder="desktop">
+                                <span>🖥️ سطح المكتب (Desktop)</span><span class="text-[10px] font-mono">3 ملفات</span>
+                            </button>
+                            <button type="button" class="explorer-folder-btn w-full text-right px-3 py-2.5 rounded-xl hover:bg-slate-200/70 text-slate-700 flex items-center justify-between" data-folder="documents">
+                                <span>📄 المستندات (Documents)</span><span class="text-[10px] font-mono">3 ملفات</span>
+                            </button>
+                            <button type="button" class="explorer-folder-btn w-full text-right px-3 py-2.5 rounded-xl hover:bg-slate-200/70 text-slate-700 flex items-center justify-between" data-folder="pictures">
+                                <span>🖼️ الصور (Pictures)</span><span class="text-[10px] font-mono">2 ملف</span>
+                            </button>
+                        </div>
+
+                        <div class="md:col-span-8 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+                            <div id="explorer-files-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600 flex flex-wrap gap-3 justify-between">
+                                <span><strong>نسخ:</strong> <kbd class="bg-white px-1.5 py-0.5 rounded border">Ctrl+C</kbd></span>
+                                <span><strong>قص (نقل):</strong> <kbd class="bg-white px-1.5 py-0.5 rounded border">Ctrl+X</kbd></span>
+                                <span><strong>لصق:</strong> <kbd class="bg-white px-1.5 py-0.5 rounded border">Ctrl+V</kbd></span>
+                                <span><strong>إعادة تسمية:</strong> <kbd class="bg-white px-1.5 py-0.5 rounded border">F2</kbd></span>
+                                <span><strong>حذف للسلة:</strong> <kbd class="bg-white px-1.5 py-0.5 rounded border">Del</kbd></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xl sm:text-2xl font-black text-slate-900">موسوعة صيغ وامتدادات الملفات (File Extensions)</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 text-xs">
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+                            <span class="font-mono font-black text-sm text-blue-700" dir="ltr">.exe / .msi</span>
+                            <div class="font-extrabold text-slate-900">ملف برنامج تنفيذي</div>
+                            <p class="text-slate-600">ملف تثبيت وتشغيل البرامج في نظام ويندوز.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+                            <span class="font-mono font-black text-sm text-red-600" dir="ltr">.pdf</span>
+                            <div class="font-extrabold text-slate-900">كتاب / مستند إلكتروني</div>
+                            <p class="text-slate-600">مستند ثابت التنسيق يُفتح بالمتصفح أو Adobe Reader.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+                            <span class="font-mono font-black text-sm text-indigo-700" dir="ltr">.docx</span>
+                            <div class="font-extrabold text-slate-900">مستند مايكروسوفت وورد</div>
+                            <p class="text-slate-600">ملف نصي قابل للتعديل يُفتح ببرنامج Microsoft Word.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+                            <span class="font-mono font-black text-sm text-emerald-700" dir="ltr">.xlsx</span>
+                            <div class="font-extrabold text-slate-900">جدول بيانات إكسل</div>
+                            <p class="text-slate-600">ملف الجداول والحسابات يُفتح ببرنامج Excel.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+                            <span class="font-mono font-black text-sm text-orange-600" dir="ltr">.pptx</span>
+                            <div class="font-extrabold text-slate-900">عرض تقديمي</div>
+                            <p class="text-slate-600">شرائح العروض التقديمية في برنامج PowerPoint.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+                            <span class="font-mono font-black text-sm text-pink-600" dir="ltr">.jpg / .png</span>
+                            <div class="font-extrabold text-slate-900">ملفات الصور</div>
+                            <p class="text-slate-600">صيغ الصور الرقمية ولقطات الشاشة.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+                            <span class="font-mono font-black text-sm text-purple-700" dir="ltr">.mp4</span>
+                            <div class="font-extrabold text-slate-900">ملف فيديو</div>
+                            <p class="text-slate-600">أشهر صيغة لمقاطع الفيديو عالية الجودة (تُفتح بـ VLC).</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+                            <span class="font-mono font-black text-sm text-teal-700" dir="ltr">.mp3</span>
+                            <div class="font-extrabold text-slate-900">ملف صوتي</div>
+                            <p class="text-slate-600">التسجيلات الصوتية والدروس المسموعة.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+                            <span class="font-mono font-black text-sm text-amber-700" dir="ltr">.zip / .rar</span>
+                            <div class="font-extrabold text-slate-900">ملف مضغوط</div>
+                            <p class="text-slate-600">يجمع عدة ملفات في ملف واحد لتصغير حجمها (WinRAR).</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+                            <span class="font-mono font-black text-sm text-sky-700" dir="ltr">.html</span>
+                            <div class="font-extrabold text-slate-900">صفحة ويب</div>
+                            <p class="text-slate-600">ملف صفحات المواقع الإلكترونية مثل موقعنا هذا!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الفصل 5: الدليل الشامل لتنزيل البرامج وتثبيتها وحذفها -->
+        <section id="ch5-downloads" class="search-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="px-3.5 py-1 rounded-full bg-blue-100 text-blue-900 font-extrabold text-xs">الفصل الخامس • من الإنترنت إلى سطح المكتب</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900">الدليل الشامل لتنزيل البرامج وتثبيتها وحذفها</h2>
+                <p class="text-slate-600 text-sm sm:text-base">تعلم رحلة البرنامج خطوة بخطوة، وجرّب بنفسك الضغط على أزرار <strong>معالج التثبيت (Setup Wizard)</strong> التفاعلي أدناه!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-xl bg-blue-600 text-white font-black text-xs">الخطوة 1</span>
+                        <span class="text-xs font-bold text-slate-400">المصدر الآمن</span>
+                    </div>
+                    <h3 class="text-lg font-black text-slate-900">الدخول للموقع الرسمي عبر https://</h3>
+                    <div class="rounded-2xl overflow-hidden border border-slate-300 bg-slate-50 p-2.5 space-y-2" dir="ltr">
+                        <div class="bg-white border border-slate-300 rounded-full px-3 py-1 text-[11px] font-mono flex items-center gap-1.5">
+                            <span class="text-emerald-600 font-bold">🔒 https://</span>
+                            <span class="text-slate-700 truncate">www.videolan.org/vlc</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl p-2">
+                            <span class="text-[11px] font-sans font-bold text-emerald-950">الزر الرسمي الصحيح</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">⬇️ Download VLC</span>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">افتح متصفح الإنترنت وابحث عن اسم البرنامج، وتأكد من دخول موقعه الرسمي الذي يبدأ بـ <code class="font-mono text-emerald-700">https://</code> وتجنب الإعلانات الوهمية.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-xl bg-indigo-600 text-white font-black text-xs">الخطوة 2</span>
+                        <span class="text-xs font-bold text-slate-400">أين يتحمل؟</span>
+                    </div>
+                    <h3 class="text-lg font-black text-slate-900">حفظ الملف في مجلد Downloads</h3>
+                    <div class="rounded-2xl border border-slate-300 bg-slate-900 text-white p-3 space-y-2.5" dir="ltr">
+                        <div class="flex items-center justify-between text-[11px] font-mono">
+                            <span class="text-sky-300">Program_Setup_v2.4.exe</span>
+                            <span class="text-emerald-400">100% (45 MB)</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                            <div class="w-full h-full bg-emerald-500"></div>
+                        </div>
+                        <div class="text-[11px] font-sans text-slate-300 bg-slate-800 px-2.5 py-1 rounded-lg" dir="rtl">
+                            📁 المسار: <strong>هذا الكمبيوتر &gt; التنزيلات (Downloads)</strong>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">ينزل ملف التثبيت بصيغة <code class="font-mono font-bold text-blue-700">.exe</code> داخل مجلد <strong>Downloads</strong>، ويمكنك فتح قائمة التنزيلات في المتصفح بالضغط على <kbd class="bg-slate-100 px-1.5 py-0.5 rounded border text-xs">Ctrl + J</kbd>.</p>
+                </div>
+
+                <div class="bg-slate-900 text-white rounded-3xl p-6 border-2 border-sky-500/40 shadow-xl space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-xl bg-sky-500 text-slate-950 font-black text-xs">الخطوة 3 • تفاعلي</span>
+                        <span class="text-xs font-bold text-sky-300">جرّب التثبيت بنفسك!</span>
+                    </div>
+                    <h3 class="text-lg font-black text-white">معالج تثبيت البرنامج (Setup Wizard)</h3>
+
+                    <div class="bg-slate-950 border border-slate-700 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800 pb-2">
+                            <span>⚙️ Setup - Program Installer</span>
+                            <span id="wizard-step-indicator" class="text-sky-400 font-bold">المرحلة 1 من 4</span>
+                        </div>
+                        <p id="wizard-step-text" class="text-xs text-slate-200 leading-relaxed min-h-[48px]">
+                            مرحباً بك في معالج التثبيت! اضغط على زر <strong>Next (التالي)</strong> للمتابعة.
+                        </p>
+                        <div class="flex items-center justify-between pt-1">
+                            <button type="button" id="btn-wizard-reset" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">إعادة</button>
+                            <button type="button" id="btn-wizard-next" class="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black shadow transition">Next &gt; (التالي)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-amber-50 border border-amber-200 rounded-3xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h3 class="text-lg font-black text-amber-950">🗑️ كيف تحذف برنامجاً لم تعد بحاجة إليه؟ (Uninstall)</h3>
+                    <p class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+                        لا تحذف أيقونة البرنامج من سطح المكتب فقط لأن ذلك لا يزيله! لحذفه من جذوره: افتح <strong>لوحة التحكم (Control Panel) &gt; البرامج والميزات (Programs and Features)</strong>، اضغط بزر الفأرة الأيمن على اسم البرنامج واختر <strong>إزالة التثبيت (Uninstall)</strong>.
+                    </p>
+                </div>
+                <span class="px-4 py-2 rounded-2xl bg-white border border-amber-300 text-amber-950 font-extrabold text-xs shrink-0">نصيحة احترافية ✓</span>
+            </div>
+        </section>
+
+        <!-- الفصل 6: لوحة التحكم وإعدادات ويندوز الأساسية -->
+        <section id="ch6-settings" class="search-section bg-white border-y border-slate-200 py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="text-center max-w-3xl mx-auto space-y-2">
+                    <span class="px-3.5 py-1 rounded-full bg-purple-100 text-purple-900 font-extrabold text-xs">الفصل السادس • تخصيص الحاسوب</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-slate-900">لوحة التحكم وإعدادات ويندوز الأساسية</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">أهم 6 إعدادات يحتاجها كل طالب لتخصيص الحاسوب ومعرفة مواصفاته.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
+                    <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 space-y-2">
+                        <div class="text-2xl">🌐</div>
+                        <h3 class="text-lg font-black text-slate-900">تغيير لغة الكتابة (عربي / إنجليزي)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">اضغط على مفتاحي <strong>Alt + Shift</strong> في لوحة المفاتيح للتبديل السريع بين اللغة العربية والإنجليزية، أو اضغط على رمز اللغة في شريط المهام.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 space-y-2">
+                        <div class="text-2xl">📶</div>
+                        <h3 class="text-lg font-black text-slate-900">الاتصال بشبكة الإنترنت (Wi-Fi)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">اضغط على أيقونة الشبكة في شريط المهام، اختر اسم شبكة الواي فاي، ثم اضغط <strong>Connect</strong> وأدخل كلمة المرور.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 space-y-2">
+                        <div class="text-2xl">🖥️</div>
+                        <h3 class="text-lg font-black text-slate-900">إعدادات الشاشة والسطوع</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">اضغط بزر الفأرة الأيمن في مكان فارغ على سطح المكتب واختر <strong>Display settings</strong> لضبط سطوع الشاشة ودقة العرض (Resolution).</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 space-y-2">
+                        <div class="text-2xl">🔊</div>
+                        <h3 class="text-lg font-black text-slate-900">التحكم بمستوى الصوت</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">اضغط على رمز السماعة في شريط المهام لرفع الصوت أو كتمه، أو اضغط بزر الفأرة الأيمن واختر <strong>Open Volume mixer</strong>.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 space-y-2">
+                        <div class="text-2xl">🕒</div>
+                        <h3 class="text-lg font-black text-slate-900">ضبط الوقت والتاريخ</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">من <strong>Settings &gt; Time &amp; Language</strong> يمكنك تفعيل الضبط التلقائي للوقت واختيار المنطقة الزمنية (بغداد +03:00).</p>
+                    </div>
+                    <div class="bg-blue-950 text-white rounded-3xl p-6 border border-blue-800 space-y-2 shadow-md">
+                        <div class="text-2xl">ℹ️</div>
+                        <h3 class="text-lg font-black text-sky-300">كيف تعرف مواصفات حاسوبك؟</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">اضغط بزر الفأرة الأيمن على أيقونة <strong>هذا الكمبيوتر (This PC)</strong> واختر <strong>خصائص (Properties)</strong> لترى نوع المعالج، حجم الرام (RAM)، ونوع النظام (64-bit).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الفصل 7: كنز اختصارات لوحة المفاتيح التفاعلي -->
+        <section id="ch7-shortcuts" class="search-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-900 font-extrabold text-xs">الفصل السابع • السرعة والاحترافية</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900">كنز اختصارات لوحة المفاتيح التفاعلي</h2>
+                <p class="text-slate-600 text-sm sm:text-base">اضغط على أي بطاقة اختصار أدناه لتشاهد <strong>المفاتيح تضيء على لوحة المفاتيح التفاعلية</strong> فوراً!</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-2xl border-4 border-slate-800 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 border-b border-slate-800 pb-3">
+                    <span class="font-bold text-sky-400">⌨️ لوحة المفاتيح التفاعلية (Keyboard Visualizer)</span>
+                    <span id="active-shortcut-banner" class="bg-slate-800 px-3 py-1 rounded-xl font-extrabold text-amber-300">اختر اختصاراً من الأسفل لتجربته</span>
+                </div>
+
+                <div class="space-y-2 font-mono text-xs sm:text-sm font-black select-none" dir="ltr">
+                    <div class="grid grid-cols-6 gap-2">
+                        <div data-key="Esc" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">Esc</div>
+                        <div data-key="F2" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">F2</div>
+                        <div data-key="F4" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">F4</div>
+                        <div data-key="F5" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">F5</div>
+                        <div data-key="Tab" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">Tab ⇥</div>
+                        <div data-key="Del" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">Delete</div>
+                    </div>
+                    <div class="grid grid-cols-8 gap-2">
+                        <div data-key="A" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">A</div>
+                        <div data-key="S" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">S</div>
+                        <div data-key="D" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">D</div>
+                        <div data-key="E" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">E</div>
+                        <div data-key="Z" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">Z</div>
+                        <div data-key="X" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">X</div>
+                        <div data-key="C" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">C</div>
+                        <div data-key="V" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">V</div>
+                    </div>
+                    <div class="grid grid-cols-6 gap-2">
+                        <div data-key="Ctrl" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">Ctrl</div>
+                        <div data-key="Win" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">⊞ Win</div>
+                        <div data-key="Alt" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">Alt</div>
+                        <div data-key="Shift" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">⇧ Shift</div>
+                        <div data-key="T" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">T</div>
+                        <div data-key="L" class="kb-key bg-slate-800 text-slate-200 border border-slate-600 rounded-xl py-2.5 text-center shadow transition">L</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 text-xs">
+                <button type="button" class="shortcut-card text-right bg-white hover:bg-blue-50 p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 transition space-y-1 shadow-sm" data-keys="Ctrl,C" data-label="Ctrl + C : نسخ النص أو الملف المحدد">
+                    <div class="font-mono font-black text-sm text-blue-700" dir="ltr">Ctrl + C</div>
+                    <div class="font-extrabold text-slate-900">نسخ (Copy)</div>
+                    <p class="text-slate-600">نسخ النص أو الملف المحدد دون حذفه من مكانه.</p>
+                </button>
+                <button type="button" class="shortcut-card text-right bg-white hover:bg-blue-50 p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 transition space-y-1 shadow-sm" data-keys="Ctrl,V" data-label="Ctrl + V : لصق ما تم نسخه أو قصه">
+                    <div class="font-mono font-black text-sm text-blue-700" dir="ltr">Ctrl + V</div>
+                    <div class="font-extrabold text-slate-900">لصق (Paste)</div>
+                    <p class="text-slate-600">وضع العنصر المنسوخ في المكان الجديد.</p>
+                </button>
+                <button type="button" class="shortcut-card text-right bg-white hover:bg-blue-50 p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 transition space-y-1 shadow-sm" data-keys="Ctrl,X" data-label="Ctrl + X : قص ونقل العنصر المحدد">
+                    <div class="font-mono font-black text-sm text-blue-700" dir="ltr">Ctrl + X</div>
+                    <div class="font-extrabold text-slate-900">قص / نقل (Cut)</div>
+                    <p class="text-slate-600">نقل الملف أو النص من مكانه الأصلي إلى مكان آخر.</p>
+                </button>
+                <button type="button" class="shortcut-card text-right bg-white hover:bg-blue-50 p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 transition space-y-1 shadow-sm" data-keys="Ctrl,Z" data-label="Ctrl + Z : التراجع عن آخر خطوة">
+                    <div class="font-mono font-black text-sm text-emerald-700" dir="ltr">Ctrl + Z</div>
+                    <div class="font-extrabold text-slate-900">تراجع (Undo)</div>
+                    <p class="text-slate-600">التراجع الفوري عن آخر عملية أو كتابة قمت بها.</p>
+                </button>
+                <button type="button" class="shortcut-card text-right bg-white hover:bg-blue-50 p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 transition space-y-1 shadow-sm" data-keys="Ctrl,A" data-label="Ctrl + A : تحديد الكل دفعة واحدة">
+                    <div class="font-mono font-black text-sm text-indigo-700" dir="ltr">Ctrl + A</div>
+                    <div class="font-extrabold text-slate-900">تحديد الكل (Select All)</div>
+                    <p class="text-slate-600">تظليل جميع النصوص أو الملفات داخل النافذة.</p>
+                </button>
+                <button type="button" class="shortcut-card text-right bg-white hover:bg-blue-50 p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 transition space-y-1 shadow-sm" data-keys="Ctrl,S" data-label="Ctrl + S : حفظ الملف والتعديلات">
+                    <div class="font-mono font-black text-sm text-indigo-700" dir="ltr">Ctrl + S</div>
+                    <div class="font-extrabold text-slate-900">حفظ (Save)</div>
+                    <p class="text-slate-600">حفظ عملك في الوورد أو البوربوينت فوراً.</p>
+                </button>
+                <button type="button" class="shortcut-card text-right bg-white hover:bg-blue-50 p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 transition space-y-1 shadow-sm" data-keys="Win,D" data-label="Win + D : إظهار سطح المكتب فوراً">
+                    <div class="font-mono font-black text-sm text-sky-700" dir="ltr">Win + D</div>
+                    <div class="font-extrabold text-slate-900">إظهار سطح المكتب</div>
+                    <p class="text-slate-600">تصغير جميع النوافذ المفتوحة لإظهار سطح المكتب.</p>
+                </button>
+                <button type="button" class="shortcut-card text-right bg-white hover:bg-blue-50 p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 transition space-y-1 shadow-sm" data-keys="Win,E" data-label="Win + E : فتح مستكشف الملفات">
+                    <div class="font-mono font-black text-sm text-sky-700" dir="ltr">Win + E</div>
+                    <div class="font-extrabold text-slate-900">مستكشف الملفات</div>
+                    <p class="text-slate-600">فتح نافذة هذا الكمبيوتر والملفات بسرعة.</p>
+                </button>
+                <button type="button" class="shortcut-card text-right bg-white hover:bg-blue-50 p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 transition space-y-1 shadow-sm" data-keys="Win,Shift,S" data-label="Win + Shift + S : التقاط صورة للشاشة">
+                    <div class="font-mono font-black text-sm text-purple-700" dir="ltr">Win + Shift + S</div>
+                    <div class="font-extrabold text-slate-900">لقطة شاشة (Screenshot)</div>
+                    <p class="text-slate-600">قص وتصوير أي جزء من الشاشة وحفظه كصورة.</p>
+                </button>
+                <button type="button" class="shortcut-card text-right bg-white hover:bg-blue-50 p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 transition space-y-1 shadow-sm" data-keys="Alt,Tab" data-label="Alt + Tab : التنقل بين البرامج المفتوحة">
+                    <div class="font-mono font-black text-sm text-amber-700" dir="ltr">Alt + Tab</div>
+                    <div class="font-extrabold text-slate-900">التبديل بين النوافذ</div>
+                    <p class="text-slate-600">التنقل السريع بين البرامج المفتوحة في شريط المهام.</p>
+                </button>
+                <button type="button" class="shortcut-card text-right bg-white hover:bg-blue-50 p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 transition space-y-1 shadow-sm" data-keys="Alt,F4" data-label="Alt + F4 : إغلاق النافذة أو البرنامج الحالي">
+                    <div class="font-mono font-black text-sm text-red-600" dir="ltr">Alt + F4</div>
+                    <div class="font-extrabold text-slate-900">إغلاق البرنامج</div>
+                    <p class="text-slate-600">إغلاق النافذة النشطة فوراً.</p>
+                </button>
+                <button type="button" class="shortcut-card text-right bg-white hover:bg-blue-50 p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 transition space-y-1 shadow-sm" data-keys="Ctrl,Shift,Esc" data-label="Ctrl + Shift + Esc : فتح مدير المهام">
+                    <div class="font-mono font-black text-sm text-rose-700" dir="ltr">Ctrl + Shift + Esc</div>
+                    <div class="font-extrabold text-slate-900">مدير المهام (Task Manager)</div>
+                    <p class="text-slate-600">لإغلاق أي برنامج متوقف عن الاستجابة (معلّق).</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- الفصل 8: أساسيات الإنترنت والمتصفحات والأمان الرقمي -->
+        <section id="ch8-internet" class="search-section bg-white border-y border-slate-200 py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="text-center max-w-3xl mx-auto space-y-2">
+                    <span class="px-3.5 py-1 rounded-full bg-teal-100 text-teal-900 font-extrabold text-xs">الفصل الثامن • التصفح الذكي والحماية</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-slate-900">أساسيات الإنترنت والمتصفحات والأمان الرقمي</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">كيف تستخدم المتصفح باحترافية وتحمي حاسوبك وحساباتك من الاختراق والفيروسات.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-4">
+                        <h3 class="text-xl font-black text-blue-950">🌐 مكونات متصفح الإنترنت (Web Browser)</h3>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
+                            <li class="bg-white p-3.5 rounded-2xl border border-slate-200">
+                                <strong>1. التبويبات (Tabs):</strong> تتيح لك فتح عدة مواقع في نفس الوقت داخل نافذة واحدة (اختصار فتح تبويب جديد: <kbd class="bg-slate-100 px-1.5 py-0.5 rounded border">Ctrl + T</kbd>).
+                            </li>
+                            <li class="bg-white p-3.5 rounded-2xl border border-slate-200">
+                                <strong>2. شريط العنوان (Address Bar):</strong> مكان كتابة رابط الموقع الذي يبدأ بـ <code class="text-emerald-700 font-mono">https://</code> أو كتابة كلمات البحث.
+                            </li>
+                            <li class="bg-white p-3.5 rounded-2xl border border-slate-200">
+                                <strong>3. المفضلة (Bookmarks):</strong> علامة النجمة ☆ لحفظ المواقع التعليمية المهمة للرجوع إليها بضغطة واحدة.
+                            </li>
+                            <li class="bg-white p-3.5 rounded-2xl border border-slate-200">
+                                <strong>4. السجل (History):</strong> يعرض قائمة المواقع التي زرتها سابقاً (اختصاره <kbd class="bg-slate-100 px-1.5 py-0.5 rounded border">Ctrl + H</kbd>).
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-4">
+                        <h3 class="text-xl font-black text-emerald-400">🛡️ قواعد الأمان الرقمي وحماية الحاسوب</h3>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-200">
+                            <li class="bg-slate-800/90 p-3.5 rounded-2xl border border-slate-700">
+                                <strong class="text-sky-300">🔑 كلمات مرور قوية:</strong> استخدم كلمة مرور لا تقل عن 10 خانات وتجمع بين الحروف الكبيرة والصغيرة والأرقام والرموز، ولا تشاركها مع أحد.
+                            </li>
+                            <li class="bg-slate-800/90 p-3.5 rounded-2xl border border-slate-700">
+                                <strong class="text-amber-300">🎣 الحذر من الروابط المزيفة (Phishing):</strong> لا تضغط على روابط الجوائز الوهمية أو الرسائل المجهولة، وتأكد دائماً من قفل <code class="font-mono text-emerald-400">https://</code>.
+                            </li>
+                            <li class="bg-slate-800/90 p-3.5 rounded-2xl border border-slate-700">
+                                <strong class="text-emerald-300">🦠 مضاد الفيروسات وتحديث ويندوز:</strong> حافظ على تفعيل <strong>Windows Security</strong> وتحديث النظام باستمرار لسد الثغرات الأمنية.
+                            </li>
+                            <li class="bg-slate-800/90 p-3.5 rounded-2xl border border-slate-700">
+                                <strong class="text-purple-300">☁️ النسخ الاحتياطي (Backup):</strong> احتفظ بنسخة من ملفاتك وبحوثك المهمة على فلاش ميموري (USB) أو التخزين السحابي (Google Drive).
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الفصل 9: أهم البرامج الأساسية لكل طالب ومستخدم -->
+        <section id="ch9-software" class="search-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-900 font-extrabold text-xs">الفصل التاسع • حقيبة البرامج</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900">أهم البرامج الأساسية لكل طالب ومستخدم</h2>
+                <p class="text-slate-600 text-sm sm:text-base">تعرف على البرامج الثمانية التي يُنصح بوجودها على كل حاسوب مدرسي ومنزلي.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
+                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-3xl">📝</div>
+                    <h3 class="font-black text-blue-900 text-base">Microsoft Word</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">برنامج كتابة وتنسيق البحوث والتقارير والكتب المدرسية وإضافة الجداول والصور.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-3xl">📊</div>
+                    <h3 class="font-black text-emerald-800 text-base">Microsoft Excel</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">برنامج الجداول الحسابية والمعادلات الرياضية وتحليل البيانات بالرسوم البيانية.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-3xl">📽️</div>
+                    <h3 class="font-black text-orange-700 text-base">Microsoft PowerPoint</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">برنامج تصميم العروض التقديمية والشرائح التفاعلية لعرض المشاريع الصفية.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-3xl">🌐</div>
+                    <h3 class="font-black text-sky-700 text-base">Google Chrome / Edge</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">متصفحات سريعة وآمنة لتصفح مواقع الإنترنت وتنزيل الملفات والدروس.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-3xl">📚</div>
+                    <h3 class="font-black text-amber-700 text-base">WinRAR / 7-Zip</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">برامج ضغط وفك ضغط الملفات بصيغة <code class="font-mono">.zip</code> و <code class="font-mono">.rar</code> لتسهيل إرسالها.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-3xl">🎬</div>
+                    <h3 class="font-black text-orange-600 text-base">VLC Media Player</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">مشغل وسائط مجاني يشغّل جميع صيغ الفيديو والصوت بجودة عالية دون مشاكل.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-3xl">📕</div>
+                    <h3 class="font-black text-red-700 text-base">Adobe Acrobat Reader</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">البرنامج الرسمي لقراءة الكتب الإلكترونية والملازم الدراسية بصيغة <code class="font-mono">.pdf</code>.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-3xl">🎨</div>
+                    <h3 class="font-black text-purple-700 text-base">Paint &amp; Snipping Tool</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">أدوات الرسم وتعديل الصور والتقاط لقطات الشاشة المدمجة في نظام ويندوز.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- الفصل 10: بطاقات الشروحات الإضافية + الاختبار التفاعلي الشامل -->
+        <section id="ch10-gallery-quiz" class="search-section bg-white border-t border-slate-200 py-14 sm:py-20 space-y-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+                <div class="space-y-8">
+                    <div class="text-center max-w-3xl mx-auto space-y-2">
+                        <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-900 font-extrabold text-xs">الفصل العاشر (الجزء الأول) • شروحات ولقطات شاشة</span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-slate-900">دروس إضافية مصوّرة من داخل الحاسوب</h2>
+                        <p class="text-slate-600 text-sm sm:text-base">يمكنك تكبير أي صورة بالضغط عليها، كما يستطيع الأدمن إضافة بطاقات وصور جديدة ونشرها للجميع تلقائياً.</p>
+                    </div>
+
+                    <div id="dynamic-lessons-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+
+                <div class="max-w-4xl mx-auto pt-6 border-t border-slate-200">
+                    <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+                        <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs">الفصل العاشر (الجزء الثاني) • التقييم النهائي</span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-slate-900">الاختبار التفاعلي الشامل</h2>
+                        <p class="text-slate-600 text-sm sm:text-base">أجب عن الأسئلة التالية للحصول على نتيجتك الفورية وشهادة إتمام الموسوعة!</p>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200">
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-bold text-slate-700 text-sm">النتيجة الحالية:</span>
+                                <span id="quiz-score-pill" class="px-4 py-1.5 rounded-full bg-blue-600 text-white font-black text-sm">0 / 12</span>
+                            </div>
+                            <button type="button" id="btn-reset-quiz" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition">
+                                🔄 إعادة الاختبار من البداية
+                            </button>
+                        </div>
+
+                        <div id="quiz-container" class="space-y-6"></div>
+
+                        <div id="certificate-printable" class="hidden mt-8 rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white border-4 border-amber-400 shadow-2xl text-center space-y-4">
+                            <div class="text-4xl">🏆</div>
+                            <div class="text-xs font-extrabold tracking-widest text-amber-300 uppercase">شهادة تقدير وإتمام الدورة</div>
+                            <h3 class="text-2xl sm:text-3xl font-black text-white">شهادة إتقان أساسيات الحاسوب ونظام ويندوز</h3>
+                            <p class="text-sm sm:text-base text-slate-200 max-w-xl mx-auto leading-relaxed">
+                                تشهد إدارة <strong id="cert-site-title" class="text-sky-300">الموسوعة الشاملة لتعلم الحاسوب من الصفر</strong> بإتمام الطالب/الزائر للاختبار التقييمي بنجاح.
+                            </p>
+                            <div id="cert-score-summary" class="inline-block px-6 py-2 rounded-2xl bg-amber-400 text-slate-950 font-black text-base sm:text-lg shadow"></div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-white/15 max-w-lg mx-auto text-xs sm:text-sm">
+                                <div>
+                                    <span class="text-slate-400 block">إعداد وتصميم المشروع:</span>
+                                    <strong id="cert-admin-name" class="text-sky-300 text-base">حيدر</strong>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block">إشراف المعلمة الفاضلة:</span>
+                                    <strong id="cert-teacher-name" class="text-amber-300 text-base">أ. نور الهدى</strong>
+                                </div>
+                            </div>
+
+                            <div class="pt-3">
+                                <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-sky-100 font-extrabold text-xs sm:text-sm shadow transition">
+                                    🖨️ طباعة أو حفظ الشهادة كـ PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- التذييل وبوابة الأدمن -->
+        <footer class="bg-slate-950 text-slate-300 pt-12 pb-8 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center space-y-4 pb-8 border-b border-slate-800/80">
+                    <div class="text-white font-black text-xl flex items-center justify-center gap-2">
+                        <span>💻</span>
+                        <span id="render-footer-title">الموسوعة الشاملة لتعلم الحاسوب من الصفر</span>
+                    </div>
+                    <p id="render-footer-desc" class="text-sm text-slate-400 max-w-2xl mx-auto">
+                        مرجع تعليمي تفاعلي متكامل مُعدّ خصيصاً لطلبة الحاسوب لتبسيط مفاهيم نظام ويندوز 10 والإنترنت والأمان الرقمي.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                        <div class="bg-slate-900 border border-slate-800 px-5 py-2.5 rounded-2xl text-sm">
+                            <span class="text-slate-400">إعداد الطالب: </span>
+                            <span id="render-footer-admin" class="text-sky-400 font-black">حيدر</span>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-800 px-5 py-2.5 rounded-2xl text-sm">
+                            <span class="text-slate-400">إشراف المعلمة: </span>
+                            <span id="render-footer-teacher" class="text-amber-400 font-black">أ. نور الهدى</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                    <p>© جميع الحقوق محفوظة — مشروع مادة الحاسوب التعليمي</p>
+                    <button type="button" id="btn-open-admin-gate" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-amber-300 border border-slate-700 hover:border-amber-500/40 font-bold transition flex items-center gap-2">
+                        <span>⚙️</span>
+                        <span>لوحة تحكم الأدمن (النشر التلقائي المباشر)</span>
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- =========================================================================
+         2. عارض الصور المكبّر (FULLSCREEN IMAGE LIGHTBOX)
+         ========================================================================= -->
+    <div id="image-lightbox-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="max-w-4xl w-full bg-slate-900 border border-slate-700 rounded-3xl overflow-hidden shadow-2xl">
+            <div class="px-5 py-3 bg-slate-950 flex items-center justify-between text-white">
+                <span id="lightbox-caption" class="font-bold text-sm">معاينة الصورة</span>
+                <button type="button" id="btn-close-lightbox" class="text-slate-400 hover:text-white text-2xl font-bold leading-none">&times;</button>
+            </div>
+            <div class="p-4 flex items-center justify-center bg-slate-950/50">
+                <img id="lightbox-img" src="" alt="صورة مكبرة" class="max-h-[75vh] w-auto rounded-2xl object-contain">
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========================================================================
+         3. نافذة التحقق من رمز الأدمن (ADMIN PIN GATE MODAL)
+         ========================================================================= -->
+    <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-10 h-10 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center text-lg">🔐</span>
+                    <div>
+                        <h3 class="text-lg font-black text-slate-900">بوابة الإدارة والنشر التلقائي</h3>
+                        <p class="text-xs text-slate-500">خاصة بمشرف الموقع للتعديل والنشر الفوري</p>
+                    </div>
+                </div>
+                <button type="button" id="btn-close-pin-modal" class="text-slate-400 hover:text-slate-700 text-2xl font-bold leading-none">&times;</button>
+            </div>
+
+            <div class="space-y-3">
+                <label for="input-admin-pin" class="block text-xs font-extrabold text-slate-700">أدخل رمز الدخول السري (PIN):</label>
+                <input type="password" id="input-admin-pin" placeholder="••••" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none text-center font-mono text-xl tracking-widest" dir="ltr">
+                <div class="bg-blue-50 border border-blue-100 rounded-xl p-2.5 text-xs text-blue-800 font-semibold">
+                    💡 رمز الدخول الافتراضي: <code class="bg-white px-2 py-0.5 rounded font-mono font-black border border-blue-200">1234</code>
+                </div>
+                <p id="pin-error-alert" class="hidden text-xs text-red-600 font-extrabold">❌ الرمز الذي أدخلته غير صحيح!</p>
+            </div>
+
+            <div class="flex items-center gap-3 pt-1">
+                <button type="button" id="btn-verify-pin" class="flex-1 py-3 rounded-2xl bg-slate-900 hover:bg-blue-700 text-white font-extrabold transition shadow">
+                    دخول لوحة التحكم ➔
+                </button>
+                <button type="button" id="btn-cancel-pin" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========================================================================
+         4. مركز تحكم الأدمن المنفصل + نظام النشر التلقائي لـ GitHub
+         ========================================================================= -->
+    <div id="admin-control-center" class="hidden min-h-screen bg-slate-100 text-slate-800">
+        <header class="sticky top-0 z-40 bg-slate-950 text-white border-b border-slate-800 shadow-xl">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xl shadow">🚀</div>
+                    <div>
+                        <h1 class="font-black text-base sm:text-lg text-white leading-tight">مركز تحكم الأدمن والنشر التلقائي المباشر</h1>
+                        <p id="auto-sync-header-status" class="text-[11px] text-emerald-400 font-bold">● جاهز للنشر الفوري لجميع الزوار</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btn-admin-publish-top" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm flex items-center gap-1.5 shadow-lg transition">
+                        <span>🚀</span>
+                        <span>حفظ ونشر التعديلات للجميع الآن</span>
+                    </button>
+                    <button type="button" id="btn-return-to-site" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow transition">
+                        <span>👁️</span>
+                        <span>معاينة الموقع</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط حالة النشر الحي -->
+            <div id="github-publish-banner" class="hidden bg-blue-950 border-t border-blue-800 px-4 py-2.5 text-xs text-center font-bold text-sky-200"></div>
+
+            <!-- شريط التبويبات الخمسة -->
+            <div class="bg-slate-900 border-t border-slate-800 px-4">
+                <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto py-2">
+                    <button type="button" data-admin-tab="tab-autopublish" class="admin-tab-btn px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-emerald-500 text-slate-950 shrink-0 transition">
+                        🚀 1. النشر التلقائي (GitHub Auto-Publish)
+                    </button>
+                    <button type="button" data-admin-tab="tab-identity" class="admin-tab-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm text-slate-300 hover:bg-slate-800 shrink-0 transition">
+                        🏷️ 2. الهوية والنصوص العامة
+                    </button>
+                    <button type="button" data-admin-tab="tab-lessons" class="admin-tab-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm text-slate-300 hover:bg-slate-800 shrink-0 transition">
+                        🖼️ 3. الدروس والصور الحقيقية (<span id="admin-cards-count">0</span>)
+                    </button>
+                    <button type="button" data-admin-tab="tab-quiz" class="admin-tab-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm text-slate-300 hover:bg-slate-800 shrink-0 transition">
+                        ❓ 4. أسئلة الاختبار (<span id="admin-quiz-count">0</span>)
+                    </button>
+                    <button type="button" data-admin-tab="tab-export" class="admin-tab-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm text-slate-300 hover:bg-slate-800 shrink-0 transition">
+                        💾 5. النسخ الاحتياطي
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+            <!-- التبويب 1: النشر التلقائي المباشر إلى GitHub -->
+            <div id="tab-autopublish" class="admin-tab-panel space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                        <div>
+                            <h2 class="text-xl font-black text-slate-900">ربط النشر التلقائي المباشر (GitHub Auto-Publish)</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">أدخل مفتاح الربط (Token) لمرة واحدة فقط في جهازك، وبعدها أي تعديل أو صورة ترفعها ستُحدّث موقعك تلقائياً أمام جميع الناس!</p>
+                        </div>
+                        <label class="flex items-center gap-2.5 bg-emerald-50 border border-emerald-200 px-4 py-2.5 rounded-2xl cursor-pointer">
+                            <input type="checkbox" id="toggle-auto-sync" class="w-4 h-4 accent-emerald-600">
+                            <span class="text-xs sm:text-sm font-black text-emerald-950">⚡ نشر تلقائي فوري عند كل تعديل</span>
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+                        <div class="md:col-span-2 bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2">
+                            <label class="block font-black text-amber-950">🔑 مفتاح الربط السري (GitHub Personal Access Token):</label>
+                            <input type="password" id="gh-token-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" class="w-full px-4 py-3 rounded-xl border-2 border-amber-300 focus:border-emerald-600 focus:outline-none font-mono text-xs sm:text-sm bg-white" dir="ltr">
+                            <p class="text-xs text-amber-900 leading-relaxed">
+                                🔒 <strong>أمان 100%:</strong> يُحفظ هذا المفتاح في ذاكرة جهازك إنت فقط ولا يُكتب نهائياً داخل كود الموقع المنشور للزوار.
+                            </p>
+                        </div>
+
+                        <div>
+                            <label class="block font-extrabold text-slate-700 mb-1.5">اسم حسابك في GitHub (Owner):</label>
+                            <input type="text" id="gh-owner-input" value="haider1544" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-mono" dir="ltr">
+                        </div>
+                        <div>
+                            <label class="block font-extrabold text-slate-700 mb-1.5">اسم المستودع (Repository):</label>
+                            <input type="text" id="gh-repo-input" value="-" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-mono" dir="ltr">
+                        </div>
+                        <div>
+                            <label class="block font-extrabold text-slate-700 mb-1.5">الفرع (Branch):</label>
+                            <input type="text" id="gh-branch-input" value="main" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-mono" dir="ltr">
+                        </div>
+                        <div>
+                            <label class="block font-extrabold text-slate-700 mb-1.5">اسم ملف الموقع (File Path):</label>
+                            <input type="text" id="gh-path-input" value="index.html" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-mono" dir="ltr">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button type="button" id="btn-admin-publish-main" class="flex-1 min-w-[240px] py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm sm:text-base shadow-lg transition">
+                            🚀 حفظ ونشر التعديلات على الموقع المباشر الآن
+                        </button>
+                        <button type="button" id="btn-test-gh-connection" class="py-4 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition">
+                            🔌 فحص الاتصال بالمستودع
+                        </button>
+                    </div>
+
+                    <!-- شرح مختصر لكيفية استخراج Token لمرة واحدة -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                        <h3 class="font-black text-slate-900">📋 كيف تحصل على مفتاح Token في 30 ثانية (لمرة واحدة فقط)؟</h3>
+                        <ol class="list-decimal list-inside space-y-1.5 leading-relaxed">
+                            <li>افتح رابط إعدادات التوكن في حسابك: <a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener" class="text-blue-600 underline font-bold" dir="ltr">github.com/settings/tokens/new</a></li>
+                            <li>في خانة <strong>Note</strong> اكتب أي اسم مثل <code class="bg-white px-1.5 py-0.5 rounded border">auto-publish</code>، وفي <strong>Expiration</strong> اختر <code class="bg-white px-1.5 py-0.5 rounded border">No expiration</code>.</li>
+                            <li>فعّل علامة الصح بجانب خيار <strong>repo</strong> (أول مربع)، ثم انزل للأسفل واضغط الزر الأخضر <strong>Generate token</strong>.</li>
+                            <li>انسخ الرمز الذي يبدأ بـ <code class="font-mono text-emerald-700">ghp_</code> والصقه في الحقل الأصفر أعلاه.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- التبويب 2: الهوية والنصوص العامة -->
+            <div id="tab-identity" class="admin-tab-panel hidden space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h2 class="text-xl font-black text-slate-900">تعديل الهوية والنصوص العامة للموسوعة</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">عند تفعيل النشر التلقائي، أي تغيير تكتبه هنا يُرفع للموقع بعد ثانيتين تلقائياً.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+                        <div>
+                            <label class="block font-extrabold text-slate-700 mb-1.5">عنوان الموسوعة الرئيسي:</label>
+                            <input type="text" data-bind="siteTitle" class="admin-field w-full px-4 py-2.5 rounded-xl border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block font-extrabold text-slate-700 mb-1.5">الوصف الفرعي تحت العنوان:</label>
+                            <input type="text" data-bind="siteSubtitle" class="admin-field w-full px-4 py-2.5 rounded-xl border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block font-extrabold text-slate-700 mb-1.5">اسم الطالب / الأدمن:</label>
+                            <input type="text" data-bind="adminName" class="admin-field w-full px-4 py-2.5 rounded-xl border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block font-extrabold text-slate-700 mb-1.5">اسم المعلمة المشرفة:</label>
+                            <input type="text" data-bind="teacherName" class="admin-field w-full px-4 py-2.5 rounded-xl border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block font-extrabold text-slate-700 mb-1.5">اسم المدرسة أو الصف:</label>
+                            <input type="text" data-bind="schoolName" class="admin-field w-full px-4 py-2.5 rounded-xl border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block font-extrabold text-slate-700 mb-1.5">رمز دخول الأدمن (PIN):</label>
+                            <input type="text" data-bind="adminPin" class="admin-field w-full px-4 py-2.5 rounded-xl border border-slate-300 font-mono" dir="ltr">
+                        </div>
+                        <div>
+                            <label class="block font-extrabold text-slate-700 mb-1.5">رابط شريط المتصفح (بعد https://):</label>
+                            <input type="text" data-bind="httpsUrl" class="admin-field w-full px-4 py-2.5 rounded-xl border border-slate-300 font-mono" dir="ltr">
+                        </div>
+                        <div>
+                            <label class="block font-extrabold text-slate-700 mb-1.5">شارة الترحيب العلوية:</label>
+                            <input type="text" data-bind="heroBadge" class="admin-field w-full px-4 py-2.5 rounded-xl border border-slate-300">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-extrabold text-slate-700 mb-1.5">الوصف الترحيبي (Hero Intro):</label>
+                            <textarea rows="2" data-bind="heroDesc" class="admin-field w-full px-4 py-2.5 rounded-xl border border-slate-300"></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-extrabold text-slate-700 mb-1.5">نص التذييل السفلي (Footer Text):</label>
+                            <input type="text" data-bind="footerDesc" class="admin-field w-full px-4 py-2.5 rounded-xl border border-slate-300">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- التبويب 3: إدارة الدروس والصور الحقيقية -->
+            <div id="tab-lessons" class="admin-tab-panel hidden space-y-6">
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-black text-slate-900">إدارة بطاقات الدروس والصور الحقيقية (الفصل العاشر)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">ارفع صوراً ولقطات شاشة من هاتفك أو حاسوبك؛ يتم ضغطها تلقائياً ورفعها مع الموقع ليراها الجميع.</p>
+                    </div>
+                    <button type="button" id="btn-admin-add-card" class="px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm flex items-center gap-2 shadow">
+                        <span>➕</span>
+                        <span>إضافة بطاقة درس وصورة جديدة</span>
+                    </button>
+                </div>
+
+                <div id="admin-lessons-editor-list" class="space-y-6"></div>
+            </div>
+
+            <!-- التبويب 4: إدارة أسئلة الاختبار -->
+            <div id="tab-quiz" class="admin-tab-panel hidden space-y-6">
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-black text-slate-900">إدارة أسئلة الاختبار التفاعلي (12 سؤالاً)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">عدّل الأسئلة والخيارات والإجابة الصحيحة والشرح التعليمي لكل سؤال.</p>
+                    </div>
+                    <button type="button" id="btn-admin-add-question" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center gap-2 shadow">
+                        <span>➕</span>
+                        <span>إضافة سؤال جديد</span>
+                    </button>
+                </div>
+
+                <div id="admin-quiz-editor-list" class="space-y-6"></div>
+            </div>
+
+            <!-- التبويب 5: النسخ الاحتياطي -->
+            <div id="tab-export" class="admin-tab-panel hidden space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h2 class="text-xl font-black text-slate-900">النسخ الاحتياطي اليدوي واستعادة الإعدادات</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">يمكنك أيضاً تنزيل نسخة احتياطية من ملف الموقع الكامل على جهازك في أي وقت.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-6 rounded-2xl bg-blue-50 border-2 border-blue-200 space-y-4">
+                            <div class="text-3xl">📥</div>
+                            <h3 class="text-lg font-black text-blue-950">تحميل نسخة احتياطية (index.html)</h3>
+                            <p class="text-xs sm:text-sm text-blue-900 leading-relaxed">
+                                ينزّل ملف الموقع الكامل مع جميع تعديلاتك وصورك المدمجة على جهازك للاحتفاظ به.
+                            </p>
+                            <button type="button" id="btn-download-html-backup" class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow transition">
+                                📥 تحميل ملف index.html الآن
+                            </button>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-4">
+                            <div class="text-3xl">🔄</div>
+                            <h3 class="text-lg font-black text-slate-900">استعادة الإعدادات الافتراضية</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                إعادة النصوص والبطاقات والأسئلة إلى وضعها الأصلي للموسوعة.
+                            </p>
+                            <button type="button" id="btn-reset-all-data" class="w-full py-3.5 rounded-2xl bg-red-100 hover:bg-red-200 text-red-800 font-bold text-sm transition">
+                                🔄 استعادة البيانات الافتراضية
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- إشعار Toast عائم -->
+    <div id="global-toast" class="hidden fixed bottom-5 left-5 z-[90] bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2.5">
+        <span class="text-emerald-400 text-base">✅</span>
+        <span id="global-toast-msg">تم حفظ التعديلات بنجاح!</span>
+    </div>
+
+
+    <!-- =========================================================================
+         5. كود JAVASCRIPT الكامل (البيانات، المحاكيات التفاعلية، والنشر التلقائي لـ GitHub)
+         ========================================================================= -->
+    <script>
+        // قراءة البيانات المدمجة في الصفحة (التي يراها جميع الزوار)
+        function readEmbeddedState() {
+            try {
+                const el = document.getElementById('site-state');
+                if (el && el.textContent.trim()) {
+                    return JSON.parse(el.textContent.trim());
+                }
+            } catch (e) {
+                console.error('Failed to parse embedded site-state:', e);
+            }
+            return {};
+        }
+
+        const EMBEDDED_DEFAULT = readEmbeddedState();
+        const STORAGE_KEY = 'computer_encyclopedia_state_v4';
+        const GH_CONFIG_KEY = 'gh_auto_publish_config_v1';
+
+        let appData = JSON.parse(JSON.stringify(EMBEDDED_DEFAULT));
+        let ghConfig = {
+            token: '',
+            owner: 'haider1544',
+            repo: '-',
+            branch: 'main',
+            path: 'index.html',
+            autoSync: true
+        };
+
+        try {
+            const savedState = localStorage.getItem(STORAGE_KEY);
+            if (savedState) {
+                const parsed = JSON.parse(savedState);
+                appData = { ...appData, ...parsed };
+            }
+            const savedGh = localStorage.getItem(GH_CONFIG_KEY);
+            if (savedGh) {
+                ghConfig = { ...ghConfig, ...JSON.parse(savedGh) };
+            }
+        } catch (e) {
+            console.warn('LocalStorage warning:', e);
+        }
+
+        function saveGhConfig() {
+            try {
+                localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+            } catch (e) {}
+        }
+
+        let autoPublishTimer = null;
+        let isPublishing = false;
+
+        function persistData(triggerAutoPublish = true) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {}
+
+            // تحديث وسم JSON المدمج في الذاكرة الحية
+            const stateEl = document.getElementById('site-state');
+            if (stateEl) {
+                stateEl.textContent = '\n' + JSON.stringify(appData, null, 4) + '\n    ';
+            }
+
+            // إذا كان النشر التلقائي مفعلاً والتوكن موجوداً، ارفع التعديل تلقائياً بعد 2.5 ثانية من التوقف عن الكتابة
+            if (triggerAutoPublish && ghConfig.autoSync && ghConfig.token.trim()) {
+                const headerStatus = document.getElementById('auto-sync-header-status');
+                if (headerStatus) headerStatus.textContent = '⏳ جاري تجهيز الرفع التلقائي...';
+                clearTimeout(autoPublishTimer);
+                autoPublishTimer = setTimeout(() => {
+                    publishToGitHub(true);
+                }, 2500);
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('global-toast');
+            document.getElementById('global-toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        function setBannerStatus(msg, type = 'info') {
+            const banner = document.getElementById('github-publish-banner');
+            const headerStatus = document.getElementById('auto-sync-header-status');
+            banner.classList.remove('hidden', 'bg-blue-950', 'bg-emerald-900', 'bg-red-900', 'text-sky-200', 'text-emerald-200', 'text-red-200');
+            if (type === 'success') {
+                banner.classList.add('bg-emerald-900', 'text-emerald-200');
+                if (headerStatus) headerStatus.textContent = '✅ منشور ومحدّث للجميع';
+            } else if (type === 'error') {
+                banner.classList.add('bg-red-900', 'text-red-200');
+                if (headerStatus) headerStatus.textContent = '⚠️ تعذر النشر - تحقق من التوكن';
+            } else {
+                banner.classList.add('bg-blue-950', 'text-sky-200');
+                if (headerStatus) headerStatus.textContent = '🔄 جاري المزامنة مع GitHub...';
+            }
+            banner.textContent = msg;
+        }
+
+        // ترميز النصوص العربية UTF-8 إلى Base64 بأمان للرفع عبر GitHub API
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            const chunkSize = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunkSize) {
+                binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+            }
+            return btoa(binary);
+        }
+
+        // بناء ملف HTML نظيف وجاهز للنشر (بدون أسرار التوكن، ومع إغلاق نوافذ الأدمن)
+        function buildCleanHtmlDocument() {
+            const cloneDoc = document.documentElement.cloneNode(true);
+
+            // 1. حقن أحدث بيانات appData داخل #site-state
+            const stateScript = cloneDoc.querySelector('#site-state');
+            if (stateScript) {
+                stateScript.textContent = '\n' + JSON.stringify(appData, null, 4) + '\n    ';
+            }
+
+            // 2. تحديث النصوص الظاهرة مباشرة في DOM المستنسخ لضمان سرعة الظهور
+            const textMap = {
+                '#render-site-title': appData.siteTitle,
+                '#render-site-subtitle': appData.siteSubtitle,
+                '#render-teacher-badge': appData.teacherName,
+                '#render-admin-badge': appData.adminName,
+                '#render-school-badge': appData.schoolName,
+                '#render-https-url': appData.httpsUrl,
+                '#render-hero-badge': appData.heroBadge,
+                '#render-hero-desc': appData.heroDesc,
+                '#render-footer-title': appData.siteTitle,
+                '#render-footer-desc': appData.footerDesc,
+                '#render-footer-admin': appData.adminName,
+                '#render-footer-teacher': appData.teacherName
+            };
+            Object.entries(textMap).forEach(([sel, val]) => {
+                const el = cloneDoc.querySelector(sel);
+                if (el) el.textContent = val;
+            });
+
+            // 3. التأكد من أن الواجهة العامة ظاهرة ولوحة الأدمن مخفية عند الزوار
+            const pub = cloneDoc.querySelector('#public-site-view');
+            const adm = cloneDoc.querySelector('#admin-control-center');
+            const pinM = cloneDoc.querySelector('#admin-pin-modal');
+            const lbM = cloneDoc.querySelector('#image-lightbox-modal');
+            if (pub) pub.classList.remove('hidden');
+            if (adm) adm.classList.add('hidden');
+            if (pinM) pinM.classList.add('hidden');
+            if (lbM) lbM.classList.add('hidden');
+
+            // 4. مسح أي قيمة لحقل التوكن داخل النسخة المرفوعة للأمان التام
+            const tokenInp = cloneDoc.querySelector('#gh-token-input');
+            if (tokenInp) tokenInp.setAttribute('value', '');
+
+            return '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+        }
+
+        // دالة النشر التلقائي إلى GitHub Pages عبر GitHub REST API
+        async function publishToGitHub(isSilentAuto = false) {
+            const token = ghConfig.token.trim();
+            const owner = ghConfig.owner.trim();
+            const repo = ghConfig.repo.trim();
+            const branch = ghConfig.branch.trim() || 'main';
+            const filePath = ghConfig.path.trim() || 'index.html';
+
+            if (!token) {
+                if (!isSilentAuto) {
+                    setBannerStatus('⚠️ يرجى إدخال مفتاح الربط (GitHub Token) أولاً في التبويب الأول لتفعيل النشر التلقائي.', 'error');
+                    showToast('أدخل مفتاح GitHub Token أولاً!');
+                }
+                return;
+            }
+
+            if (isPublishing) return;
+            isPublishing = true;
+
+            try {
+                setBannerStatus('🔄 جاري الاتصال بمستودع GitHub ورفع التعديلات...', 'info');
+                const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath}`;
+
+                // الخطوة 1: جلب SHA الحالي للملف إن وجد
+                let currentSha = null;
+                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json'
+                    }
+                });
+
+                if (getRes.ok) {
+                    const fileInfo = await getRes.json();
+                    currentSha = fileInfo.sha;
+                } else if (getRes.status === 401) {
+                    throw new Error('مفتاح Token غير صالح أو منتهي الصلاحية (401).');
+                } else if (getRes.status !== 404) {
+                    throw new Error(`خطأ في الوصول للمستودع (${getRes.status}). تأكد من اسم الحساب والمستودع.`);
+                }
+
+                // الخطوة 2: بناء الملف النظيف وترميزه Base64
+                const cleanHtml = buildCleanHtmlDocument();
+                const base64Content = utf8ToBase64(cleanHtml);
+
+                const bodyPayload = {
+                    message: `تحديث تلقائي للمحتوى والصور من لوحة الأدمن (${new Date().toLocaleTimeString('ar-IQ')})`,
+                    content: base64Content,
+                    branch: branch
+                };
+                if (currentSha) bodyPayload.sha = currentSha;
+
+                // الخطوة 3: رفع التحديث (PUT) إلى GitHub
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(bodyPayload)
+                });
+
+                if (!putRes.ok) {
+                    const errData = await putRes.json().catch(() => ({}));
+                    throw new Error(errData.message || `فشل الرفع (${putRes.status})`);
+                }
+
+                setBannerStatus('✅ تم رفع التعديلات بنجاح! سيظهر التحديث لجميع الزوار على الرابط خلال 30-45 ثانية.', 'success');
+                showToast('🚀 تم النشر التلقائي على GitHub بنجاح!');
+            } catch (err) {
+                setBannerStatus(`❌ تعذر النشر: ${err.message}`, 'error');
+                showToast('فشل النشر: تحقق من إعدادات GitHub Token');
+            } finally {
+                isPublishing = false;
+            }
+        }
+
+        // ضغط الصور المرفوعة من الهاتف/الحاسوب لضمان سرعة الرفع التلقائي
+        function compressImageFile(file, maxWidth = 960, quality = 0.8) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function getBuiltinCardVisual(builtinId) {
+            if (builtinId === 'new-folder-sim') {
+                return `
+                    <div class="win10-wallpaper rounded-2xl p-4 text-white border border-slate-700">
+                        <div class="text-[10px] text-sky-300 mb-2 font-bold">🖱️ القائمة المختصرة: New &gt; Folder</div>
+                        <div class="bg-white text-slate-800 rounded-xl p-2.5 text-xs shadow-lg max-w-[210px] mx-auto space-y-1">
+                            <div class="px-2 py-1 text-slate-500">عرض (View) ▸</div>
+                            <div class="px-2 py-1 text-slate-500">فرز حسب (Sort by) ▸</div>
+                            <div class="px-2 py-1 rounded bg-blue-600 text-white font-bold flex justify-between">
+                                <span>جديد (New)</span><span>📁 Folder</span>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+            if (builtinId === 'screenshot-sim') {
+                return `
+                    <div class="bg-slate-900 rounded-2xl p-4 text-white border border-slate-700 text-center space-y-2">
+                        <div class="text-[11px] text-purple-300 font-bold">📸 أداة القص السريع (Snipping Bar)</div>
+                        <div class="inline-flex items-center gap-2 bg-slate-800 border border-slate-600 px-3 py-1.5 rounded-xl text-xs font-mono" dir="ltr">
+                            <span class="bg-sky-600 px-2 py-0.5 rounded font-bold">Win</span>+
+                            <span class="bg-sky-600 px-2 py-0.5 rounded font-bold">Shift</span>+
+                            <span class="bg-sky-600 px-2 py-0.5 rounded font-bold">S</span>
+                        </div>
+                        <div class="text-[11px] text-emerald-400">✓ تم نسخ لقطة الشاشة إلى الحافظة</div>
+                    </div>`;
+            }
+            return `
+                <div class="bg-slate-900 rounded-2xl p-4 text-white border border-slate-700 space-y-2">
+                    <div class="text-[11px] text-sky-300 font-bold">🔌 منفذ الفلاش ميموري (USB Drive)</div>
+                    <div class="bg-slate-800 border border-slate-600 rounded-xl p-2.5 flex items-center justify-between text-xs" dir="ltr">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">💾</span>
+                            <div>
+                                <div class="font-bold text-white">USB Drive (E:)</div>
+                                <div class="text-[10px] text-emerald-400">28.5 GB free of 32 GB</div>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 text-[10px] font-sans">متصل</span>
+                    </div>
+                </div>`;
+        }
+
+        function renderPublicSite() {
+            document.title = `${appData.siteTitle} | مشروع مادة الحاسوب`;
+            document.getElementById('render-site-title').textContent = appData.siteTitle;
+            document.getElementById('render-site-subtitle').textContent = appData.siteSubtitle;
+            document.getElementById('render-teacher-badge').textContent = appData.teacherName;
+            document.getElementById('render-admin-badge').textContent = appData.adminName;
+            document.getElementById('render-school-badge').textContent = appData.schoolName;
+            document.getElementById('render-https-url').textContent = appData.httpsUrl;
+            document.getElementById('render-hero-badge').textContent = appData.heroBadge;
+            document.getElementById('render-hero-desc').textContent = appData.heroDesc;
+            document.getElementById('render-footer-title').textContent = appData.siteTitle;
+            document.getElementById('render-footer-desc').textContent = appData.footerDesc;
+            document.getElementById('render-footer-admin').textContent = appData.adminName;
+            document.getElementById('render-footer-teacher').textContent = appData.teacherName;
+
+            document.getElementById('cert-site-title').textContent = appData.siteTitle;
+            document.getElementById('cert-admin-name').textContent = appData.adminName;
+            document.getElementById('cert-teacher-name').textContent = appData.teacherName;
+
+            const grid = document.getElementById('dynamic-lessons-grid');
+            grid.innerHTML = '';
+            (appData.customCards || []).forEach(card => {
+                const art = document.createElement('article');
+                art.className = 'bg-slate-50 rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4 hover:shadow-md transition';
+
+                let mediaHTML = '';
+                if ((card.visualType === 'upload' || card.visualType === 'url') && card.imageUrl) {
+                    mediaHTML = `
+                        <div class="relative group rounded-2xl overflow-hidden border border-slate-300 bg-slate-200 cursor-pointer lightbox-trigger" data-img="${card.imageUrl}" data-cap="${card.title}">
+                            <img src="${card.imageUrl}" alt="${card.title}" class="w-full h-48 object-cover group-hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/600x340/0f172a/38bdf8?text=صورة+توضيحية'">
+                            <span class="absolute bottom-2 left-2 bg-slate-950/80 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold">🔍 اضغط للتكبير</span>
+                        </div>`;
+                } else {
+                    mediaHTML = getBuiltinCardVisual(card.builtinId);
+                }
+
+                const tipHTML = card.tip ? `
+                    <div class="bg-amber-50 border-r-4 border-amber-400 p-3 rounded-xl text-xs text-amber-950 font-semibold">
+                        💡 ${card.tip}
+                    </div>` : '';
+
+                art.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-lg font-black text-slate-900">${card.title}</h3>
+                            <span class="px-3 py-1 rounded-xl bg-blue-100 text-blue-900 font-extrabold text-xs shrink-0">${card.badge || 'شرح'}</span>
+                        </div>
+                        ${mediaHTML}
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${card.body}</p>
+                    </div>
+                    ${tipHTML}
+                `;
+                grid.appendChild(art);
+            });
+
+            document.querySelectorAll('.lightbox-trigger').forEach(el => {
+                el.addEventListener('click', () => {
+                    document.getElementById('lightbox-img').src = el.dataset.img;
+                    document.getElementById('lightbox-caption').textContent = el.dataset.cap;
+                    document.getElementById('image-lightbox-modal').classList.remove('hidden');
+                });
+            });
+
+            renderPublicQuiz();
+        }
+
+        function renderPublicQuiz() {
+            const container = document.getElementById('quiz-container');
+            const scorePill = document.getElementById('quiz-score-pill');
+            const certBox = document.getElementById('certificate-printable');
+            const quizList = appData.quiz || [];
+            const total = quizList.length;
+            let score = 0;
+            let answeredCount = 0;
+
+            scorePill.textContent = `0 / ${total}`;
+            certBox.classList.add('hidden');
+            container.innerHTML = '';
+
+            quizList.forEach((qItem) => {
+                const card = document.createElement('div');
+                card.className = 'p-5 rounded-2xl bg-white border border-slate-200 space-y-3 shadow-sm';
+                card.innerHTML = `<h3 class="font-extrabold text-slate-900 text-sm sm:text-base">${qItem.question}</h3>`;
+
+                const optsGrid = document.createElement('div');
+                optsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+
+                const expBox = document.createElement('div');
+                expBox.className = 'hidden text-xs bg-blue-50 border border-blue-200 text-blue-950 p-3 rounded-xl font-semibold';
+                expBox.textContent = `💡 التوضيح: ${qItem.explanation || 'إجابة ممتازة!'}`;
+
+                qItem.options.forEach((optText, optIdx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'text-right px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 hover:border-blue-400 font-bold text-slate-700 text-xs sm:text-sm transition flex items-center justify-between gap-2';
+                    btn.innerHTML = `<span>${optText}</span><span class="mark font-black"></span>`;
+
+                    btn.addEventListener('click', () => {
+                        if (optsGrid.dataset.locked === 'true') return;
+                        optsGrid.dataset.locked = 'true';
+                        answeredCount++;
+
+                        optsGrid.querySelectorAll('button').forEach((b, idx) => {
+                            b.disabled = true;
+                            if (idx === qItem.correctIndex) {
+                                b.classList.remove('bg-slate-50', 'border-slate-200');
+                                b.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+                                b.querySelector('.mark').textContent = '✓';
+                            }
+                        });
+
+                        if (optIdx === qItem.correctIndex) {
+                            score++;
+                        } else {
+                            btn.classList.remove('bg-slate-50', 'border-slate-200');
+                            btn.classList.add('bg-red-50', 'border-red-500', 'text-red-900');
+                            btn.querySelector('.mark').textContent = '✕';
+                        }
+
+                        expBox.classList.remove('hidden');
+                        scorePill.textContent = `${score} / ${total}`;
+
+                        if (answeredCount === total) {
+                            certBox.classList.remove('hidden');
+                            document.getElementById('cert-score-summary').textContent = `النتيجة النهائية: ${score} من ${total} (${Math.round((score / total) * 100)}%)`;
+                        }
+                    });
+
+                    optsGrid.appendChild(btn);
+                });
+
+                card.appendChild(optsGrid);
+                card.appendChild(expBox);
+                container.appendChild(card);
+            });
+        }
+
+        // =========================================================================
+        // مركز تحكم الأدمن المنفصل (ADMIN CONTROL CENTER)
+        // =========================================================================
+        const publicView = document.getElementById('public-site-view');
+        const adminCenter = document.getElementById('admin-control-center');
+        const pinModal = document.getElementById('admin-pin-modal');
+
+        function openAdminCenter() {
+            pinModal.classList.add('hidden');
+            publicView.classList.add('hidden');
+            adminCenter.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // تعبئة إعدادات GitHub Auto-Publish
+            document.getElementById('gh-token-input').value = ghConfig.token || '';
+            document.getElementById('gh-owner-input').value = ghConfig.owner || 'haider1544';
+            document.getElementById('gh-repo-input').value = ghConfig.repo || '-';
+            document.getElementById('gh-branch-input').value = ghConfig.branch || 'main';
+            document.getElementById('gh-path-input').value = ghConfig.path || 'index.html';
+            document.getElementById('toggle-auto-sync').checked = !!ghConfig.autoSync;
+
+            document.querySelectorAll('.admin-field[data-bind]').forEach(inp => {
+                const key = inp.dataset.bind;
+                inp.value = appData[key] || '';
+                inp.oninput = (e) => {
+                    appData[key] = e.target.value;
+                    persistData(true);
+                };
+            });
+
+            renderAdminCardsEditor();
+            renderAdminQuizEditor();
+        }
+
+        function closeAdminCenter() {
+            adminCenter.classList.add('hidden');
+            publicView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderPublicSite();
+        }
+
+        function renderAdminCardsEditor() {
+            const list = document.getElementById('admin-lessons-editor-list');
+            document.getElementById('admin-cards-count').textContent = appData.customCards.length;
+            list.innerHTML = '';
+
+            appData.customCards.forEach((card, idx) => {
+                const box = document.createElement('div');
+                box.className = 'bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-4 text-sm';
+
+                const preview = ((card.visualType === 'upload' || card.visualType === 'url') && card.imageUrl)
+                    ? `<img src="${card.imageUrl}" class="w-full h-36 object-cover rounded-xl border border-slate-200">`
+                    : `<div class="scale-95 origin-top">${getBuiltinCardVisual(card.builtinId)}</div>`;
+
+                box.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <span class="font-black text-blue-950">البطاقة رقم ${idx + 1}: ${card.title}</span>
+                        <button type="button" data-del-card="${idx}" class="px-3 py-1.5 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 text-xs font-extrabold">🗑️ حذف البطاقة</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-7 space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">الشارة (Badge):</label>
+                                    <input type="text" data-c-idx="${idx}" data-c-prop="badge" value="${card.badge || ''}" class="c-input w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">عنوان الدرس:</label>
+                                    <input type="text" data-c-idx="${idx}" data-c-prop="title" value="${card.title || ''}" class="c-input w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">نص الشرح:</label>
+                                <textarea rows="3" data-c-idx="${idx}" data-c-prop="body" class="c-input w-full px-3 py-2 rounded-xl border border-slate-300">${card.body || ''}</textarea>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">ملاحظة مفيدة:</label>
+                                <input type="text" data-c-idx="${idx}" data-c-prop="tip" value="${card.tip || ''}" class="c-input w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
+                            <label class="block font-black text-slate-800">🖼️ صورة البطاقة:</label>
+                            <select data-c-idx="${idx}" class="c-vtype w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                                <option value="upload" ${card.visualType === 'upload' ? 'selected' : ''}>📤 رفع صورة / لقطة شاشة من جهازي</option>
+                                <option value="url" ${card.visualType === 'url' ? 'selected' : ''}>🔗 رابط صورة خارجي (URL)</option>
+                                <option value="builtin" ${card.visualType === 'builtin' ? 'selected' : ''}>🖥️ رسم توضيحي مدمج</option>
+                            </select>
+
+                            <div class="${card.visualType === 'upload' ? '' : 'hidden'}">
+                                <input type="file" accept="image/*" data-up-idx="${idx}" class="c-upload block w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white cursor-pointer">
+                            </div>
+                            <div class="${card.visualType === 'url' ? '' : 'hidden'}">
+                                <input type="text" data-c-idx="${idx}" data-c-prop="imageUrl" value="${card.imageUrl || ''}" placeholder="https://..." class="c-input w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" dir="ltr">
+                            </div>
+                            <div class="${card.visualType === 'builtin' ? '' : 'hidden'}">
+                                <select data-c-idx="${idx}" data-c-prop="builtinId" class="c-input w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                                    <option value="new-folder-sim" ${card.builtinId === 'new-folder-sim' ? 'selected' : ''}>إنشاء مجلد جديد (New Folder)</option>
+                                    <option value="screenshot-sim" ${card.builtinId === 'screenshot-sim' ? 'selected' : ''}>التقاط صورة للشاشة (Screenshot)</option>
+                                    <option value="usb-sim" ${card.builtinId === 'usb-sim' ? 'selected' : ''}>الفلاش ميموري (USB Drive)</option>
+                                </select>
+                            </div>
+                            <div>${preview}</div>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(box);
+            });
+
+            list.querySelectorAll('.c-input').forEach(el => {
+                el.addEventListener('input', (e) => {
+                    const idx = parseInt(e.target.dataset.cIdx, 10);
+                    const prop = e.target.dataset.cProp;
+                    appData.customCards[idx][prop] = e.target.value;
+                    persistData(true);
+                    if (prop === 'builtinId' || prop === 'imageUrl') renderAdminCardsEditor();
+                });
+            });
+
+            list.querySelectorAll('.c-vtype').forEach(el => {
+                el.addEventListener('change', (e) => {
+                    const idx = parseInt(e.target.dataset.cIdx, 10);
+                    appData.customCards[idx].visualType = e.target.value;
+                    persistData(true);
+                    renderAdminCardsEditor();
+                });
+            });
+
+            list.querySelectorAll('.c-upload').forEach(el => {
+                el.addEventListener('change', async (e) => {
+                    const idx = parseInt(e.target.dataset.upIdx, 10);
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    showToast('⏳ جاري ضغط الصورة وتجهيزها للنشر...');
+                    const compressedDataUrl = await compressImageFile(file);
+                    appData.customCards[idx].imageUrl = compressedDataUrl;
+                    appData.customCards[idx].visualType = 'upload';
+                    persistData(true);
+                    renderAdminCardsEditor();
+                    showToast('تم رفع الصورة وضغطها بنجاح!');
+                });
+            });
+
+            list.querySelectorAll('[data-del-card]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = parseInt(e.currentTarget.dataset.delCard, 10);
+                    appData.customCards.splice(idx, 1);
+                    persistData(true);
+                    renderAdminCardsEditor();
+                    showToast('تم حذف البطاقة.');
+                });
+            });
+        }
+
+        function renderAdminQuizEditor() {
+            const list = document.getElementById('admin-quiz-editor-list');
+            document.getElementById('admin-quiz-count').textContent = appData.quiz.length;
+            list.innerHTML = '';
+
+            appData.quiz.forEach((qItem, qIdx) => {
+                const box = document.createElement('div');
+                box.className = 'bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-4 text-sm';
+
+                let optsHTML = '';
+                qItem.options.forEach((opt, oIdx) => {
+                    optsHTML += `
+                        <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border ${qItem.correctIndex === oIdx ? 'border-emerald-400 bg-emerald-50/50' : 'border-slate-200'}">
+                            <input type="radio" name="cq-${qIdx}" data-q="${qIdx}" data-o="${oIdx}" ${qItem.correctIndex === oIdx ? 'checked' : ''} class="q-radio accent-emerald-600 cursor-pointer">
+                            <input type="text" data-q="${qIdx}" data-o="${oIdx}" value="${opt}" class="q-opt flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+                        </div>
+                    `;
+                });
+
+                box.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <span class="font-black text-blue-950">سؤال رقم ${qIdx + 1}</span>
+                        <button type="button" data-del-q="${qIdx}" class="px-3 py-1 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 text-xs font-extrabold">🗑️ حذف</button>
+                    </div>
+                    <input type="text" data-q="${qIdx}" value="${qItem.question}" class="q-text w-full px-3.5 py-2 rounded-xl border border-slate-300 font-bold">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${optsHTML}</div>
+                    <input type="text" data-q="${qIdx}" value="${qItem.explanation || ''}" placeholder="شرح الإجابة الصحيحة..." class="q-exp w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs">
+                `;
+                list.appendChild(box);
+            });
+
+            list.querySelectorAll('.q-text').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    appData.quiz[parseInt(e.target.dataset.q, 10)].question = e.target.value;
+                    persistData(true);
+                });
+            });
+            list.querySelectorAll('.q-exp').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    appData.quiz[parseInt(e.target.dataset.q, 10)].explanation = e.target.value;
+                    persistData(true);
+                });
+            });
+            list.querySelectorAll('.q-opt').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    appData.quiz[parseInt(e.target.dataset.q, 10)].options[parseInt(e.target.dataset.o, 10)] = e.target.value;
+                    persistData(true);
+                });
+            });
+            list.querySelectorAll('.q-radio').forEach(rad => {
+                rad.addEventListener('change', (e) => {
+                    appData.quiz[parseInt(e.target.dataset.q, 10)].correctIndex = parseInt(e.target.dataset.o, 10);
+                    persistData(true);
+                    renderAdminQuizEditor();
+                });
+            });
+            list.querySelectorAll('[data-del-q]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    appData.quiz.splice(parseInt(e.currentTarget.dataset.delQ, 10), 1);
+                    persistData(true);
+                    renderAdminQuizEditor();
+                    showToast('تم حذف السؤال.');
+                });
+            });
+        }
+
+        // =========================================================================
+        // تهيئة التفاعلات عند تحميل الصفحة
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPublicSite();
+
+            function updateClock() {
+                const el = document.getElementById('live-desktop-clock');
+                if (el) el.textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            }
+            updateClock();
+            setInterval(updateClock, 15000);
+
+            document.getElementById('btn-toggle-https-guide').addEventListener('click', () => {
+                document.getElementById('https-guide-panel').classList.toggle('hidden');
+            });
+
+            const searchInput = document.getElementById('global-search-input');
+            const searchBadge = document.getElementById('search-result-badge');
+            searchInput.addEventListener('input', () => {
+                const q = searchInput.value.trim().toLowerCase();
+                const sections = document.querySelectorAll('.search-section');
+                if (!q) {
+                    sections.forEach(s => s.classList.remove('hidden'));
+                    searchBadge.classList.add('hidden');
+                    return;
+                }
+                let matches = 0;
+                sections.forEach(sec => {
+                    const hit = sec.textContent.toLowerCase().includes(q);
+                    sec.classList.toggle('hidden', !hit);
+                    if (hit) matches++;
+                });
+                searchBadge.textContent = `${matches} فصول`;
+                searchBadge.classList.remove('hidden');
+            });
+
+            const winPopup = document.getElementById('win10-popup-window');
+            const startMenu = document.getElementById('win10-start-menu');
+
+            function showAppInSimulator(el) {
+                document.getElementById('win10-win-header').textContent = el.dataset.title;
+                document.getElementById('win10-win-click').textContent = el.dataset.click;
+                document.getElementById('win10-win-desc').textContent = el.dataset.desc;
+                document.getElementById('win10-win-uses').textContent = el.dataset.uses;
+                winPopup.classList.remove('hidden');
+                startMenu.classList.add('hidden');
+            }
+
+            document.querySelectorAll('.desktop-app-trigger').forEach(btn => {
+                btn.addEventListener('click', () => showAppInSimulator(btn));
+            });
+            document.querySelectorAll('.start-menu-item').forEach(btn => {
+                btn.addEventListener('click', () => showAppInSimulator(btn));
+            });
+
+            document.getElementById('btn-win10-start').addEventListener('click', () => {
+                startMenu.classList.toggle('hidden');
+            });
+            document.getElementById('btn-close-win10-popup').addEventListener('click', () => {
+                winPopup.classList.add('hidden');
+            });
+
+            document.querySelectorAll('.mouse-part-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.getElementById('mouse-demo-title').textContent = btn.dataset.mouseTitle;
+                    document.getElementById('mouse-demo-info').textContent = btn.dataset.mouseInfo;
+                });
+            });
+
+            const folderFilesMap = {
+                downloads: {
+                    path: "Downloads (التنزيلات)",
+                    files: [
+                        { icon: "💿", name: "ChromeSetup.exe", size: "89 MB • برنامج تثبيت" },
+                        { icon: "📕", name: "منهج_الحاسوب.pdf", size: "4.2 MB • كتاب PDF" },
+                        { icon: "🗜️", name: "ملخصات_الدروس.zip", size: "12 MB • ملف مضغوط" }
+                    ]
+                },
+                desktop: {
+                    path: "Desktop (سطح المكتب)",
+                    files: [
+                        { icon: "📝", name: "بحث_مادة_الحاسوب.docx", size: "320 KB • مستند Word" },
+                        { icon: "📽️", name: "عرض_المشروع.pptx", size: "5.8 MB • عرض PowerPoint" },
+                        { icon: "📁", name: "مجلد الدروس", size: "مجلد ملفات" }
+                    ]
+                },
+                documents: {
+                    path: "Documents (المستندات)",
+                    files: [
+                        { icon: "📊", name: "جدول_الدرجات.xlsx", size: "145 KB • جدول Excel" },
+                        { icon: "📝", name: "تقرير_المختبر.docx", size: "210 KB • مستند Word" },
+                        { icon: "📕", name: "دليل_الاختصارات.pdf", size: "1.9 MB • كتاب PDF" }
+                    ]
+                },
+                pictures: {
+                    path: "Pictures (الصور)",
+                    files: [
+                        { icon: "🖼️", name: "لقطة_شاشة_1.png", size: "640 KB • صورة PNG" },
+                        { icon: "🖼️", name: "مكونات_الحاسوب.jpg", size: "1.1 MB • صورة JPG" }
+                    ]
+                }
+            };
+
+            function renderExplorerFolder(key) {
+                const data = folderFilesMap[key] || folderFilesMap.downloads;
+                document.getElementById('explorer-current-path').textContent = data.path;
+                const grid = document.getElementById('explorer-files-grid');
+                grid.innerHTML = '';
+                data.files.forEach(f => {
+                    const div = document.createElement('div');
+                    div.className = 'p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-400 transition space-y-1';
+                    div.innerHTML = `
+                        <div class="text-2xl">${f.icon}</div>
+                        <div class="font-mono font-bold text-xs text-slate-900 truncate" dir="ltr">${f.name}</div>
+                        <div class="text-[11px] text-slate-500">${f.size}</div>
+                    `;
+                    grid.appendChild(div);
+                });
+            }
+            renderExplorerFolder('downloads');
+
+            document.querySelectorAll('.explorer-folder-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.explorer-folder-btn').forEach(b => {
+                        b.classList.remove('bg-blue-100', 'text-blue-900');
+                        b.classList.add('text-slate-700');
+                    });
+                    btn.classList.add('bg-blue-100', 'text-blue-900');
+                    renderExplorerFolder(btn.dataset.folder);
+                });
+            });
+
+            const wizardSteps = [
+                { ind: "المرحلة 1 من 4", text: "مرحباً بك في معالج التثبيت! اضغط على زر Next (التالي) للمتابعة.", btn: "Next > (التالي)" },
+                { ind: "المرحلة 2 من 4", text: "اتفاقية الترخيص (License Agreement): اضغط I Agree للموافقة.", btn: "I Agree (أوافق)" },
+                { ind: "المرحلة 3 من 4", text: "تحديد مجلد التثبيت (C:\\Program Files): اضغط Install لبدء النسخ.", btn: "Install (تثبيت)" },
+                { ind: "المرحلة 4 من 4 ✅", text: "تم تثبيت البرنامج بنجاح وظهرت أيقونته على سطح المكتب! اضغط Finish.", btn: "Finish (إنهاء)" }
+            ];
+            let wizardIdx = 0;
+
+            function updateWizardUI() {
+                const st = wizardSteps[wizardIdx];
+                document.getElementById('wizard-step-indicator').textContent = st.ind;
+                document.getElementById('wizard-step-text').textContent = st.text;
+                document.getElementById('btn-wizard-next').textContent = st.btn;
+            }
+
+            document.getElementById('btn-wizard-next').addEventListener('click', () => {
+                wizardIdx = (wizardIdx + 1) % wizardSteps.length;
+                updateWizardUI();
+            });
+            document.getElementById('btn-wizard-reset').addEventListener('click', () => {
+                wizardIdx = 0;
+                updateWizardUI();
+            });
+
+            document.querySelectorAll('.shortcut-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const keys = (card.dataset.keys || '').split(',');
+                    document.getElementById('active-shortcut-banner').textContent = card.dataset.label;
+                    document.querySelectorAll('.kb-key').forEach(k => {
+                        k.classList.toggle('key-active', keys.includes(k.dataset.key));
+                    });
+                });
+            });
+
+            document.getElementById('btn-reset-quiz').addEventListener('click', renderPublicQuiz);
+            document.getElementById('btn-close-lightbox').addEventListener('click', () => {
+                document.getElementById('image-lightbox-modal').classList.add('hidden');
+            });
+
+            // بوابة الأدمن وإعدادات النشر التلقائي
+            function openPinGate() {
+                document.getElementById('input-admin-pin').value = '';
+                document.getElementById('pin-error-alert').classList.add('hidden');
+                pinModal.classList.remove('hidden');
+                setTimeout(() => document.getElementById('input-admin-pin').focus(), 100);
+            }
+
+            document.getElementById('btn-open-admin-gate').addEventListener('click', openPinGate);
+            if (window.location.hash === '#admin') openPinGate();
+
+            document.getElementById('btn-close-pin-modal').addEventListener('click', () => pinModal.classList.add('hidden'));
+            document.getElementById('btn-cancel-pin').addEventListener('click', () => pinModal.classList.add('hidden'));
+
+            function verifyPin() {
+                if (document.getElementById('input-admin-pin').value.trim() === appData.adminPin) {
+                    openAdminCenter();
+                } else {
+                    document.getElementById('pin-error-alert').classList.remove('hidden');
+                }
+            }
+            document.getElementById('btn-verify-pin').addEventListener('click', verifyPin);
+            document.getElementById('input-admin-pin').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') verifyPin();
+            });
+
+            // ربط حقول إعدادات GitHub Auto-Publish
+            document.getElementById('gh-token-input').addEventListener('input', (e) => {
+                ghConfig.token = e.target.value;
+                saveGhConfig();
+            });
+            document.getElementById('gh-owner-input').addEventListener('input', (e) => {
+                ghConfig.owner = e.target.value;
+                saveGhConfig();
+            });
+            document.getElementById('gh-repo-input').addEventListener('input', (e) => {
+                ghConfig.repo = e.target.value;
+                saveGhConfig();
+            });
+            document.getElementById('gh-branch-input').addEventListener('input', (e) => {
+                ghConfig.branch = e.target.value;
+                saveGhConfig();
+            });
+            document.getElementById('gh-path-input').addEventListener('input', (e) => {
+                ghConfig.path = e.target.value;
+                saveGhConfig();
+            });
+            document.getElementById('toggle-auto-sync').addEventListener('change', (e) => {
+                ghConfig.autoSync = e.target.checked;
+                saveGhConfig();
+                showToast(ghConfig.autoSync ? 'تم تفعيل النشر التلقائي الفوري!' : 'تم إيقاف النشر التلقائي.');
+            });
+
+            document.getElementById('btn-admin-publish-top').addEventListener('click', () => publishToGitHub(false));
+            document.getElementById('btn-admin-publish-main').addEventListener('click', () => publishToGitHub(false));
+
+            document.getElementById('btn-test-gh-connection').addEventListener('click', async () => {
+                const token = ghConfig.token.trim();
+                if (!token) {
+                    setBannerStatus('⚠️ أدخل مفتاح Token أولاً لفحص الاتصال.', 'error');
+                    return;
+                }
+                setBannerStatus('🔌 جاري فحص الاتصال بمستودع GitHub...', 'info');
+                try {
+                    const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(ghConfig.owner.trim())}/${encodeURIComponent(ghConfig.repo.trim())}`, {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    if (res.ok) {
+                        setBannerStatus('✅ الاتصال ممتاز! المستودع جاهز لاستقبال التحديثات التلقائية.', 'success');
+                    } else {
+                        setBannerStatus(`❌ فشل الفحص (${res.status}). تأكد من صلاحية repo في التوكن واسم المستودع.`, 'error');
+                    }
+                } catch (e) {
+                    setBannerStatus('❌ تعذر الاتصال بالشبكة.', 'error');
+                }
+            });
+
+            // تبويبات الأدمن
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.admin-tab-btn').forEach(b => {
+                        b.classList.remove('bg-emerald-500', 'text-slate-950', 'font-extrabold');
+                        b.classList.add('text-slate-300', 'font-bold');
+                    });
+                    btn.classList.add('bg-emerald-500', 'text-slate-950', 'font-extrabold');
+                    btn.classList.remove('text-slate-300', 'font-bold');
+
+                    const target = btn.dataset.adminTab;
+                    document.querySelectorAll('.admin-tab-panel').forEach(p => {
+                        p.classList.toggle('hidden', p.id !== target);
+                    });
+                });
+            });
+
+            document.getElementById('btn-admin-add-card').addEventListener('click', () => {
+                appData.customCards.push({
+                    id: 'lesson_' + Date.now(),
+                    badge: 'درس جديد',
+                    title: 'عنوان الدرس الجديد',
+                    body: 'اكتب هنا شرح الدرس بالتفصيل للطلبة...',
+                    tip: 'ملاحظة مفيدة للطلاب.',
+                    visualType: 'upload',
+                    builtinId: 'new-folder-sim',
+                    imageUrl: ''
+                });
+                persistData(true);
+                renderAdminCardsEditor();
+                showToast('تمت إضافة بطاقة درس جديدة!');
+            });
+
+            document.getElementById('btn-admin-add-question').addEventListener('click', () => {
+                appData.quiz.push({
+                    question: `${appData.quiz.length + 1}. اكتب نص السؤال الجديد هنا؟`,
+                    options: ['الخيار الأول', 'الخيار الثاني', 'الخيار الثالث', 'الخيار الرابع'],
+                    correctIndex: 0,
+                    explanation: 'اكتب هنا توضيح الإجابة الصحيحة.'
+                });
+                persistData(true);
+                renderAdminQuizEditor();
+                showToast('تمت إضافة سؤال جديد!');
+            });
+
+            document.getElementById('btn-return-to-site').addEventListener('click', closeAdminCenter);
+
+            document.getElementById('btn-download-html-backup').addEventListener('click', () => {
+                const cleanHtml = buildCleanHtmlDocument();
+                const blob = new Blob([cleanHtml], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('تم تحميل نسخة احتياطية index.html!');
+            });
+
+            document.getElementById('btn-reset-all-data').addEventListener('click', () => {
+                localStorage.removeItem(STORAGE_KEY);
+                appData = JSON.parse(JSON.stringify(EMBEDDED_DEFAULT));
+                openAdminCenter();
+                showToast('تمت استعادة البيانات الافتراضية.');
+            });
+        });
+    </script>
+</body>
+</html>
